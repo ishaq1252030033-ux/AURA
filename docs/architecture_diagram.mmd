@@ -1,0 +1,38 @@
+flowchart LR
+    User["User Browser\n(React + TS + Vite SPA)"] -->|HTTPS / Loopback HTTP\nSame-Origin /api + SPA| Gateway["Caddy Reverse Proxy Gateway\nTLS / Static Assets / Security Headers"]
+
+    Gateway -->|/api/*| API["FastAPI API Server\n(apps/api - Python 3.13 / uvicorn)"]
+    API -->|Enqueue Jobs\nIdempotency + Leases| Worker["Durable Background Worker\n(app.worker.document_worker)"]
+
+    subgraph DataLayer["Persistent Data Layer (Local Volume)"]
+        PG[("PostgreSQL 16 + pgvector\nUsers, State, Runs, CaseRuns,\nEvaluationLabels, 384d Embeddings")]
+        Uploads["Authenticated Upload Store\n(Owner-Scoped Files + Cleanups)"]
+    end
+
+    API <--> PG
+    Worker <--> PG
+    API <--> Uploads
+    Worker <--> Uploads
+
+    subgraph RuntimeInference["Local Inference & Embeddings"]
+        Coord["PostgresInferenceCoordinator\n(Bounded Queue + Concurrency)"]
+        Embed["SentenceTransformers CPU\n(all-MiniLM-L6-v2, 384d)"]
+        HostOllama["Supported Host Ollama\n(127.0.0.1:11434 -> host.docker.internal)\nqwen2.5:1.5b / qwen2.5:3b"]
+        PortOllama["Optional Containerized Ollama\n(Unverified on current host)"]
+    end
+
+    API --> Coord
+    Worker --> Coord
+    Worker --> Embed
+    Coord --> HostOllama
+    Coord -. "portable-ollama profile\n(unverified)" .-> PortOllama
+
+    subgraph Systems["Isolated Evaluation & Chat Pipelines"]
+        AURA["AURA LangGraph Pipeline\nextract -> update_state -> retrieve ->\nplan -> act -> respond -> finalize"]
+        Ablations["AURA Ablations (Module 15)\naura_no_update |\naura_no_conflict_resolution |\naura_no_state_planning"]
+        Baselines["Isolated Baselines\nS1: Current Q | S2: Recent 20 |\nS3: Vector Mem | S4: Fixed Profile"]
+    end
+
+    Worker --> AURA
+    Worker --> Ablations
+    Worker --> Baselines

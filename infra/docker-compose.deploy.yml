@@ -1,0 +1,187 @@
+# Configuration A — AURA Local Deployment Topology
+# Isolated from dev PostgreSQL (5433) and host PostgreSQL (5432).
+# Only `web` publishes loopback HTTP on 127.0.0.1:${AURA_DEPLOY_HTTP_PORT:-8080}.
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aura_deploy_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in env file}
+      POSTGRES_DB: ${POSTGRES_DB:-aura_deploy_db}
+    volumes:
+      - aura_deploy_pgdata:/var/lib/postgresql/data
+    networks:
+      - aura_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aura_deploy_user} -d ${POSTGRES_DB:-aura_deploy_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  migrate:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    image: aura-api:module15
+    command: ["python", "-m", "app.db.migrate_cli"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AURA_ENV: ${AURA_ENV:-development}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aura_deploy_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-aura_deploy_db}
+      AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:?AUTH_SECRET_KEY must be set}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
+    networks:
+      - aura_net
+
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    image: aura-api:module15
+    command:
+      [
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--proxy-headers",
+        "--forwarded-allow-ips",
+        "*",
+      ]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      AURA_ENV: ${AURA_ENV:-development}
+      AURA_DEBUG: ${AURA_DEBUG:-false}
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aura_deploy_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-aura_deploy_db}
+      AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:?AUTH_SECRET_KEY must be set}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
+      AUTH_COOKIE_SAMESITE: ${AUTH_COOKIE_SAMESITE:-lax}
+      AUTH_ALLOW_REGISTRATION: ${AUTH_ALLOW_REGISTRATION:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://127.0.0.1:8080,http://localhost:8080}
+      AUTH_TRUSTED_ORIGINS: ${AUTH_TRUSTED_ORIGINS:-http://127.0.0.1:8080,http://localhost:8080}
+      TRUSTED_PROXY_CIDRS: ${TRUSTED_PROXY_CIDRS:-172.28.0.0/24}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_DEV_MODEL: ${OLLAMA_DEV_MODEL:-qwen2.5:1.5b}
+      OLLAMA_ACTIVE_MODEL: ${OLLAMA_ACTIVE_MODEL:-qwen2.5:1.5b}
+      OLLAMA_EXPERIMENT_MODEL: ${OLLAMA_EXPERIMENT_MODEL:-qwen2.5:3b}
+      OLLAMA_CONCURRENCY_LIMIT: ${OLLAMA_CONCURRENCY_LIMIT:-1}
+      EMBEDDING_MODEL_NAME: ${EMBEDDING_MODEL_NAME:-sentence-transformers/all-MiniLM-L6-v2}
+      EMBEDDING_MODEL_REVISION: ${EMBEDDING_MODEL_REVISION:-1110a243fdf4706b3f48f1d95db1a4f5529b4d41}
+      EMBEDDING_DEVICE: ${EMBEDDING_DEVICE:-cpu}
+      EMBEDDING_LOCAL_FILES_ONLY: ${EMBEDDING_LOCAL_FILES_ONLY:-true}
+      DOCUMENT_STORAGE_ROOT: /var/lib/aura/uploads
+    volumes:
+      - aura_deploy_uploads:/var/lib/aura/uploads
+      - aura_deploy_hf_cache:/var/cache/aura/huggingface
+    networks:
+      - aura_net
+
+  worker:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    image: aura-api:module15
+    command: ["python", "-m", "app.worker"]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      AURA_ENV: ${AURA_ENV:-development}
+      AURA_DEBUG: ${AURA_DEBUG:-false}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aura_deploy_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-aura_deploy_db}
+      AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:?AUTH_SECRET_KEY must be set}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_DEV_MODEL: ${OLLAMA_DEV_MODEL:-qwen2.5:1.5b}
+      OLLAMA_ACTIVE_MODEL: ${OLLAMA_ACTIVE_MODEL:-qwen2.5:1.5b}
+      OLLAMA_EXPERIMENT_MODEL: ${OLLAMA_EXPERIMENT_MODEL:-qwen2.5:3b}
+      OLLAMA_CONCURRENCY_LIMIT: ${OLLAMA_CONCURRENCY_LIMIT:-1}
+      EMBEDDING_MODEL_NAME: ${EMBEDDING_MODEL_NAME:-sentence-transformers/all-MiniLM-L6-v2}
+      EMBEDDING_MODEL_REVISION: ${EMBEDDING_MODEL_REVISION:-1110a243fdf4706b3f48f1d95db1a4f5529b4d41}
+      EMBEDDING_DEVICE: ${EMBEDDING_DEVICE:-cpu}
+      EMBEDDING_LOCAL_FILES_ONLY: ${EMBEDDING_LOCAL_FILES_ONLY:-true}
+      DOCUMENT_STORAGE_ROOT: /var/lib/aura/uploads
+    volumes:
+      - aura_deploy_uploads:/var/lib/aura/uploads
+      - aura_deploy_hf_cache:/var/cache/aura/huggingface
+    networks:
+      - aura_net
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "from sqlalchemy import create_engine; from sqlalchemy.orm import Session; from app.core.config import get_settings; from app.services.readiness import check_worker_readiness; s=get_settings(); e=create_engine(s.sqlalchemy_database_url); db=Session(e); r=check_worker_readiness(db, s); db.close(); e.dispose(); assert r.status=='ok'",
+        ]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 4
+
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    image: aura-web:module15
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${AURA_DEPLOY_HTTP_PORT:-8080}:8080"
+    networks:
+      - aura_net
+
+  # Optional portable containerized Ollama runtime (CPU by default; internal only, zero host ports)
+  # Use alongside infra/docker-compose.portable-ollama.yml so api and worker switch OLLAMA_BASE_URL to http://ollama:11434.
+  ollama:
+    image: ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+    profiles: ["portable-ollama"]
+    restart: unless-stopped
+    volumes:
+      - aura_deploy_ollama_data:/root/.ollama
+    networks:
+      - aura_net
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+
+networks:
+  aura_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${AURA_DEPLOY_SUBNET:-172.28.0.0/24}
+
+volumes:
+  aura_deploy_pgdata:
+  aura_deploy_uploads:
+  aura_deploy_hf_cache:
+  aura_deploy_ollama_data:

@@ -1,0 +1,2061 @@
+{
+  "export_schema_version": "exp-export-v1.0.0",
+  "exported_at_utc": "2026-12-11T16:38:08.981820+00:00",
+  "experiment": {
+    "id": "3406d0eb-56d0-4ce3-b310-4a1737b228d1",
+    "user_id": "89581984-4e6c-42d5-a7db-7270b382636b",
+    "name": "M12 dev_conflict_013 live reproduction after validator fix",
+    "mode": "development_smoke",
+    "split": "dev",
+    "status": "completed",
+    "dataset_version": "aura-benchmark-v1.0.0-candidate",
+    "dataset_release_version": null,
+    "dataset_hash": "45e6be0b2d28c6c2c1053d12b06b5342fe0ef3328d4dbebe2fcc30c09a1c7bff",
+    "config_hash": "24119f26af11084c2218ee07ade33aed110b7dbaf18bccb8b6f1dacbee0d2de1",
+    "model_name": "qwen2.5:1.5b",
+    "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "execution_seed": 42,
+    "repetitions": 1,
+    "created_at": "2026-12-11T16:37:15.807770+00:00",
+    "started_at": "2026-12-11T16:37:15.871150+00:00",
+    "finished_at": "2026-12-11T16:38:08.952990+00:00",
+    "cancellation_requested_at": null,
+    "error_message": null
+  },
+  "manifest": {
+    "mode": "development_smoke",
+    "split": "dev",
+    "systems": [
+      "aura"
+    ],
+    "versions": {
+      "runner_version": "exp-runner-v1.0.0",
+      "scorer_version": "eval-metrics-v1.0.0",
+      "aura_graph_version": "aura-graph-v1.0.0",
+      "calculator_version": "calculator-ast-v1.0.0",
+      "s1_context_version": "s1-ctx-v1.0.0",
+      "s2_context_version": "s2-ctx-v1.0.0",
+      "s3_context_version": "s3-ctx-v1.0.0",
+      "s4_context_version": "s4-ctx-v1.0.0",
+      "case_schema_version": "eval-case-v1.0.0",
+      "plan_prompt_version": "plan-v1.0.0",
+      "plan_schema_version": "plan-schema-v1.0.0",
+      "document_rag_version": "document-rag-v1.0.0",
+      "rag_synthesis_version": "rag-diagnostic-v1.0.0",
+      "respond_prompt_version": "respond-v1.0.2",
+      "manifest_schema_version": "exp-manifest-v1.0.0",
+      "extraction_prompt_version": "extract-v2.0.1",
+      "extraction_schema_version": "extract-schema-v1.2.0",
+      "s4_profile_schema_version": "s4-profile-v1.0.0",
+      "aura_prompt_bundle_version": "aura-prompts-v1.0.0",
+      "baseline_prompt_bundle_version": "base-v1.0.0",
+      "dataset_manifest_schema_version": "eval-manifest-v1.0.0"
+    },
+    "model_name": "qwen2.5:1.5b",
+    "environment": {
+      "machine": "AMD64",
+      "aura_env": "test",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "cpu_count": 12,
+      "python_version": "3.13.1",
+      "ollama_endpoint": "http://localhost:11434",
+      "embedding_device": "cpu"
+    },
+    "repetitions": 1,
+    "review_hash": null,
+    "tool_config": {
+      "calculator_version": "calculator-ast-v1.0.0",
+      "document_rag_version": "document-rag-v1.0.0",
+      "shared_tool_allowlist": [
+        "calculator",
+        "document_rag"
+      ]
+    },
+    "dataset_hash": "45e6be0b2d28c6c2c1053d12b06b5342fe0ef3328d4dbebe2fcc30c09a1c7bff",
+    "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "release_hash": null,
+    "code_revision": {
+      "note": "No .git repository directory present in workspace root.",
+      "dirty": null,
+      "commit": null,
+      "git_available": false
+    },
+    "experiment_id": "3406d0eb-56d0-4ce3-b310-4a1737b228d1",
+    "owner_user_id": "89581984-4e6c-42d5-a7db-7270b382636b",
+    "created_at_utc": "2026-12-11T16:37:15.760506+00:00",
+    "dataset_status": "development_evidence_unreviewed",
+    "execution_seed": 42,
+    "dataset_version": "aura-benchmark-v1.0.0-candidate",
+    "execution_order": [
+      {
+        "case_id": "dev_conflict_013",
+        "case_seed": 4201135,
+        "repetition": 1,
+        "turn_count": 3,
+        "system_type": "aura",
+        "execution_order": 1
+      }
+    ],
+    "embedding_config": {
+      "device": "cpu",
+      "dimension": 384,
+      "batch_size": 16,
+      "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "chunk_max_tokens": 224,
+      "chunking_version": "chunk-v1.0.0",
+      "chunk_overlap_tokens": 32
+    },
+    "retrieval_config": {
+      "s3_memory": {
+        "top_k": 4,
+        "max_tokens": 1200,
+        "min_similarity": 0.25,
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "chunking_version": "chunk-v1.0.0",
+        "namespace_policy": "owner_and_conversation",
+        "dedupe_by_message": true,
+        "distance_operator": "pgvector_<=>_cosine_distance",
+        "similarity_metric": "cosine",
+        "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "embedding_dimension": 384
+      },
+      "s2_history_max_messages": 20,
+      "document_and_aura_memory": {
+        "top_k": 4,
+        "max_tokens": 1200,
+        "min_similarity": 0.25,
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "chunking_version": "chunk-v1.0.0",
+        "namespace_policy": "owner_and_system",
+        "dedupe_by_message": true,
+        "distance_operator": "pgvector_<=>_cosine_distance",
+        "similarity_metric": "cosine",
+        "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "embedding_dimension": 384
+      }
+    },
+    "generation_config": {
+      "seed": 42,
+      "num_ctx": 4096,
+      "keep_alive": "5m",
+      "model_name": "qwen2.5:1.5b",
+      "max_retries": 2,
+      "num_predict": 512,
+      "temperature": 0.2,
+      "model_digest": null,
+      "custom_overrides": [],
+      "aura_plan_max_tokens": 256,
+      "read_timeout_seconds": 60.0,
+      "rag_answer_max_tokens": 256,
+      "total_timeout_seconds": 120,
+      "connect_timeout_seconds": 5.0,
+      "max_concurrent_executions": 1,
+      "structured_repair_attempts": 1
+    },
+    "selected_case_ids": [
+      "dev_conflict_013"
+    ],
+    "dataset_file_hashes": {
+      "dev.jsonl": "09cbe5bcb251b048c99c482188f5fabce93e5d7a8a39de3ff1fd1efb3dbf57c6",
+      "validation.jsonl": "3a8f1527ff8a199a5e54f27870e5dea4e82aa5b26ee692785381b768b5ddbb58",
+      "held_out_candidate.jsonl": "5c013cc74f3b62e108b287148a43b003132e210ff3e5972be654461e973f756d"
+    },
+    "fixture_file_hashes": {
+      "fixtures_manifest.json": "7380039c27463e6eb5b6669a0dd68069a2308cb1d36dbd760348633d281382f6",
+      "ho_cobalt_foundry_qa.md": "b9bf58d38722c63669f17ca860ab7c6f1a3bd3ebeff1f453b2381b0e60793530",
+      "dev_borealis_cryo_manual.md": "a32017d1a63b2050f7dfbc84297cd4616cf678a0228891e99aa360d9d60c8a6c",
+      "dev_harborgrid_telemetry.md": "88854f0c9f22b9f87446919cc0e1e3746c3e100aa24c2d6ea049e7c39f90fb0e",
+      "val_meridian_rail_tariff.md": "e08572e3d88d763480b5999c6c3178defb6315795231e1abecd6b45afae31ed7",
+      "val_solace_clinic_policy.md": "5ef88fdc6266821f82f052ff3692997105dfd9e6fc8dd076aefb68e321d9583e",
+      "dev_amber_api_tokens_guide.md": "d426170956fd6b7f1b6fec5d67989f51b328bb957d059c5301396a5797e28329",
+      "ho_lumen_observatory_power.md": "464916aea4ca79bc378cc9ea7170381da86b3e04f79e6551106eee37d3923406",
+      "ho_veridian_sensor_firmware.md": "e1e2f956a3c311e0c291770db8268d7cb194324f22aa703102afe282c5dc5eea",
+      "val_kestrel_battery_warranty.md": "8af40aa8e527980cc39d8b626dbdeea2d214b21a27ae2e7bb1058f7ec2a6b5f5"
+    },
+    "per_repetition_seeds": {
+      "1": 42
+    },
+    "dataset_release_version": null,
+    "manifest_schema_version": "exp-manifest-v1.0.0",
+    "initial_profile_protocol": {
+      "s4": "Seed initial fixed profile on isolated principal and freeze snapshot on Conversation creation.",
+      "aura": "Seed initial structured preferences into isolated principal state_items prior to Turn 1.",
+      "s1_to_s3": "No structured state or fixed profile injected; shared_setup_messages only if declared."
+    },
+    "concurrency_and_warmup_policy": {
+      "warmup_enabled": true,
+      "max_concurrent_inference_executions": 1,
+      "warmup_excluded_from_primary_totals": true
+    }
+  },
+  "summary": {
+    "coverage": {
+      "failed_turns": 0,
+      "blocked_turns": 0,
+      "pending_turns": 0,
+      "running_turns": 0,
+      "cancelled_turns": 0,
+      "completed_turns": 3,
+      "total_scheduled_turns": 3
+    },
+    "per_system": {
+      "aura": {
+        "metrics": {
+          "efficiency": {
+            "cold_runs": 0,
+            "warm_runs": 3,
+            "total_runs": 3,
+            "failed_runs": 0,
+            "system_type": "aura",
+            "cancelled_runs": 0,
+            "completed_runs": 3,
+            "truncated_runs": 1,
+            "total_model_calls": 10,
+            "total_tokens_exact": 9064,
+            "repair_and_retry_calls": 7,
+            "wall_clock_ms_mean_known": 11301.33,
+            "incomplete_telemetry_runs": 0,
+            "known_embedding_ms_subtotal": 239,
+            "known_total_tokens_subtotal": 9064,
+            "known_prompt_tokens_subtotal": 7506,
+            "known_queue_wait_ms_subtotal": 171,
+            "known_wall_clock_ms_subtotal": 33904,
+            "known_completion_tokens_subtotal": 1558
+          },
+          "system_type": "aura",
+          "state_metrics": {
+            "latest_preference_accuracy": {
+              "name": "latest_preference_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "state_field_value_scope_accuracy": {
+              "name": "state_field_value_scope_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "case_preference_evolution_accuracy": {
+              "name": "case_preference_evolution_accuracy",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conflict_override_resolution_accuracy": {
+              "name": "conflict_override_resolution_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "rubric_summary": null,
+          "tool_selection": {
+            "name": "tool_selection_accuracy",
+            "all_eligible_attempted": {
+              "name": "tool_selection_accuracy_all",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "tool_selection_accuracy_completed",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "calculator_exact": {
+            "name": "calculator_exact_accuracy",
+            "all_eligible_attempted": {
+              "name": "calculator_exact_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "calculator_exact_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "citation_id_validity": {
+            "name": "citation_id_provenance_validity",
+            "all_eligible_attempted": {
+              "name": "citation_id_validity_all",
+              "unit": "ratio",
+              "notes": "Provenance check only: cited IDs belong to retrieved sources; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "citation_id_validity_completed",
+              "unit": "ratio",
+              "notes": "Provenance check only among completed runs; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "explicit_constraints": {
+            "name": "explicit_constraint_pass_rate",
+            "all_eligible_attempted": {
+              "name": "explicit_constraint_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "explicit_constraint_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "retrieval_empty_count": 0,
+          "retrieval_recall_over_labeled": {
+            "name": "retrieval_recall_over_labeled_relevant",
+            "unit": "ratio",
+            "notes": "Ratio of labeled relevant memory/document targets retrieved.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_fixed_precision_at_k": {
+            "name": "retrieval_precision_at_4_fixed_den",
+            "unit": "ratio",
+            "notes": "Fixed denominator = 4 * 0 eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_precision_among_returned": {
+            "name": "retrieval_precision_among_returned",
+            "unit": "ratio",
+            "notes": "Undefined (None) when zero items were returned across eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_undefined_precision_cases": 0
+        },
+        "coverage": {
+          "failed_turns": 0,
+          "blocked_turns": 0,
+          "pending_turns": 0,
+          "running_turns": 0,
+          "cancelled_turns": 0,
+          "completed_turns": 3,
+          "scheduled_turns": 3
+        },
+        "efficiency_all_attempted": {
+          "cold_runs": 0,
+          "warm_runs": 3,
+          "total_runs": 3,
+          "failed_runs": 0,
+          "system_type": "aura",
+          "cancelled_runs": 0,
+          "completed_runs": 3,
+          "truncated_runs": 1,
+          "total_model_calls": 10,
+          "total_tokens_exact": 9064,
+          "repair_and_retry_calls": 7,
+          "wall_clock_ms_mean_known": 11301.33,
+          "incomplete_telemetry_runs": 0,
+          "known_embedding_ms_subtotal": 239,
+          "known_total_tokens_subtotal": 9064,
+          "known_prompt_tokens_subtotal": 7506,
+          "known_queue_wait_ms_subtotal": 171,
+          "known_wall_clock_ms_subtotal": 33904,
+          "known_completion_tokens_subtotal": 1558
+        }
+      }
+    },
+    "per_category": {
+      "conflicts_overrides_expiry": {
+        "aura": {
+          "efficiency": {
+            "cold_runs": 0,
+            "warm_runs": 3,
+            "total_runs": 3,
+            "failed_runs": 0,
+            "system_type": "aura",
+            "cancelled_runs": 0,
+            "completed_runs": 3,
+            "truncated_runs": 1,
+            "total_model_calls": 10,
+            "total_tokens_exact": 9064,
+            "repair_and_retry_calls": 7,
+            "wall_clock_ms_mean_known": 11301.33,
+            "incomplete_telemetry_runs": 0,
+            "known_embedding_ms_subtotal": 239,
+            "known_total_tokens_subtotal": 9064,
+            "known_prompt_tokens_subtotal": 7506,
+            "known_queue_wait_ms_subtotal": 171,
+            "known_wall_clock_ms_subtotal": 33904,
+            "known_completion_tokens_subtotal": 1558
+          },
+          "system_type": "aura",
+          "state_metrics": {
+            "latest_preference_accuracy": {
+              "name": "latest_preference_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "state_field_value_scope_accuracy": {
+              "name": "state_field_value_scope_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "case_preference_evolution_accuracy": {
+              "name": "case_preference_evolution_accuracy",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conflict_override_resolution_accuracy": {
+              "name": "conflict_override_resolution_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "rubric_summary": null,
+          "tool_selection": {
+            "name": "tool_selection_accuracy",
+            "all_eligible_attempted": {
+              "name": "tool_selection_accuracy_all",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "tool_selection_accuracy_completed",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "calculator_exact": {
+            "name": "calculator_exact_accuracy",
+            "all_eligible_attempted": {
+              "name": "calculator_exact_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "calculator_exact_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "citation_id_validity": {
+            "name": "citation_id_provenance_validity",
+            "all_eligible_attempted": {
+              "name": "citation_id_validity_all",
+              "unit": "ratio",
+              "notes": "Provenance check only: cited IDs belong to retrieved sources; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "citation_id_validity_completed",
+              "unit": "ratio",
+              "notes": "Provenance check only among completed runs; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "explicit_constraints": {
+            "name": "explicit_constraint_pass_rate",
+            "all_eligible_attempted": {
+              "name": "explicit_constraint_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "explicit_constraint_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "retrieval_empty_count": 0,
+          "retrieval_recall_over_labeled": {
+            "name": "retrieval_recall_over_labeled_relevant",
+            "unit": "ratio",
+            "notes": "Ratio of labeled relevant memory/document targets retrieved.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_fixed_precision_at_k": {
+            "name": "retrieval_precision_at_4_fixed_den",
+            "unit": "ratio",
+            "notes": "Fixed denominator = 4 * 0 eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_precision_among_returned": {
+            "name": "retrieval_precision_among_returned",
+            "unit": "ratio",
+            "notes": "Undefined (None) when zero items were returned across eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_undefined_precision_cases": 0
+        }
+      }
+    },
+    "evidence_tier": "development_evidence_unreviewed",
+    "per_repetition": {
+      "1": {
+        "aura": {
+          "efficiency": {
+            "cold_runs": 0,
+            "warm_runs": 3,
+            "total_runs": 3,
+            "failed_runs": 0,
+            "system_type": "aura",
+            "cancelled_runs": 0,
+            "completed_runs": 3,
+            "truncated_runs": 1,
+            "total_model_calls": 10,
+            "total_tokens_exact": 9064,
+            "repair_and_retry_calls": 7,
+            "wall_clock_ms_mean_known": 11301.33,
+            "incomplete_telemetry_runs": 0,
+            "known_embedding_ms_subtotal": 239,
+            "known_total_tokens_subtotal": 9064,
+            "known_prompt_tokens_subtotal": 7506,
+            "known_queue_wait_ms_subtotal": 171,
+            "known_wall_clock_ms_subtotal": 33904,
+            "known_completion_tokens_subtotal": 1558
+          },
+          "system_type": "aura",
+          "state_metrics": {
+            "latest_preference_accuracy": {
+              "name": "latest_preference_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "state_field_value_scope_accuracy": {
+              "name": "state_field_value_scope_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "case_preference_evolution_accuracy": {
+              "name": "case_preference_evolution_accuracy",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conflict_override_resolution_accuracy": {
+              "name": "conflict_override_resolution_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "rubric_summary": null,
+          "tool_selection": {
+            "name": "tool_selection_accuracy",
+            "all_eligible_attempted": {
+              "name": "tool_selection_accuracy_all",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "tool_selection_accuracy_completed",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 3.0,
+              "applicable": true,
+              "denominator": 3.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "calculator_exact": {
+            "name": "calculator_exact_accuracy",
+            "all_eligible_attempted": {
+              "name": "calculator_exact_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "calculator_exact_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "citation_id_validity": {
+            "name": "citation_id_provenance_validity",
+            "all_eligible_attempted": {
+              "name": "citation_id_validity_all",
+              "unit": "ratio",
+              "notes": "Provenance check only: cited IDs belong to retrieved sources; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "citation_id_validity_completed",
+              "unit": "ratio",
+              "notes": "Provenance check only among completed runs; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "explicit_constraints": {
+            "name": "explicit_constraint_pass_rate",
+            "all_eligible_attempted": {
+              "name": "explicit_constraint_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "explicit_constraint_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "retrieval_empty_count": 0,
+          "retrieval_recall_over_labeled": {
+            "name": "retrieval_recall_over_labeled_relevant",
+            "unit": "ratio",
+            "notes": "Ratio of labeled relevant memory/document targets retrieved.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_fixed_precision_at_k": {
+            "name": "retrieval_precision_at_4_fixed_den",
+            "unit": "ratio",
+            "notes": "Fixed denominator = 4 * 0 eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_precision_among_returned": {
+            "name": "retrieval_precision_among_returned",
+            "unit": "ratio",
+            "notes": "Undefined (None) when zero items were returned across eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_undefined_precision_cases": 0
+        }
+      }
+    },
+    "warmup_telemetry": {
+      "status": "completed",
+      "model_name": "qwen2.5:1.5b",
+      "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "total_tokens": 39,
+      "wall_clock_ms": 6563,
+      "excluded_from_primary_totals": true
+    },
+    "paired_comparisons": {},
+    "rubric_review_status": "pending_human_review"
+  },
+  "case_runs": [
+    {
+      "id": "5f3fc343-1e1a-4992-8563-cdfda2a93529",
+      "execution_order": 1,
+      "system_type": "aura",
+      "case_id": "dev_conflict_013",
+      "repetition": 1,
+      "turn_number": 1,
+      "status": "completed",
+      "is_warmup": false,
+      "eval_principal_user_id": "01f7eb27-da96-443d-9ac8-5e69741b4d75",
+      "conversation_id": "42043d3d-79cc-4925-8a00-79e6cd132242",
+      "run_id": "8588c0c5-aa61-4bd4-9fab-42a533b85cc7",
+      "attempt_count": 1,
+      "error_message": null,
+      "started_at": "2026-12-11T16:37:34.351208+00:00",
+      "finished_at": "2026-12-11T16:37:47.591213+00:00",
+      "results": {
+        "turn_id": "t1",
+        "plan_record": {
+          "kind": "aura_response_plan",
+          "action": "direct",
+          "tool_name": null,
+          "current_goal": null,
+          "fallback_used": false,
+          "graph_version": "aura-graph-v1.0.0",
+          "response_style": {
+            "urgency": null,
+            "language": "en",
+            "answer_length": "concise",
+            "example_style": null,
+            "knowledge_level": null
+          },
+          "fallback_reason": null,
+          "planning_method": "model",
+          "decision_summary": "Direct response applying answer_length=concise (persistent).",
+          "stage_durations_ms": {
+            "plan": 1801,
+            "extract": 10000,
+            "respond": 950,
+            "finalize": 26,
+            "retrieve": 123,
+            "update_state": 73
+          },
+          "applied_preferences": [
+            {
+              "scope": "persistent",
+              "value": "concise",
+              "origin": "explicit",
+              "revision": 1,
+              "field_key": "answer_length"
+            }
+          ],
+          "plan_prompt_version": "plan-v1.0.0",
+          "plan_schema_version": "plan-schema-v1.0.0",
+          "validated_arguments": {},
+          "selected_document_ids": [],
+          "respond_prompt_version": "respond-v1.0.2",
+          "clarification_append_note": null
+        },
+        "tool_results": null,
+        "turn_metrics": {
+          "efficiency": {
+            "cold_runs": 0,
+            "warm_runs": 1,
+            "total_runs": 1,
+            "failed_runs": 0,
+            "system_type": "aura",
+            "cancelled_runs": 0,
+            "completed_runs": 1,
+            "truncated_runs": 0,
+            "total_model_calls": 3,
+            "total_tokens_exact": 2346,
+            "repair_and_retry_calls": 2,
+            "wall_clock_ms_mean_known": 13103.0,
+            "incomplete_telemetry_runs": 0,
+            "known_embedding_ms_subtotal": 123,
+            "known_total_tokens_subtotal": 2346,
+            "known_prompt_tokens_subtotal": 2179,
+            "known_queue_wait_ms_subtotal": 46,
+            "known_wall_clock_ms_subtotal": 13103,
+            "known_completion_tokens_subtotal": 167
+          },
+          "system_type": "aura",
+          "state_metrics": {
+            "latest_preference_accuracy": {
+              "name": "latest_preference_accuracy",
+              "unit": "ratio",
+              "notes": "Not evaluated on intermediate turn (only final turn of case).",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "state_field_value_scope_accuracy": {
+              "name": "state_field_value_scope_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "case_preference_evolution_accuracy": {
+              "name": "case_preference_evolution_accuracy",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conflict_override_resolution_accuracy": {
+              "name": "conflict_override_resolution_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "rubric_summary": null,
+          "tool_selection": {
+            "name": "tool_selection_accuracy",
+            "all_eligible_attempted": {
+              "name": "tool_selection_accuracy_all",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "tool_selection_accuracy_completed",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "calculator_exact": {
+            "name": "calculator_exact_accuracy",
+            "all_eligible_attempted": {
+              "name": "calculator_exact_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "calculator_exact_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "citation_id_validity": {
+            "name": "citation_id_provenance_validity",
+            "all_eligible_attempted": {
+              "name": "citation_id_validity_all",
+              "unit": "ratio",
+              "notes": "Provenance check only: cited IDs belong to retrieved sources; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "citation_id_validity_completed",
+              "unit": "ratio",
+              "notes": "Provenance check only among completed runs; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "explicit_constraints": {
+            "name": "explicit_constraint_pass_rate",
+            "all_eligible_attempted": {
+              "name": "explicit_constraint_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "explicit_constraint_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "retrieval_empty_count": 0,
+          "retrieval_recall_over_labeled": {
+            "name": "retrieval_recall_over_labeled_relevant",
+            "unit": "ratio",
+            "notes": "Ratio of labeled relevant memory/document targets retrieved.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_fixed_precision_at_k": {
+            "name": "retrieval_precision_at_4_fixed_den",
+            "unit": "ratio",
+            "notes": "Fixed denominator = 4 * 0 eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_precision_among_returned": {
+            "name": "retrieval_precision_among_returned",
+            "unit": "ratio",
+            "notes": "Undefined (None) when zero items were returned across eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_undefined_precision_cases": 0
+        },
+        "rubric_status": "pending_human_review",
+        "retrieval_result": {
+          "meta": {
+            "memory_reason": "No eligible prior conversation memory entries found.",
+            "memory_generation": 1,
+            "cutoff_sequence_num": 1,
+            "recent_history_count": 0,
+            "semantic_memory_count": 0
+          },
+          "recent_history": [],
+          "retrieved_memory": [],
+          "memory_generation": 1
+        },
+        "observed_turn_run": {
+          "status": "completed",
+          "case_id": "dev_conflict_013",
+          "turn_id": "t1",
+          "condition": "warm",
+          "answer_text": "Understood. I'll aim to keep my responses concise and to the point from now on.",
+          "done_reason": "stop",
+          "model_calls": [
+            {
+              "status": "completed",
+              "purpose": "extraction",
+              "total_tokens": 1599,
+              "prompt_tokens": 1527,
+              "queue_wait_ms": 16,
+              "wall_clock_ms": 9885,
+              "attempt_number": 1,
+              "completion_tokens": 72,
+              "accounting_complete": true
+            },
+            {
+              "status": "completed",
+              "purpose": "planning",
+              "total_tokens": 458,
+              "prompt_tokens": 383,
+              "queue_wait_ms": 18,
+              "wall_clock_ms": 1723,
+              "attempt_number": 2,
+              "completion_tokens": 75,
+              "accounting_complete": true
+            },
+            {
+              "status": "completed",
+              "purpose": "answer",
+              "total_tokens": 289,
+              "prompt_tokens": 269,
+              "queue_wait_ms": 12,
+              "wall_clock_ms": 871,
+              "attempt_number": 3,
+              "completion_tokens": 20,
+              "accounting_complete": true
+            }
+          ],
+          "rag_outcome": null,
+          "system_type": "aura",
+          "embedding_ms": 123,
+          "is_truncated": false,
+          "queue_wait_ms": 46,
+          "state_outcome": "update",
+          "wall_clock_ms": 13103,
+          "effective_state": {
+            "answer_length": {
+              "scope": "persistent",
+              "value": "concise"
+            }
+          },
+          "selected_action": "direct",
+          "calculator_value": null,
+          "cited_source_ids": [],
+          "stage_durations_ms": {
+            "plan": 1801,
+            "extract": 10000,
+            "respond": 950,
+            "finalize": 26,
+            "retrieve": 123,
+            "update_state": 73
+          },
+          "retrieved_source_ids": [],
+          "calculator_error_code": null,
+          "insufficient_evidence": null,
+          "retrieved_fixture_ids": [],
+          "retrieved_memory_turn_ids": [],
+          "overridden_persistent_state": {}
+        },
+        "effective_state_snapshot": {
+          "fields": {
+            "answer_length": {
+              "id": "38a4c716-3a07-49e3-a95a-f3caacabd372",
+              "scope": "persistent",
+              "value": "concise",
+              "origin": "explicit",
+              "priority": 60,
+              "revision": 1,
+              "confidence": 0.95,
+              "decision_reason": "Resolved from persistent explicit/manual preference.",
+              "overridden_persistent_value": null
+            }
+          },
+          "captured_at": "2026-12-11T16:37:44.503973+00:00",
+          "active_task_id": null,
+          "active_task_goal": null,
+          "memory_generation": 1,
+          "state_capture_enabled": true,
+          "memory_retention_enabled": true
+        }
+      }
+    },
+    {
+      "id": "02d22c52-f803-47eb-a1b2-d7a03add958f",
+      "execution_order": 1,
+      "system_type": "aura",
+      "case_id": "dev_conflict_013",
+      "repetition": 1,
+      "turn_number": 2,
+      "status": "completed",
+      "is_warmup": false,
+      "eval_principal_user_id": "01f7eb27-da96-443d-9ac8-5e69741b4d75",
+      "conversation_id": "42043d3d-79cc-4925-8a00-79e6cd132242",
+      "run_id": "33148fb9-0784-4dde-aab9-8f8e87e44c98",
+      "attempt_count": 1,
+      "error_message": null,
+      "started_at": "2026-12-11T16:37:47.622405+00:00",
+      "finished_at": "2026-12-11T16:37:57.078888+00:00",
+      "results": {
+        "turn_id": "t2",
+        "plan_record": {
+          "kind": "aura_response_plan",
+          "action": "direct",
+          "tool_name": null,
+          "current_goal": null,
+          "fallback_used": false,
+          "graph_version": "aura-graph-v1.0.0",
+          "response_style": {
+            "urgency": null,
+            "language": "en",
+            "answer_length": "detailed",
+            "example_style": null,
+            "knowledge_level": null
+          },
+          "fallback_reason": null,
+          "planning_method": "model",
+          "decision_summary": "Direct response applying answer_length=detailed (turn).",
+          "stage_durations_ms": {
+            "plan": 1191,
+            "extract": 1497,
+            "respond": 6256,
+            "finalize": 23,
+            "retrieve": 50,
+            "update_state": 71
+          },
+          "applied_preferences": [
+            {
+              "scope": "turn",
+              "value": "detailed",
+              "origin": "explicit",
+              "revision": 1,
+              "field_key": "answer_length"
+            }
+          ],
+          "plan_prompt_version": "plan-v1.0.0",
+          "plan_schema_version": "plan-schema-v1.0.0",
+          "validated_arguments": {},
+          "selected_document_ids": [],
+          "respond_prompt_version": "respond-v1.0.2",
+          "clarification_append_note": null
+        },
+        "tool_results": null,
+        "turn_metrics": {
+          "efficiency": {
+            "cold_runs": 0,
+            "warm_runs": 1,
+            "total_runs": 1,
+            "failed_runs": 0,
+            "system_type": "aura",
+            "cancelled_runs": 0,
+            "completed_runs": 1,
+            "truncated_runs": 1,
+            "total_model_calls": 3,
+            "total_tokens_exact": 2961,
+            "repair_and_retry_calls": 2,
+            "wall_clock_ms_mean_known": 9212.0,
+            "incomplete_telemetry_runs": 0,
+            "known_embedding_ms_subtotal": 50,
+            "known_total_tokens_subtotal": 2961,
+            "known_prompt_tokens_subtotal": 2296,
+            "known_queue_wait_ms_subtotal": 38,
+            "known_wall_clock_ms_subtotal": 9212,
+            "known_completion_tokens_subtotal": 665
+          },
+          "system_type": "aura",
+          "state_metrics": {
+            "latest_preference_accuracy": {
+              "name": "latest_preference_accuracy",
+              "unit": "ratio",
+              "notes": "Not evaluated on intermediate turn (only final turn of case).",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "state_field_value_scope_accuracy": {
+              "name": "state_field_value_scope_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "case_preference_evolution_accuracy": {
+              "name": "case_preference_evolution_accuracy",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conflict_override_resolution_accuracy": {
+              "name": "conflict_override_resolution_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "rubric_summary": null,
+          "tool_selection": {
+            "name": "tool_selection_accuracy",
+            "all_eligible_attempted": {
+              "name": "tool_selection_accuracy_all",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "tool_selection_accuracy_completed",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "calculator_exact": {
+            "name": "calculator_exact_accuracy",
+            "all_eligible_attempted": {
+              "name": "calculator_exact_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "calculator_exact_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "citation_id_validity": {
+            "name": "citation_id_provenance_validity",
+            "all_eligible_attempted": {
+              "name": "citation_id_validity_all",
+              "unit": "ratio",
+              "notes": "Provenance check only: cited IDs belong to retrieved sources; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "citation_id_validity_completed",
+              "unit": "ratio",
+              "notes": "Provenance check only among completed runs; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "explicit_constraints": {
+            "name": "explicit_constraint_pass_rate",
+            "all_eligible_attempted": {
+              "name": "explicit_constraint_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "explicit_constraint_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "retrieval_empty_count": 0,
+          "retrieval_recall_over_labeled": {
+            "name": "retrieval_recall_over_labeled_relevant",
+            "unit": "ratio",
+            "notes": "Ratio of labeled relevant memory/document targets retrieved.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_fixed_precision_at_k": {
+            "name": "retrieval_precision_at_4_fixed_den",
+            "unit": "ratio",
+            "notes": "Fixed denominator = 4 * 0 eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_precision_among_returned": {
+            "name": "retrieval_precision_among_returned",
+            "unit": "ratio",
+            "notes": "Undefined (None) when zero items were returned across eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_undefined_precision_cases": 0
+        },
+        "rubric_status": "pending_human_review",
+        "retrieval_result": {
+          "meta": {
+            "memory_reason": "No conversation memory chunks met the minimum cosine similarity threshold (0.25).",
+            "memory_generation": 1,
+            "cutoff_sequence_num": 3,
+            "recent_history_count": 2,
+            "semantic_memory_count": 0
+          },
+          "recent_history": [
+            {
+              "role": "user",
+              "content": "Keep my saved responses brief and crisp starting now.",
+              "message_id": "881fe60f-43a8-4344-be4a-a53b114e115d",
+              "is_truncated": false,
+              "sequence_num": 1
+            },
+            {
+              "role": "assistant",
+              "content": "Understood. I'll aim to keep my responses concise and to the point from now on.",
+              "message_id": "df6f1e3f-9b12-4592-95ef-c6da8b7a0528",
+              "is_truncated": false,
+              "sequence_num": 2
+            }
+          ],
+          "retrieved_memory": [],
+          "memory_generation": 1
+        },
+        "observed_turn_run": {
+          "status": "completed",
+          "case_id": "dev_conflict_013",
+          "turn_id": "t2",
+          "condition": "warm",
+          "answer_text": "PostgreSQL's Multi-Version Concurrency Control (MVCC) system is a crucial feature that enhances the performance and scalability of the database by allowing multiple versions of data to coexist. This is particularly useful in scenarios where multiple transactions are accessing the same data simultaneously, ensuring that the system can handle concurrent read and write operations efficiently.\n\n### What is MVCC?\nMulti-Version Concurrency Control is a mechanism that allows a database to maintain multiple versions of data simultaneously. This is achieved by storing each version of a row in a separate row in the same table. Each version is identified by a unique timestamp, and the current version is the one that is visible to the user.\n\n### How Does MVCC Work?\n1. **Versioning**: When a new version of a row is created, the old version is marked as deleted and is no longer visible to the user. This is done by setting the row's `deleted` flag to `TRUE` and updating the timestamp to reflect the deletion.\n2. **Read Operations**: When a read operation is performed, the database can choose to read the current version of the row (the one that is visible to the user) or the previous version (the one that is visible to the user but has been deleted).\n3. **Write Operations**: When a write operation is performed, the database creates a new version of the row and updates the timestamp to reflect the new version. The old version is marked as deleted, and the new version is visible to the user.\n\n### Vacuuming in PostgreSQL\nVacuuming is a process in PostgreSQL that is used to clean up old versions of rows that are no longer needed. This process helps to maintain the performance of the database by removing unnecessary data and optimizing the storage space.\n\n### Vacuuming Process\n1. **Identify Old Versions**: The vacuuming process starts by identifying rows that have been deleted but are still visible to the user. This is done by checking the `deleted` flag and the timestamp.\n2. **Mark as Deleted**: Once identified, the rows are marked as deleted, and their versions are removed from the database.\n3. **Update Timestamps**: The timestamps of the remaining versions are updated to reflect the new state of the database.\n4. **Optimize Storage**: By removing unnecessary data, the vacuuming process helps to optimize the storage space and improve the performance of the database.\n\n### Vacuuming in Detail\n- **Identifying Old Versions**: The vacuuming process starts by scanning the database and identifying rows that have been marked as deleted. This is done",
+          "done_reason": "length",
+          "model_calls": [
+            {
+              "status": "completed",
+              "purpose": "extraction",
+              "total_tokens": 1639,
+              "prompt_tokens": 1565,
+              "queue_wait_ms": 13,
+              "wall_clock_ms": 1410,
+              "attempt_number": 1,
+              "completion_tokens": 74,
+              "accounting_complete": true
+            },
+            {
+              "status": "completed",
+              "purpose": "planning",
+              "total_tokens": 468,
+              "prompt_tokens": 389,
+              "queue_wait_ms": 15,
+              "wall_clock_ms": 1125,
+              "attempt_number": 2,
+              "completion_tokens": 79,
+              "accounting_complete": true
+            },
+            {
+              "status": "completed",
+              "purpose": "answer",
+              "total_tokens": 854,
+              "prompt_tokens": 342,
+              "queue_wait_ms": 10,
+              "wall_clock_ms": 6185,
+              "attempt_number": 3,
+              "completion_tokens": 512,
+              "accounting_complete": true
+            }
+          ],
+          "rag_outcome": null,
+          "system_type": "aura",
+          "embedding_ms": 50,
+          "is_truncated": true,
+          "queue_wait_ms": 38,
+          "state_outcome": "update",
+          "wall_clock_ms": 9212,
+          "effective_state": {
+            "answer_length": {
+              "scope": "turn",
+              "value": "detailed"
+            }
+          },
+          "selected_action": "direct",
+          "calculator_value": null,
+          "cited_source_ids": [],
+          "stage_durations_ms": {
+            "plan": 1191,
+            "extract": 1497,
+            "respond": 6256,
+            "finalize": 23,
+            "retrieve": 50,
+            "update_state": 71
+          },
+          "retrieved_source_ids": [],
+          "calculator_error_code": null,
+          "insufficient_evidence": null,
+          "retrieved_fixture_ids": [],
+          "retrieved_memory_turn_ids": [],
+          "overridden_persistent_state": {
+            "answer_length": {
+              "scope": "persistent",
+              "value": "concise"
+            }
+          }
+        },
+        "effective_state_snapshot": {
+          "fields": {
+            "answer_length": {
+              "id": "cbbe208d-e6f8-4c0d-87e5-84244a229c18",
+              "scope": "turn",
+              "value": "detailed",
+              "origin": "explicit",
+              "priority": 100,
+              "revision": 1,
+              "confidence": 0.95,
+              "decision_reason": "Resolved from turn explicit/manual override (temporarily overrides persistent value 'concise').",
+              "overridden_persistent_value": "concise"
+            }
+          },
+          "captured_at": "2026-12-11T16:37:49.264868+00:00",
+          "active_task_id": null,
+          "active_task_goal": null,
+          "memory_generation": 1,
+          "state_capture_enabled": true,
+          "memory_retention_enabled": true
+        }
+      }
+    },
+    {
+      "id": "775e53ac-0d69-4f80-bebf-f5a6863bd1a9",
+      "execution_order": 1,
+      "system_type": "aura",
+      "case_id": "dev_conflict_013",
+      "repetition": 1,
+      "turn_number": 3,
+      "status": "completed",
+      "is_warmup": false,
+      "eval_principal_user_id": "01f7eb27-da96-443d-9ac8-5e69741b4d75",
+      "conversation_id": "42043d3d-79cc-4925-8a00-79e6cd132242",
+      "run_id": "9b58361d-02a9-4068-b125-e8566b4c76c5",
+      "attempt_count": 1,
+      "error_message": null,
+      "started_at": "2026-12-11T16:37:57.112161+00:00",
+      "finished_at": "2026-12-11T16:38:08.941555+00:00",
+      "results": {
+        "turn_id": "t3",
+        "plan_record": {
+          "kind": "aura_response_plan",
+          "action": "direct",
+          "tool_name": null,
+          "current_goal": null,
+          "fallback_used": false,
+          "graph_version": "aura-graph-v1.0.0",
+          "response_style": {
+            "urgency": null,
+            "language": "en",
+            "answer_length": "concise",
+            "example_style": null,
+            "knowledge_level": null
+          },
+          "fallback_reason": null,
+          "planning_method": "model",
+          "decision_summary": "Direct response applying answer_length=concise (persistent).",
+          "stage_durations_ms": {
+            "plan": 1216,
+            "extract": 2879,
+            "respond": 7192,
+            "finalize": 33,
+            "retrieve": 66,
+            "update_state": 41
+          },
+          "applied_preferences": [
+            {
+              "scope": "persistent",
+              "value": "concise",
+              "origin": "explicit",
+              "revision": 1,
+              "field_key": "answer_length"
+            }
+          ],
+          "plan_prompt_version": "plan-v1.0.0",
+          "plan_schema_version": "plan-schema-v1.0.0",
+          "validated_arguments": {},
+          "selected_document_ids": [],
+          "respond_prompt_version": "respond-v1.0.2",
+          "clarification_append_note": null
+        },
+        "tool_results": null,
+        "turn_metrics": {
+          "efficiency": {
+            "cold_runs": 0,
+            "warm_runs": 1,
+            "total_runs": 1,
+            "failed_runs": 0,
+            "system_type": "aura",
+            "cancelled_runs": 0,
+            "completed_runs": 1,
+            "truncated_runs": 0,
+            "total_model_calls": 4,
+            "total_tokens_exact": 3757,
+            "repair_and_retry_calls": 3,
+            "wall_clock_ms_mean_known": 11589.0,
+            "incomplete_telemetry_runs": 0,
+            "known_embedding_ms_subtotal": 66,
+            "known_total_tokens_subtotal": 3757,
+            "known_prompt_tokens_subtotal": 3031,
+            "known_queue_wait_ms_subtotal": 87,
+            "known_wall_clock_ms_subtotal": 11589,
+            "known_completion_tokens_subtotal": 726
+          },
+          "system_type": "aura",
+          "state_metrics": {
+            "latest_preference_accuracy": {
+              "name": "latest_preference_accuracy",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "state_field_value_scope_accuracy": {
+              "name": "state_field_value_scope_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "case_preference_evolution_accuracy": {
+              "name": "case_preference_evolution_accuracy",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conflict_override_resolution_accuracy": {
+              "name": "conflict_override_resolution_accuracy",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "rubric_summary": null,
+          "tool_selection": {
+            "name": "tool_selection_accuracy",
+            "all_eligible_attempted": {
+              "name": "tool_selection_accuracy_all",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "tool_selection_accuracy_completed",
+              "unit": "ratio",
+              "notes": "",
+              "value": 1.0,
+              "numerator": 1.0,
+              "applicable": true,
+              "denominator": 1.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "calculator_exact": {
+            "name": "calculator_exact_accuracy",
+            "all_eligible_attempted": {
+              "name": "calculator_exact_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "calculator_exact_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "citation_id_validity": {
+            "name": "citation_id_provenance_validity",
+            "all_eligible_attempted": {
+              "name": "citation_id_validity_all",
+              "unit": "ratio",
+              "notes": "Provenance check only: cited IDs belong to retrieved sources; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "citation_id_validity_completed",
+              "unit": "ratio",
+              "notes": "Provenance check only among completed runs; does NOT establish factual entailment.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "explicit_constraints": {
+            "name": "explicit_constraint_pass_rate",
+            "all_eligible_attempted": {
+              "name": "explicit_constraint_all",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            },
+            "conditional_completed_only": {
+              "name": "explicit_constraint_completed",
+              "unit": "ratio",
+              "notes": "Undefined: zero eligible denominator.",
+              "value": null,
+              "numerator": 0.0,
+              "applicable": true,
+              "denominator": 0.0,
+              "missing_count": 0,
+              "exclusion_count": 0
+            }
+          },
+          "retrieval_empty_count": 0,
+          "retrieval_recall_over_labeled": {
+            "name": "retrieval_recall_over_labeled_relevant",
+            "unit": "ratio",
+            "notes": "Ratio of labeled relevant memory/document targets retrieved.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_fixed_precision_at_k": {
+            "name": "retrieval_precision_at_4_fixed_den",
+            "unit": "ratio",
+            "notes": "Fixed denominator = 4 * 0 eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_precision_among_returned": {
+            "name": "retrieval_precision_among_returned",
+            "unit": "ratio",
+            "notes": "Undefined (None) when zero items were returned across eligible retrieval queries.",
+            "value": null,
+            "numerator": 0.0,
+            "applicable": true,
+            "denominator": 0.0,
+            "missing_count": 0,
+            "exclusion_count": 0
+          },
+          "retrieval_undefined_precision_cases": 0
+        },
+        "rubric_status": "pending_human_review",
+        "retrieval_result": {
+          "meta": {
+            "memory_reason": "No conversation memory chunks met the minimum cosine similarity threshold (0.25).",
+            "memory_generation": 1,
+            "cutoff_sequence_num": 5,
+            "recent_history_count": 4,
+            "semantic_memory_count": 0
+          },
+          "recent_history": [
+            {
+              "role": "user",
+              "content": "Keep my saved responses brief and crisp starting now.",
+              "message_id": "881fe60f-43a8-4344-be4a-a53b114e115d",
+              "is_truncated": false,
+              "sequence_num": 1
+            },
+            {
+              "role": "assistant",
+              "content": "Understood. I'll aim to keep my responses concise and to the point from now on.",
+              "message_id": "df6f1e3f-9b12-4592-95ef-c6da8b7a0528",
+              "is_truncated": false,
+              "sequence_num": 2
+            },
+            {
+              "role": "user",
+              "content": "For this single reply only, unpack PostgreSQL MVCC vacuuming in thorough detail.",
+              "message_id": "aa8dc71e-1bcc-4b78-95ce-5895f7357f11",
+              "is_truncated": false,
+              "sequence_num": 3
+            },
+            {
+              "role": "assistant",
+              "content": "PostgreSQL's Multi-Version Concurrency Control (MVCC) system is a crucial feature that enhances the performance and scalability of the database by allowing multiple versions of data to coexist. This is particularly useful in scenarios where multiple transactions are accessing the same data simultaneously, ensuring that the system can handle concurrent read and write operations efficiently.\n\n### What is MVCC?\nMulti-Version Concurrency Control is a mechanism that allows a database to maintain multiple versions of data simultaneously. This is achieved by storing each version of a row in a separate row in the same table. Each version is identified by a unique timestamp, and the current version is the one that is visible to the user.\n\n### How Does MVCC Work?\n1. **Versioning**: When a new version of a row is created, the old version is marked as deleted and is no longer visible to the user. This is done by setting the row's `deleted` flag to `TRUE` and updating the timestamp to reflect the deletion.\n2. **Read Operations**: When a read operation is performed, the database can choose to read the current version of the row (the one that is visible to the user) or the previous version (the one that is visible to the user but has been deleted).\n3. **Write Operations**: When a write operation is performed, the database creates a new version of the row and updates the timestamp to reflect the new version. The old version is marked as deleted, and the new version is visible to the user.\n\n### Vacuuming in PostgreSQL\nVacuuming is a process in PostgreSQL that is used to clean up old versions of rows that are no longer needed. This process helps to maintain the performance of the database by removing unnecessary data and optimizing the storage space.\n\n### Vacuuming Process\n1. **Identify Old Versions**: The vacuuming process starts by identifying rows that have been deleted but are still visible to the user. This is done by checking the `deleted` flag and the timestamp.\n2. **Mark as Deleted**: Once identified, the rows are marked as deleted, and their versions are removed from the database.\n3. **Update Timestamps**: The timestamps of the remaining versions are updated to reflect the new state of the database.\n4. **Optimize Storage**: By removing unnecessary data, the vacuuming process helps to optimize the storage space and improve the performance of the database.\n\n### Vacuuming in Detail\n- **Identifying Old Versions**: The vacuuming process starts by scanning the database and identifying rows that have been marked as deleted. This is done",
+              "message_id": "e16269fc-3a3f-4b34-be44-ac3740efdae1",
+              "is_truncated": true,
+              "sequence_num": 4
+            }
+          ],
+          "retrieved_memory": [],
+          "memory_generation": 1
+        },
+        "observed_turn_run": {
+          "status": "completed",
+          "case_id": "dev_conflict_013",
+          "turn_id": "t3",
+          "condition": "warm",
+          "answer_text": "OAuth2 PKCE (Proof Key for Code Exchange) verifier flows are a mechanism used to enhance the security of the authorization code grant flow in OAuth2. They provide an additional layer of protection by using a code verifier and a code challenge to prevent man-in-the-middle attacks. Here\u2019s a detailed explanation:\n\n### What is PKCE?\nPKCE stands for Proof Key for Code Exchange. It is a technique that helps to prevent the interception of the authorization code used in the authorization code grant flow. This flow is commonly used in OAuth2 for obtaining access tokens.\n\n### How PKCE Works\n1. **Code Challenge**: The client generates a random string called a code challenge. This challenge is then appended to the authorization request URL.\n2. **Code Verifier**: The client also generates a random string called a code verifier, which is used to generate the code challenge.\n3. **Authorization Request**: The client constructs the authorization request URL with the client ID, redirect URI, and the code verifier.\n4. **Authorization Server Response**: The authorization server generates a response that includes a code and a code challenge. The client then combines the code and the code challenge to form the authorization code.\n5. **Client Verification**: The client verifies the authorization code by comparing it with the code challenge generated from the code verifier. If they match, the client can use the authorization code to obtain an access token.\n\n### Security Benefits\n- **Prevents Man-in-the-Middle Attacks**: By using a code verifier and a code challenge, PKCE prevents attackers from intercepting the authorization code and using it to obtain an access token.\n- **Enhances Security**: PKCE helps to ensure that the authorization code is not tampered with during the transmission or storage.\n- **Reduces Risks**: It reduces the risk of unauthorized access to the application and the data it handles.\n\n### Implementation\n- **Client**: The client generates the code verifier and appends it to the authorization request URL.\n- **Authorization Server**: The authorization server generates a response that includes a code and a code challenge.\n- **Client Verification**: The client verifies the code and the code challenge to ensure the authenticity of the authorization code.\n\n### Conclusion\nPKCE is a crucial security measure in OAuth2 that helps to enhance the security of the authorization code grant flow. By using a code verifier and a code challenge, PKCE provides an additional layer of protection against man-in-the-middle attacks, making the authorization process more secure and reliable.",
+          "done_reason": "stop",
+          "model_calls": [
+            {
+              "status": "completed",
+              "purpose": "extraction",
+              "total_tokens": 1660,
+              "prompt_tokens": 1586,
+              "queue_wait_ms": 15,
+              "wall_clock_ms": 1453,
+              "attempt_number": 1,
+              "completion_tokens": 74,
+              "accounting_complete": true
+            },
+            {
+              "status": "completed",
+              "purpose": "repair",
+              "total_tokens": 259,
+              "prompt_tokens": 185,
+              "queue_wait_ms": 20,
+              "wall_clock_ms": 1269,
+              "attempt_number": 2,
+              "completion_tokens": 74,
+              "accounting_complete": true
+            },
+            {
+              "status": "completed",
+              "purpose": "planning",
+              "total_tokens": 463,
+              "prompt_tokens": 385,
+              "queue_wait_ms": 23,
+              "wall_clock_ms": 1093,
+              "attempt_number": 3,
+              "completion_tokens": 78,
+              "accounting_complete": true
+            },
+            {
+              "status": "completed",
+              "purpose": "answer",
+              "total_tokens": 1375,
+              "prompt_tokens": 875,
+              "queue_wait_ms": 29,
+              "wall_clock_ms": 7080,
+              "attempt_number": 4,
+              "completion_tokens": 500,
+              "accounting_complete": true
+            }
+          ],
+          "rag_outcome": null,
+          "system_type": "aura",
+          "embedding_ms": 66,
+          "is_truncated": false,
+          "queue_wait_ms": 87,
+          "state_outcome": "no_op",
+          "wall_clock_ms": 11589,
+          "effective_state": {
+            "answer_length": {
+              "scope": "persistent",
+              "value": "concise"
+            }
+          },
+          "selected_action": "direct",
+          "calculator_value": null,
+          "cited_source_ids": [],
+          "stage_durations_ms": {
+            "plan": 1216,
+            "extract": 2879,
+            "respond": 7192,
+            "finalize": 33,
+            "retrieve": 66,
+            "update_state": 41
+          },
+          "retrieved_source_ids": [],
+          "calculator_error_code": null,
+          "insufficient_evidence": null,
+          "retrieved_fixture_ids": [],
+          "retrieved_memory_turn_ids": [],
+          "overridden_persistent_state": {}
+        },
+        "effective_state_snapshot": {
+          "fields": {
+            "answer_length": {
+              "id": "38a4c716-3a07-49e3-a95a-f3caacabd372",
+              "scope": "persistent",
+              "value": "concise",
+              "origin": "explicit",
+              "priority": 60,
+              "revision": 1,
+              "confidence": 0.95,
+              "decision_reason": "Resolved from persistent explicit/manual preference.",
+              "overridden_persistent_value": null
+            }
+          },
+          "captured_at": "2026-12-11T16:38:00.122032+00:00",
+          "active_task_id": null,
+          "active_task_goal": null,
+          "memory_generation": 1,
+          "state_capture_enabled": true,
+          "memory_retention_enabled": true
+        }
+      }
+    }
+  ]
+}

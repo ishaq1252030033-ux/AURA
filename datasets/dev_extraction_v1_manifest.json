@@ -1,0 +1,9 @@
+{
+  "dataset_id": "dev_extraction_v1",
+  "version": "1.0.0",
+  "purpose": "Module 6 extraction development & calibration benchmark (kept strictly separate from Module 11 held-out evaluation benchmark).",
+  "case_count": 44,
+  "review_status": "unreviewed_dev_synthetic",
+  "human_reviewed": false,
+  "path": "datasets/dev_extraction_v1.jsonl"
+}

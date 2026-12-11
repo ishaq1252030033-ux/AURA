@@ -1,0 +1,110 @@
+name: AURA Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  backend-and-contracts:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg16
+        env:
+          POSTGRES_USER: aura_user
+          POSTGRES_PASSWORD: ci_test_password
+          POSTGRES_DB: aura_test_db
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd="pg_isready -U aura_user -d aura_test_db"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.13"
+          enable-cache: true
+
+      - name: Install locked CPU-only backend dependencies
+        working-directory: apps/api
+        run: uv sync --frozen
+
+      - name: Provision pinned CPU embedding snapshot
+        working-directory: apps/api
+        env:
+          EMBEDDING_LOCAL_FILES_ONLY: "false"
+        run: |
+          uv run python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2', revision='1110a243fdf4706b3f48f1d95db1a4f5529b4d41', device='cpu', local_files_only=False)"
+
+      - name: Run non-live backend regression & database suite
+        working-directory: apps/api
+        env:
+          AURA_ENV: test
+          AURA_TEST_DATABASE_URL: postgresql+psycopg://aura_user:ci_test_password@127.0.0.1:5433/aura_test_db
+          DATABASE_URL: postgresql+psycopg://aura_user:ci_test_password@127.0.0.1:5433/aura_test_db
+          EMBEDDING_LOCAL_FILES_ONLY: "true"
+        run: uv run pytest -v
+
+      - name: Check OpenAPI schema contract parity
+        working-directory: apps/api
+        run: uv run python ../../scripts/export_openapi.py --check
+
+  frontend-and-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "10.28.2"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+
+      - name: Install frozen frontend dependencies
+        working-directory: apps/web
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify TypeScript & OpenAPI client parity
+        working-directory: apps/web
+        run: pnpm run check:contract
+
+      - name: Build production SPA bundle
+        working-directory: apps/web
+        run: pnpm run build
+
+      - name: Verify preview fixtures excluded from production bundle
+        run: |
+          if grep -rnE "Sample data — component preview|previewFixtures|PREVIEW_EXPERIMENT" apps/web/dist/assets/*.js; then
+            echo "ERROR: Preview fixtures leaked into production bundle!"
+            exit 1
+          fi
+
+  container-image-builds:
+    runs-on: ubuntu-latest
+    needs: [backend-and-contracts, frontend-and-bundle]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build CPU-only AURA API & worker image
+        run: docker build -f apps/api/Dockerfile -t aura-api:ci .
+
+      - name: Build AURA web gateway image (Caddy + Vite dist)
+        run: docker build -f apps/web/Dockerfile -t aura-web:ci .

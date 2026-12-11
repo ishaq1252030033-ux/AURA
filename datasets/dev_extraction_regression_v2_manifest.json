@@ -1,0 +1,9 @@
+{
+  "dataset_id": "dev_extraction_regression_v2",
+  "version": "2.0.0",
+  "purpose": "Targeted development regression cases covering failure modes, semantic evidence, mixed clauses, self-corrections, and unseen paraphrases (separate from dev_extraction_v1.jsonl and later Module 11 held-out benchmark).",
+  "case_count": 12,
+  "review_status": "unreviewed_dev_synthetic",
+  "human_reviewed": false,
+  "path": "datasets/dev_extraction_regression_v2.jsonl"
+}

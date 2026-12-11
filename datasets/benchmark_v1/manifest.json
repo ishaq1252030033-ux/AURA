@@ -1,0 +1,139 @@
+{
+  "manifest_schema_version": "eval-manifest-v1.0.0",
+  "dataset_version": "aura-benchmark-v1.0.0-candidate",
+  "case_schema_version": "eval-case-v1.0.0",
+  "created_at": "2026-12-11T15:10:00Z",
+  "origin": "synthetic",
+  "human_reviewed": false,
+  "review_status": "pending_review",
+  "held_out_status": "held_out_candidate_unreviewed",
+  "counts_by_split": {
+    "dev": 30,
+    "validation": 30,
+    "held_out_candidate": 60
+  },
+  "turns_by_split": {
+    "dev": 112,
+    "validation": 112,
+    "held_out_candidate": 225
+  },
+  "counts_by_category": {
+    "stable_preferences": 16,
+    "explicit_preference_changes": 16,
+    "multi_step_evolution": 16,
+    "conflicts_overrides_expiry": 19,
+    "goal_task_changes": 17,
+    "tool_and_answerability": 19,
+    "noisy_distractors": 17
+  },
+  "split_category_matrix": {
+    "dev": {
+      "stable_preferences": {
+        "cases": 4,
+        "turns": 16
+      },
+      "explicit_preference_changes": {
+        "cases": 4,
+        "turns": 17
+      },
+      "multi_step_evolution": {
+        "cases": 4,
+        "turns": 16
+      },
+      "conflicts_overrides_expiry": {
+        "cases": 5,
+        "turns": 16
+      },
+      "goal_task_changes": {
+        "cases": 4,
+        "turns": 12
+      },
+      "tool_and_answerability": {
+        "cases": 5,
+        "turns": 15
+      },
+      "noisy_distractors": {
+        "cases": 4,
+        "turns": 20
+      }
+    },
+    "validation": {
+      "stable_preferences": {
+        "cases": 4,
+        "turns": 16
+      },
+      "explicit_preference_changes": {
+        "cases": 4,
+        "turns": 17
+      },
+      "multi_step_evolution": {
+        "cases": 4,
+        "turns": 16
+      },
+      "conflicts_overrides_expiry": {
+        "cases": 5,
+        "turns": 16
+      },
+      "goal_task_changes": {
+        "cases": 4,
+        "turns": 12
+      },
+      "tool_and_answerability": {
+        "cases": 5,
+        "turns": 15
+      },
+      "noisy_distractors": {
+        "cases": 4,
+        "turns": 20
+      }
+    },
+    "held_out_candidate": {
+      "stable_preferences": {
+        "cases": 8,
+        "turns": 32
+      },
+      "explicit_preference_changes": {
+        "cases": 8,
+        "turns": 33
+      },
+      "multi_step_evolution": {
+        "cases": 8,
+        "turns": 32
+      },
+      "conflicts_overrides_expiry": {
+        "cases": 9,
+        "turns": 29
+      },
+      "goal_task_changes": {
+        "cases": 9,
+        "turns": 27
+      },
+      "tool_and_answerability": {
+        "cases": 9,
+        "turns": 27
+      },
+      "noisy_distractors": {
+        "cases": 9,
+        "turns": 45
+      }
+    }
+  },
+  "total_cases": 120,
+  "total_turns": 449,
+  "fixtures_count": 9,
+  "file_hashes": {
+    "dev.jsonl": "09cbe5bcb251b048c99c482188f5fabce93e5d7a8a39de3ff1fd1efb3dbf57c6",
+    "validation.jsonl": "3a8f1527ff8a199a5e54f27870e5dea4e82aa5b26ee692785381b768b5ddbb58",
+    "held_out_candidate.jsonl": "5c013cc74f3b62e108b287148a43b003132e210ff3e5972be654461e973f756d",
+    "fixtures_manifest.json": "7380039c27463e6eb5b6669a0dd68069a2308cb1d36dbd760348633d281382f6",
+    "dev_harborgrid_telemetry.md": "88854f0c9f22b9f87446919cc0e1e3746c3e100aa24c2d6ea049e7c39f90fb0e",
+    "dev_borealis_cryo_manual.md": "a32017d1a63b2050f7dfbc84297cd4616cf678a0228891e99aa360d9d60c8a6c",
+    "dev_amber_api_tokens_guide.md": "d426170956fd6b7f1b6fec5d67989f51b328bb957d059c5301396a5797e28329",
+    "val_solace_clinic_policy.md": "5ef88fdc6266821f82f052ff3692997105dfd9e6fc8dd076aefb68e321d9583e",
+    "val_meridian_rail_tariff.md": "e08572e3d88d763480b5999c6c3178defb6315795231e1abecd6b45afae31ed7",
+    "val_kestrel_battery_warranty.md": "8af40aa8e527980cc39d8b626dbdeea2d214b21a27ae2e7bb1058f7ec2a6b5f5",
+    "ho_veridian_sensor_firmware.md": "e1e2f956a3c311e0c291770db8268d7cb194324f22aa703102afe282c5dc5eea",
+    "ho_cobalt_foundry_qa.md": "b9bf58d38722c63669f17ca860ab7c6f1a3bd3ebeff1f453b2381b0e60793530",
+    "ho_lumen_observatory_power.md": "464916aea4ca79bc378cc9ea7170381da86b3e04f79e6551106eee37d3923406"
+  }
+}

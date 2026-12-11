@@ -1,0 +1,47 @@
+# AURA Local HTTP Gateway (Configuration A — loopback-only local use)
+# Terminates HTTP on :8080, serves production SPA static assets, and proxies /api/* without SSE buffering.
+
+:8080 {
+	encode gzip
+
+	# Sanitized request access log excluding headers/cookies/queries
+	log {
+		output stdout
+		format filter {
+			fields {
+				request>headers delete
+				request>uri_query delete
+			}
+			wrap json
+		}
+	}
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+
+	handle /api/* {
+		request_body {
+			max_size 15MB
+		}
+		reverse_proxy api:8000 {
+			flush_interval -1
+			transport http {
+				dial_timeout 10s
+				response_header_timeout 300s
+				read_timeout 300s
+			}
+		}
+	}
+
+	handle {
+		root * /srv/aura-web
+		try_files {path} /index.html
+		file_server
+	}
+}

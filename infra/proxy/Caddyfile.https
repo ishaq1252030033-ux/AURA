@@ -1,0 +1,61 @@
+# AURA HTTPS Termination Gateway (Configuration B — same-origin HTTPS + Secure cookies)
+# Requires server-configured AURA_PUBLIC_HOST (e.g. aura.example.internal or localhost) and
+# AURA_PUBLIC_ORIGIN (e.g. https://aura.example.internal or https://localhost:18443).
+# For local HTTPS testing without public CA, CADDY_TLS_MODE=internal issues a local internal CA cert.
+
+{
+	auto_https disable_redirects
+}
+
+https://{$AURA_PUBLIC_HOST} {
+	tls {$CADDY_TLS_MODE:internal}
+
+	encode gzip
+
+	log {
+		output stdout
+		format filter {
+			fields {
+				request>headers delete
+				request>uri_query delete
+			}
+			wrap json
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+
+	handle /api/* {
+		request_body {
+			max_size 15MB
+		}
+		reverse_proxy api:8000 {
+			flush_interval -1
+			header_up X-Forwarded-Proto https
+			transport http {
+				dial_timeout 10s
+				response_header_timeout 300s
+				read_timeout 300s
+			}
+		}
+	}
+
+	handle {
+		root * /srv/aura-web
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# Redirect HTTP requests strictly to server-configured AURA_PUBLIC_ORIGIN (never trusting Request Host).
+:80 {
+	redir {$AURA_PUBLIC_ORIGIN}{uri} 308
+}

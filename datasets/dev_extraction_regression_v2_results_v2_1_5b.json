@@ -1,0 +1,997 @@
+{
+  "dataset": "datasets\\dev_extraction_regression_v2.jsonl",
+  "prompt_version": "extract-v2.0.1",
+  "schema_version": "extract-schema-v1.2.0",
+  "model": "qwen2.5:1.5b",
+  "model_metadata": {
+    "name": "qwen2.5:1.5b",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "parameter_size": "1.5B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 32768
+  },
+  "generation_config": {
+    "model": "qwen2.5:1.5b",
+    "temperature": 0.0,
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "seed": 42,
+    "keep_alive": "5m",
+    "connect_timeout_seconds": 5.0,
+    "read_timeout_seconds": 60.0,
+    "total_timeout_seconds": 120.0,
+    "max_retries": 2,
+    "structured_repair_attempts": 1
+  },
+  "raw_model_metrics": {
+    "stage": "raw_model",
+    "cases_total": 12,
+    "exact_match_count": 4,
+    "exact_match_rate": 0.3333,
+    "update_tp": 4,
+    "update_fp": 10,
+    "update_fn": 6,
+    "update_precision": 0.2857,
+    "update_recall": 0.4,
+    "noop_cases": 3,
+    "noop_false_positives": 2,
+    "noop_false_positive_rate": 0.6667,
+    "scope_correct": 5,
+    "scope_evaluated": 8,
+    "scope_accuracy": 0.625,
+    "json_valid_cases": 12,
+    "json_validity_rate": 1.0,
+    "repaired_cases": 5,
+    "repair_rate": 0.4167,
+    "fallback_cases": 4,
+    "fallback_rate": 0.3333,
+    "prompt_tokens_total": 19284,
+    "completion_tokens_total": 1271,
+    "total_tokens": 20555,
+    "mean_latency_ms": 2297.3,
+    "median_latency_ms": 1662.5,
+    "p95_latency_ms": 10384
+  },
+  "validated_repaired_metrics": {
+    "stage": "validated_repaired",
+    "cases_total": 12,
+    "exact_match_count": 8,
+    "exact_match_rate": 0.6667,
+    "update_tp": 6,
+    "update_fp": 0,
+    "update_fn": 4,
+    "update_precision": 1.0,
+    "update_recall": 0.6,
+    "noop_cases": 3,
+    "noop_false_positives": 0,
+    "noop_false_positive_rate": 0.0,
+    "scope_correct": 6,
+    "scope_evaluated": 6,
+    "scope_accuracy": 1.0,
+    "json_valid_cases": 12,
+    "json_validity_rate": 1.0,
+    "repaired_cases": 5,
+    "repair_rate": 0.4167,
+    "fallback_cases": 4,
+    "fallback_rate": 0.3333,
+    "prompt_tokens_total": 19284,
+    "completion_tokens_total": 1271,
+    "total_tokens": 20555,
+    "mean_latency_ms": 2297.3,
+    "median_latency_ms": 1662.5,
+    "p95_latency_ms": 10384
+  },
+  "final_pipeline_metrics": {
+    "stage": "final_pipeline",
+    "cases_total": 12,
+    "exact_match_count": 12,
+    "exact_match_rate": 1.0,
+    "update_tp": 10,
+    "update_fp": 0,
+    "update_fn": 0,
+    "update_precision": 1.0,
+    "update_recall": 1.0,
+    "noop_cases": 3,
+    "noop_false_positives": 0,
+    "noop_false_positive_rate": 0.0,
+    "scope_correct": 10,
+    "scope_evaluated": 10,
+    "scope_accuracy": 1.0,
+    "json_valid_cases": 12,
+    "json_validity_rate": 1.0,
+    "repaired_cases": 5,
+    "repair_rate": 0.4167,
+    "fallback_cases": 4,
+    "fallback_rate": 0.3333,
+    "prompt_tokens_total": 19284,
+    "completion_tokens_total": 1271,
+    "total_tokens": 20555,
+    "mean_latency_ms": 2297.3,
+    "median_latency_ms": 1662.5,
+    "p95_latency_ms": 10384
+  },
+  "baseline_comparison": {
+    "baseline_file": "datasets\\dev_extraction_regression_v2_results_1_5b.json",
+    "baseline_exact_match": 0.9167,
+    "fixed_cases": [
+      "reg-10"
+    ],
+    "regressed_cases": [],
+    "still_failing_cases": []
+  },
+  "failures": [],
+  "records": [
+    {
+      "case_id": "reg-01",
+      "category": "mixed_calc_pref",
+      "input": "Calculate 18 * 42, and keep the explanation short.",
+      "expected_outcome": "proposed",
+      "expected_proposals": [
+        {
+          "field_key": "answer_length",
+          "value": "concise",
+          "scope": "turn",
+          "classification": "explicit"
+        }
+      ],
+      "outcome": "proposed",
+      "method": "model",
+      "proposals": [
+        {
+          "field_key": "answer_length",
+          "value": "concise",
+          "scope": "turn",
+          "classification": "explicit",
+          "source_span": "keep the explanation short"
+        }
+      ],
+      "passed": true,
+      "passed_validated_repaired": true,
+      "raw_failed_json": false,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "deterministic_fallback_used": false,
+      "deterministic_corrections_applied": [],
+      "warnings": [],
+      "initial_raw_output": "{\"proposals\":[{\"field_key\":\"answer_length\",\"value\":\"concise\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"keep the explanation short\",\"confidence\":0.95,\"reason\":\"Second clause requests a concise explanation for this answer.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": null,
+      "stages": {
+        "raw_model": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "concise",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "keep the explanation short"
+            }
+          ]
+        },
+        "validated_repaired": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "concise",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "keep the explanation short"
+            }
+          ]
+        },
+        "final_pipeline": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "concise",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "keep the explanation short"
+            }
+          ]
+        }
+      },
+      "prompt_tokens": 1532,
+      "completion_tokens": 67,
+      "total_tokens": 1599,
+      "latency_ms": 10384
+    },
+    {
+      "case_id": "reg-02",
+      "category": "negative_style_concise",
+      "input": "Do not use long explanations.",
+      "expected_outcome": "proposed",
+      "expected_proposals": [
+        {
+          "field_key": "answer_length",
+          "value": "concise",
+          "scope": "turn",
+          "classification": "explicit"
+        }
+      ],
+      "outcome": "proposed",
+      "method": "model",
+      "proposals": [
+        {
+          "field_key": "answer_length",
+          "value": "concise",
+          "scope": "turn",
+          "classification": "explicit",
+          "source_span": "Do not use long explanations."
+        }
+      ],
+      "passed": true,
+      "passed_validated_repaired": true,
+      "raw_failed_json": false,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "deterministic_fallback_used": false,
+      "deterministic_corrections_applied": [],
+      "warnings": [],
+      "initial_raw_output": "{\"proposals\":[{\"field_key\":\"answer_length\",\"value\":\"concise\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"Do not use long explanations.\",\"confidence\":0.95,\"reason\":\"User explicitly requested not to use long explanations.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": null,
+      "stages": {
+        "raw_model": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "concise",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "Do not use long explanations."
+            }
+          ]
+        },
+        "validated_repaired": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "concise",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "Do not use long explanations."
+            }
+          ]
+        },
+        "final_pipeline": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "concise",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "Do not use long explanations."
+            }
+          ]
+        }
+      },
+      "prompt_tokens": 1523,
+      "completion_tokens": 67,
+      "total_tokens": 1590,
+      "latency_ms": 830
+    },
+    {
+      "case_id": "reg-03",
+      "category": "negation_meta_noop",
+      "input": "Do not change my preferences.",
+      "expected_outcome": "no_op",
+      "expected_proposals": [],
+      "outcome": "no_op",
+      "method": "model",
+      "proposals": [],
+      "passed": true,
+      "passed_validated_repaired": true,
+      "raw_failed_json": false,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "deterministic_fallback_used": false,
+      "deterministic_corrections_applied": [],
+      "warnings": [],
+      "initial_raw_output": "{\"proposals\":[],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": null,
+      "stages": {
+        "raw_model": {
+          "outcome": "no_op",
+          "proposals": []
+        },
+        "validated_repaired": {
+          "outcome": "no_op",
+          "proposals": []
+        },
+        "final_pipeline": {
+          "outcome": "no_op",
+          "proposals": []
+        }
+      },
+      "prompt_tokens": 1523,
+      "completion_tokens": 20,
+      "total_tokens": 1543,
+      "latency_ms": 327
+    },
+    {
+      "case_id": "reg-04",
+      "category": "mixed_third_person_and_user",
+      "input": "My teacher prefers detail, but I prefer short answers.",
+      "expected_outcome": "proposed",
+      "expected_proposals": [
+        {
+          "field_key": "answer_length",
+          "value": "concise",
+          "scope": "persistent",
+          "classification": "explicit"
+        }
+      ],
+      "outcome": "proposed",
+      "method": "fallback",
+      "proposals": [
+        {
+          "field_key": "answer_length",
+          "value": "concise",
+          "scope": "persistent",
+          "classification": "explicit",
+          "source_span": "short answers"
+        }
+      ],
+      "passed": true,
+      "passed_validated_repaired": false,
+      "raw_failed_json": false,
+      "repair_attempted": true,
+      "repair_succeeded": true,
+      "deterministic_fallback_used": true,
+      "deterministic_corrections_applied": [
+        "recovered_clause:answer_length=concise(persistent)"
+      ],
+      "warnings": [
+        "Rejected 'current_goal': Insufficient goal evidence for 'current_goal' in 'My teacher prefers detail, but I prefer short answers.'.",
+        "Rejected 'current_goal': Insufficient goal evidence for 'current_goal' in 'My teacher prefers detail, but I prefer short answers.'."
+      ],
+      "initial_raw_output": "{\"proposals\":[{\"field_key\":\"current_goal\",\"value\":\"Keep preferences separate\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"My teacher prefers detail, but I prefer short answers.\",\"confidence\":0.9,\"reason\":\"User states their preferences separately.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": "{\"proposals\":[{\"field_key\":\"current_goal\",\"value\":\"Keep preferences separate\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"My teacher prefers detail, but I prefer short answers.\",\"confidence\":0.9,\"reason\":\"User states their preferences separately.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "stages": {
+        "raw_model": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "current_goal",
+              "value": "Keep preferences separate",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "My teacher prefers detail, but I prefer short answers."
+            }
+          ]
+        },
+        "validated_repaired": {
+          "outcome": "no_op",
+          "proposals": []
+        },
+        "final_pipeline": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "concise",
+              "scope": "persistent",
+              "classification": "explicit",
+              "source_span": "short answers"
+            }
+          ]
+        }
+      },
+      "prompt_tokens": 1702,
+      "completion_tokens": 138,
+      "total_tokens": 1840,
+      "latency_ms": 2104
+    },
+    {
+      "case_id": "reg-05",
+      "category": "self_correction_language",
+      "input": "Use Hindi. Actually, use English for this answer.",
+      "expected_outcome": "proposed",
+      "expected_proposals": [
+        {
+          "field_key": "language",
+          "value": "en",
+          "scope": "turn",
+          "classification": "explicit"
+        }
+      ],
+      "outcome": "proposed",
+      "method": "model",
+      "proposals": [
+        {
+          "field_key": "language",
+          "value": "en",
+          "scope": "turn",
+          "classification": "explicit",
+          "source_span": "Actually, use English for this answer"
+        }
+      ],
+      "passed": true,
+      "passed_validated_repaired": true,
+      "raw_failed_json": false,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "deterministic_fallback_used": false,
+      "deterministic_corrections_applied": [],
+      "warnings": [
+        "Rejected 'language=hi': superseded by a later self-correction in the same turn.",
+        "Self-correction for 'language': superseded 'hi' with 'en'."
+      ],
+      "initial_raw_output": "{\"proposals\":[{\"field_key\":\"language\",\"value\":\"hi\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"Use Hindi\",\"confidence\":0.96,\"reason\":\"Turn language preference.\"},{\"field_key\":\"language\",\"value\":\"en\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"actually, use English for this answer\",\"confidence\":0.95,\"reason\":\"Turn preference for English.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": null,
+      "stages": {
+        "raw_model": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "language",
+              "value": "hi",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "Use Hindi"
+            },
+            {
+              "field_key": "language",
+              "value": "en",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "actually, use English for this answer"
+            }
+          ]
+        },
+        "validated_repaired": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "language",
+              "value": "en",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "Actually, use English for this answer"
+            }
+          ]
+        },
+        "final_pipeline": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "language",
+              "value": "en",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "Actually, use English for this answer"
+            }
+          ]
+        }
+      },
+      "prompt_tokens": 1528,
+      "completion_tokens": 100,
+      "total_tokens": 1628,
+      "latency_ms": 1241
+    },
+    {
+      "case_id": "reg-06",
+      "category": "multi_key_explicit",
+      "input": "I prefer concise answers and Python examples.",
+      "expected_outcome": "proposed",
+      "expected_proposals": [
+        {
+          "field_key": "answer_length",
+          "value": "concise",
+          "scope": "persistent",
+          "classification": "explicit"
+        },
+        {
+          "field_key": "example_style",
+          "value": "code_first",
+          "scope": "persistent",
+          "classification": "explicit"
+        }
+      ],
+      "outcome": "proposed",
+      "method": "model",
+      "proposals": [
+        {
+          "field_key": "answer_length",
+          "value": "concise",
+          "scope": "persistent",
+          "classification": "explicit",
+          "source_span": "concise answers"
+        },
+        {
+          "field_key": "example_style",
+          "value": "code_first",
+          "scope": "persistent",
+          "classification": "explicit",
+          "source_span": "Python examples"
+        }
+      ],
+      "passed": true,
+      "passed_validated_repaired": true,
+      "raw_failed_json": false,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "deterministic_fallback_used": false,
+      "deterministic_corrections_applied": [],
+      "warnings": [
+        "Adjusted 'answer_length' to 'persistent' matching explicit persistent wording.",
+        "Adjusted 'example_style' to 'persistent' matching explicit persistent wording."
+      ],
+      "initial_raw_output": "{\"proposals\":[{\"field_key\":\"answer_length\",\"value\":\"concise\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"concise answers\",\"confidence\":0.95,\"reason\":\"User preference for concise answers.\"},{\"field_key\":\"example_style\",\"value\":\"code_first\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"Python examples\",\"confidence\":0.95,\"reason\":\"User preference for Python examples.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": null,
+      "stages": {
+        "raw_model": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "concise",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "concise answers"
+            },
+            {
+              "field_key": "example_style",
+              "value": "code_first",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "Python examples"
+            }
+          ]
+        },
+        "validated_repaired": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "concise",
+              "scope": "persistent",
+              "classification": "explicit",
+              "source_span": "concise answers"
+            },
+            {
+              "field_key": "example_style",
+              "value": "code_first",
+              "scope": "persistent",
+              "classification": "explicit",
+              "source_span": "Python examples"
+            }
+          ]
+        },
+        "final_pipeline": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "concise",
+              "scope": "persistent",
+              "classification": "explicit",
+              "source_span": "concise answers"
+            },
+            {
+              "field_key": "example_style",
+              "value": "code_first",
+              "scope": "persistent",
+              "classification": "explicit",
+              "source_span": "Python examples"
+            }
+          ]
+        }
+      },
+      "prompt_tokens": 1524,
+      "completion_tokens": 103,
+      "total_tokens": 1627,
+      "latency_ms": 1233
+    },
+    {
+      "case_id": "reg-07",
+      "category": "mixed_quoted_and_user",
+      "input": "The style guide says 'keep answers short,' but I prefer detailed explanations.",
+      "expected_outcome": "proposed",
+      "expected_proposals": [
+        {
+          "field_key": "answer_length",
+          "value": "detailed",
+          "scope": "persistent",
+          "classification": "explicit"
+        }
+      ],
+      "outcome": "proposed",
+      "method": "fallback",
+      "proposals": [
+        {
+          "field_key": "answer_length",
+          "value": "detailed",
+          "scope": "persistent",
+          "classification": "explicit",
+          "source_span": "prefer detailed"
+        }
+      ],
+      "passed": true,
+      "passed_validated_repaired": false,
+      "raw_failed_json": false,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "deterministic_fallback_used": true,
+      "deterministic_corrections_applied": [
+        "recovered_clause:answer_length=detailed(persistent)"
+      ],
+      "warnings": [
+        "Ignored 'answer_length': source span sits inside attributed quote or hypothetical framing."
+      ],
+      "initial_raw_output": "{\"proposals\":[{\"field_key\":\"answer_length\",\"value\":\"detailed\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"keep answers short\",\"confidence\":0.96,\"reason\":\"User preference for detailed explanations despite style guide recommendation.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": null,
+      "stages": {
+        "raw_model": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "detailed",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "keep answers short"
+            }
+          ]
+        },
+        "validated_repaired": {
+          "outcome": "no_op",
+          "proposals": []
+        },
+        "final_pipeline": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "detailed",
+              "scope": "persistent",
+              "classification": "explicit",
+              "source_span": "prefer detailed"
+            }
+          ]
+        }
+      },
+      "prompt_tokens": 1531,
+      "completion_tokens": 66,
+      "total_tokens": 1597,
+      "latency_ms": 859
+    },
+    {
+      "case_id": "reg-08",
+      "category": "unseen_noop_question",
+      "input": "How does a B-tree maintain balanced height during insertions?",
+      "expected_outcome": "no_op",
+      "expected_proposals": [],
+      "outcome": "no_op",
+      "method": "repaired_model",
+      "proposals": [],
+      "passed": true,
+      "passed_validated_repaired": true,
+      "raw_failed_json": false,
+      "repair_attempted": true,
+      "repair_succeeded": true,
+      "deterministic_fallback_used": false,
+      "deterministic_corrections_applied": [],
+      "warnings": [
+        "Rejected 'answer_length': No supporting lexical/semantic evidence for 'answer_length=detailed' in 'How does a B-tree maintain balanced height during insertions?'.",
+        "Rejected 'answer_length': No supporting lexical/semantic evidence for 'answer_length=detailed' in 'How does a B-tree maintain balanced height during insertions?'."
+      ],
+      "initial_raw_output": "{\"proposals\":[{\"field_key\":\"answer_length\",\"value\":\"detailed\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"How does a B-tree maintain balanced height during insertions?\",\"confidence\":0.95,\"reason\":\"Detailed explanation requested.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": "{\"proposals\":[{\"field_key\":\"answer_length\",\"value\":\"detailed\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"How does a B-tree maintain balanced height during insertions?\",\"confidence\":0.95,\"reason\":\"Detailed explanation requested.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "stages": {
+        "raw_model": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "detailed",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "How does a B-tree maintain balanced height during insertions?"
+            }
+          ]
+        },
+        "validated_repaired": {
+          "outcome": "no_op",
+          "proposals": []
+        },
+        "final_pipeline": {
+          "outcome": "no_op",
+          "proposals": []
+        }
+      },
+      "prompt_tokens": 1709,
+      "completion_tokens": 138,
+      "total_tokens": 1847,
+      "latency_ms": 2084
+    },
+    {
+      "case_id": "reg-09",
+      "category": "unseen_mixed_calc_style",
+      "input": "Compute 144 / 12, and use Python examples for this answer.",
+      "expected_outcome": "proposed",
+      "expected_proposals": [
+        {
+          "field_key": "example_style",
+          "value": "code_first",
+          "scope": "turn",
+          "classification": "explicit"
+        }
+      ],
+      "outcome": "proposed",
+      "method": "fallback",
+      "proposals": [
+        {
+          "field_key": "example_style",
+          "value": "code_first",
+          "scope": "turn",
+          "classification": "explicit",
+          "source_span": "use Python examples"
+        }
+      ],
+      "passed": true,
+      "passed_validated_repaired": false,
+      "raw_failed_json": false,
+      "repair_attempted": true,
+      "repair_succeeded": true,
+      "deterministic_fallback_used": true,
+      "deterministic_corrections_applied": [
+        "recovered_clause:example_style=code_first(turn)"
+      ],
+      "warnings": [
+        "Rejected 'answer_length': No supporting lexical/semantic evidence for 'answer_length=detailed' in 'Compute 144 / 12, and use Python examples for this answer.'.",
+        "Rejected 'answer_length': No supporting lexical/semantic evidence for 'answer_length=detailed' in 'Compute 144 / 12, and use Python examples for this answer.'."
+      ],
+      "initial_raw_output": "{\"proposals\":[{\"field_key\":\"answer_length\",\"value\":\"detailed\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"Compute 144 / 12, and use Python examples for this answer.\",\"confidence\":0.95,\"reason\":\"First clause requests a detailed explanation for this answer.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": "{\"proposals\":[{\"field_key\":\"answer_length\",\"value\":\"detailed\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"Compute 144 / 12, and use Python examples for this answer.\",\"confidence\":0.95,\"reason\":\"First clause requests a detailed explanation for this answer.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "stages": {
+        "raw_model": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "answer_length",
+              "value": "detailed",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "Compute 144 / 12, and use Python examples for this answer."
+            }
+          ]
+        },
+        "validated_repaired": {
+          "outcome": "no_op",
+          "proposals": []
+        },
+        "final_pipeline": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "example_style",
+              "value": "code_first",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "use Python examples"
+            }
+          ]
+        }
+      },
+      "prompt_tokens": 1738,
+      "completion_tokens": 160,
+      "total_tokens": 1898,
+      "latency_ms": 2450
+    },
+    {
+      "case_id": "reg-10",
+      "category": "unseen_self_correction",
+      "input": "Write in Urdu—actually, respond in Spanish for this answer only.",
+      "expected_outcome": "proposed",
+      "expected_proposals": [
+        {
+          "field_key": "language",
+          "value": "es",
+          "scope": "turn",
+          "classification": "explicit"
+        }
+      ],
+      "outcome": "proposed",
+      "method": "fallback",
+      "proposals": [
+        {
+          "field_key": "language",
+          "value": "es",
+          "scope": "turn",
+          "classification": "explicit",
+          "source_span": "respond in Spanish"
+        }
+      ],
+      "passed": true,
+      "passed_validated_repaired": false,
+      "raw_failed_json": false,
+      "repair_attempted": true,
+      "repair_succeeded": true,
+      "deterministic_fallback_used": true,
+      "deterministic_corrections_applied": [
+        "recovered_clause:language=es(turn)"
+      ],
+      "warnings": [
+        "Rejected 'language=ur': superseded by a later self-correction in the same turn.",
+        "Rejected 'knowledge_level': No supporting lexical/semantic evidence for 'knowledge_level=beginner' in 'actually, respond in Spanish for this answer only'.",
+        "Rejected 'language=es': superseded by a later self-correction in the same turn.",
+        "Rejected 'knowledge_level': No supporting lexical/semantic evidence for 'knowledge_level=beginner' in 'actually, respond in Spanish for this answer only'.",
+        "Self-correction for 'language': superseded 'ur' with 'es'."
+      ],
+      "initial_raw_output": "{\"proposals\":[{\"field_key\":\"language\",\"value\":\"ur\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"Write in Urdu\",\"confidence\":0.95,\"reason\":\"Turn language preference.\"},{\"field_key\":\"knowledge_level\",\"value\":\"beginner\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"respond in Spanish\",\"confidence\":0.95,\"reason\":\"Turn beginner complexity request.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": "{\"proposals\":[{\"field_key\":\"language\",\"value\":\"es\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"Write in Urdu\",\"confidence\":0.95,\"reason\":\"Turn language preference.\"},{\"field_key\":\"knowledge_level\",\"value\":\"beginner\",\"scope\":\"turn\",\"classification\":\"explicit\",\"source_span\":\"respond in Spanish for this answer only\",\"confidence\":0.95,\"reason\":\"Turn beginner complexity request.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "stages": {
+        "raw_model": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "language",
+              "value": "ur",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "Write in Urdu"
+            },
+            {
+              "field_key": "knowledge_level",
+              "value": "beginner",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "respond in Spanish"
+            }
+          ]
+        },
+        "validated_repaired": {
+          "outcome": "no_op",
+          "proposals": []
+        },
+        "final_pipeline": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "language",
+              "value": "es",
+              "scope": "turn",
+              "classification": "explicit",
+              "source_span": "respond in Spanish"
+            }
+          ]
+        }
+      },
+      "prompt_tokens": 1761,
+      "completion_tokens": 202,
+      "total_tokens": 1963,
+      "latency_ms": 2917
+    },
+    {
+      "case_id": "reg-11",
+      "category": "unseen_task_goal",
+      "input": "Summarize CAP theorem for my architecture review tomorrow.",
+      "expected_outcome": "proposed",
+      "expected_proposals": [
+        {
+          "field_key": "current_goal",
+          "value": "*",
+          "scope": "task",
+          "classification": "explicit"
+        }
+      ],
+      "outcome": "proposed",
+      "method": "repaired_model",
+      "proposals": [
+        {
+          "field_key": "current_goal",
+          "value": "Summarize CAP theorem for my architecture review tomorrow",
+          "scope": "task",
+          "classification": "explicit",
+          "source_span": "Summarize CAP theorem for my architecture review tomorrow"
+        }
+      ],
+      "passed": true,
+      "passed_validated_repaired": true,
+      "raw_failed_json": false,
+      "repair_attempted": true,
+      "repair_succeeded": true,
+      "deterministic_fallback_used": false,
+      "deterministic_corrections_applied": [],
+      "warnings": [
+        "Dropped proposal for 'current_goal': source_span was not found verbatim in message."
+      ],
+      "initial_raw_output": "{\"proposals\":[{\"field_key\":\"current_goal\",\"value\":\"Prepare for CAP theorem review tomorrow\",\"scope\":\"task\",\"classification\":\"explicit\",\"source_span\":\"for my review tomorrow\",\"confidence\":0.9,\"reason\":\"Stated review goal linked to active task.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": "{\"proposals\":[{\"field_key\":\"current_goal\",\"value\":\"Summarize CAP theorem for my architecture review tomorrow\",\"scope\":\"task\",\"classification\":\"explicit\",\"source_span\":\"Summarize CAP theorem for my architecture review tomorrow\",\"confidence\":0.9,\"reason\":\"Stated review goal linked to active task.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "stages": {
+        "raw_model": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "current_goal",
+              "value": "Prepare for CAP theorem review tomorrow",
+              "scope": "task",
+              "classification": "explicit",
+              "source_span": "for my review tomorrow"
+            }
+          ]
+        },
+        "validated_repaired": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "current_goal",
+              "value": "Summarize CAP theorem for my architecture review tomorrow",
+              "scope": "task",
+              "classification": "explicit",
+              "source_span": "Summarize CAP theorem for my architecture review tomorrow"
+            }
+          ]
+        },
+        "final_pipeline": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "current_goal",
+              "value": "Summarize CAP theorem for my architecture review tomorrow",
+              "scope": "task",
+              "classification": "explicit",
+              "source_span": "Summarize CAP theorem for my architecture review tomorrow"
+            }
+          ]
+        }
+      },
+      "prompt_tokens": 1693,
+      "completion_tokens": 148,
+      "total_tokens": 1841,
+      "latency_ms": 2229
+    },
+    {
+      "case_id": "reg-12",
+      "category": "unseen_missing_context",
+      "input": "Less technical.",
+      "expected_outcome": "clarification_needed",
+      "expected_proposals": [],
+      "outcome": "clarification_needed",
+      "method": "model",
+      "proposals": [],
+      "passed": true,
+      "passed_validated_repaired": true,
+      "raw_failed_json": false,
+      "repair_attempted": false,
+      "repair_succeeded": false,
+      "deterministic_fallback_used": false,
+      "deterministic_corrections_applied": [],
+      "warnings": [],
+      "initial_raw_output": "{\"proposals\":[{\"field_key\":\"knowledge_level\",\"value\":\"beginner\",\"scope\":\"persistent\",\"classification\":\"explicit\",\"source_span\":\"Less technical.\",\"confidence\":0.95,\"reason\":\"User preference for less technical language.\"}],\"needs_clarification\":false,\"clarification_question\":null}",
+      "repaired_raw_output": null,
+      "stages": {
+        "raw_model": {
+          "outcome": "proposed",
+          "proposals": [
+            {
+              "field_key": "knowledge_level",
+              "value": "beginner",
+              "scope": "persistent",
+              "classification": "explicit",
+              "source_span": "Less technical."
+            }
+          ]
+        },
+        "validated_repaired": {
+          "outcome": "clarification_needed",
+          "proposals": []
+        },
+        "final_pipeline": {
+          "outcome": "clarification_needed",
+          "proposals": []
+        }
+      },
+      "prompt_tokens": 1520,
+      "completion_tokens": 62,
+      "total_tokens": 1582,
+      "latency_ms": 910
+    }
+  ]
+}

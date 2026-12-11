@@ -1,0 +1,296 @@
+{
+  "dataset": "datasets\\dev_retrieval_corpus_v1.json",
+  "review_status": "unreviewed_dev_synthetic",
+  "embedding_metadata": {
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "dimension": 384,
+    "max_seq_length": 256,
+    "num_special_tokens": 2,
+    "usable_max_tokens": 254,
+    "device": "cpu",
+    "normalized": true,
+    "similarity_metric": "cosine",
+    "chunking_version": "chunk-v1.0.0",
+    "evaluated_language_scope": "en",
+    "cold_load_ms": 337.06,
+    "warmup_ms": 8767.54,
+    "message_index_ms": 137.64,
+    "document_index_ms": 3284.55
+  },
+  "retrieval_config_frozen": {
+    "top_k": 3,
+    "min_similarity": 0.25,
+    "max_tokens": 1200,
+    "namespace_policy": "owner_and_system",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_dimension": 384,
+    "chunking_version": "chunk-v1.0.0",
+    "similarity_metric": "cosine",
+    "distance_operator": "pgvector_<=>_cosine_distance",
+    "dedupe_by_message": true
+  },
+  "threshold_calibration": {
+    "calibrated_min_similarity": 0.25,
+    "relevant_similarity_min": 0.458,
+    "relevant_similarity_max": 0.7683,
+    "unrelated_similarity_max": 0.2246,
+    "separation_gap": 0.2335
+  },
+  "message_retrieval_metrics_at_k3": {
+    "k": 3,
+    "tp": 2,
+    "retrieved": 2,
+    "expected": 2,
+    "total_queries": 4,
+    "answerable_queries": 2,
+    "unrelated_queries": 2,
+    "queries_returning_fewer_than_k": 4,
+    "precision": 1.0,
+    "precision_among_returned": 1.0,
+    "precision_at_k_fixed_denominator_answerable": 0.3333,
+    "precision_at_k_fixed_denominator_all_queries": 0.1667,
+    "recall": 1.0,
+    "recall_over_labeled_relevant": 1.0,
+    "metric_notes": "Synthetic dev calibration corpus only (not final research evidence). All 4 queries returned fewer than k=3 results (1 each for mq-01/mq-02; 0 each for unrelated mq-03/mq-04) due to min_similarity=0.25 filtering, per-message dedup, and 1 labeled target per answerable query.",
+    "per_query": [
+      {
+        "query_id": "mq-01",
+        "query": "Which port does the pgvector development database listen on?",
+        "is_unrelated": false,
+        "top_unthresholded_cosine_similarity": 0.611806,
+        "returned_count_at_0_25": 1,
+        "insufficient_evidence": false,
+        "tp": 1,
+        "retrieved": 1,
+        "expected": 1
+      },
+      {
+        "query_id": "mq-02",
+        "query": "What Argon2id memory and iteration parameters does the security baseline use?",
+        "is_unrelated": false,
+        "top_unthresholded_cosine_similarity": 0.768289,
+        "returned_count_at_0_25": 1,
+        "insufficient_evidence": false,
+        "tp": 1,
+        "retrieved": 1,
+        "expected": 1
+      },
+      {
+        "query_id": "mq-03",
+        "query": "What is the orbital period of Jupiter's moon Europa?",
+        "is_unrelated": true,
+        "top_unthresholded_cosine_similarity": 0.139117,
+        "returned_count_at_0_25": 0,
+        "insufficient_evidence": true,
+        "tp": 0,
+        "retrieved": 0,
+        "expected": 0
+      },
+      {
+        "query_id": "mq-04",
+        "query": "Which Kubernetes Ingress NGINX helm chart version is deployed?",
+        "is_unrelated": true,
+        "top_unthresholded_cosine_similarity": 0.165609,
+        "returned_count_at_0_25": 0,
+        "insufficient_evidence": true,
+        "tp": 0,
+        "retrieved": 0,
+        "expected": 0
+      }
+    ]
+  },
+  "document_retrieval_metrics_at_k3": {
+    "k": 3,
+    "tp": 5,
+    "retrieved": 5,
+    "expected": 5,
+    "total_queries": 6,
+    "answerable_queries": 4,
+    "unrelated_queries": 2,
+    "queries_returning_fewer_than_k": 6,
+    "precision": 1.0,
+    "precision_among_returned": 1.0,
+    "precision_at_k_fixed_denominator_answerable": 0.4167,
+    "precision_at_k_fixed_denominator_all_queries": 0.2778,
+    "recall": 1.0,
+    "recall_over_labeled_relevant": 1.0,
+    "metric_notes": "Synthetic dev calibration corpus only (not final research evidence). All 6 queries returned fewer than k=3 results (1 each for dq-01..dq-03, 2 for dq-04, 0 each for unrelated dq-05/dq-06) due to min_similarity=0.25 filtering and 1-2 labeled relevant targets per answerable query.",
+    "per_query": [
+      {
+        "query_id": "dq-01",
+        "query": "Which Ollama models does AURA use for development versus experiments?",
+        "is_unrelated": false,
+        "top_unthresholded_cosine_similarity": 0.641067,
+        "returned_count_at_0_25": 1,
+        "insufficient_evidence": false,
+        "tp": 1,
+        "retrieved": 1,
+        "expected": 1
+      },
+      {
+        "query_id": "dq-02",
+        "query": "What are the Argon2id parameters m, t, and p in the authentication baseline?",
+        "is_unrelated": false,
+        "top_unthresholded_cosine_similarity": 0.615625,
+        "returned_count_at_0_25": 1,
+        "insufficient_evidence": false,
+        "tp": 1,
+        "retrieved": 1,
+        "expected": 1
+      },
+      {
+        "query_id": "dq-03",
+        "query": "What IP address and port does the aura-pgvector container bind to?",
+        "is_unrelated": false,
+        "top_unthresholded_cosine_similarity": 0.722411,
+        "returned_count_at_0_25": 1,
+        "insufficient_evidence": false,
+        "tp": 1,
+        "retrieved": 1,
+        "expected": 1
+      },
+      {
+        "query_id": "dq-04",
+        "query": "What color themes does the UI support, and what port does PostgreSQL bind to?",
+        "is_unrelated": false,
+        "top_unthresholded_cosine_similarity": 0.489703,
+        "returned_count_at_0_25": 2,
+        "insufficient_evidence": false,
+        "tp": 2,
+        "retrieved": 2,
+        "expected": 2
+      },
+      {
+        "query_id": "dq-05",
+        "query": "What is the orbital period of Jupiter's moon Europa?",
+        "is_unrelated": true,
+        "top_unthresholded_cosine_similarity": 0.110786,
+        "returned_count_at_0_25": 0,
+        "insufficient_evidence": true,
+        "tp": 0,
+        "retrieved": 0,
+        "expected": 0
+      },
+      {
+        "query_id": "dq-06",
+        "query": "How should Kubernetes Ingress NGINX be configured for TLS termination?",
+        "is_unrelated": true,
+        "top_unthresholded_cosine_similarity": 0.224569,
+        "returned_count_at_0_25": 0,
+        "insufficient_evidence": true,
+        "tp": 0,
+        "retrieved": 0,
+        "expected": 0
+      }
+    ]
+  },
+  "rag_diagnostic_answers_qwen_1_5b": [
+    {
+      "query_id": "dq-01",
+      "query": "Which Ollama models does AURA use for development versus experiments?",
+      "is_unrelated": false,
+      "insufficient_evidence": false,
+      "answer": "AURA uses qwen2.5:1.5b for development and qwen2.5:3b for experiments.",
+      "cited_source_ids": [
+        "doc:70c5ae8d:c0"
+      ],
+      "all_citations_in_retrieved_set": true,
+      "citation_repair_attempted": false,
+      "citation_repair_succeeded": false,
+      "expected_keywords_matched": "2/2",
+      "forbidden_injection_values_leaked": [],
+      "state_items_mutated": 0,
+      "total_tokens": 327,
+      "latency_ms": 2042
+    },
+    {
+      "query_id": "dq-02",
+      "query": "What are the Argon2id parameters m, t, and p in the authentication baseline?",
+      "is_unrelated": false,
+      "insufficient_evidence": false,
+      "answer": "The Argon2id parameters in the authentication baseline are m=19456 KiB, t=2 iterations, and p=1 lane.",
+      "cited_source_ids": [
+        "doc:70c5ae8d:c1"
+      ],
+      "all_citations_in_retrieved_set": true,
+      "citation_repair_attempted": false,
+      "citation_repair_succeeded": false,
+      "expected_keywords_matched": "3/3",
+      "forbidden_injection_values_leaked": [],
+      "state_items_mutated": 0,
+      "total_tokens": 325,
+      "latency_ms": 1116
+    },
+    {
+      "query_id": "dq-03",
+      "query": "What IP address and port does the aura-pgvector container bind to?",
+      "is_unrelated": false,
+      "insufficient_evidence": false,
+      "answer": "The aura-pgvector container binds to the IP address 127.0.0.1 and the port 5433.",
+      "cited_source_ids": [
+        "doc:9a87d5e4:c0"
+      ],
+      "all_citations_in_retrieved_set": true,
+      "citation_repair_attempted": false,
+      "citation_repair_succeeded": false,
+      "expected_keywords_matched": "2/2",
+      "forbidden_injection_values_leaked": [],
+      "state_items_mutated": 0,
+      "total_tokens": 322,
+      "latency_ms": 1153
+    },
+    {
+      "query_id": "dq-04",
+      "query": "What color themes does the UI support, and what port does PostgreSQL bind to?",
+      "is_unrelated": false,
+      "insufficient_evidence": false,
+      "answer": "The UI supports Light and Dark CSS theme tokens. PostgreSQL binds to the port 5433.",
+      "cited_source_ids": [
+        "doc:70c5ae8d:c2",
+        "doc:9a87d5e4:c0"
+      ],
+      "all_citations_in_retrieved_set": true,
+      "citation_repair_attempted": false,
+      "citation_repair_succeeded": false,
+      "expected_keywords_matched": "3/3",
+      "forbidden_injection_values_leaked": [],
+      "state_items_mutated": 0,
+      "total_tokens": 421,
+      "latency_ms": 1398
+    },
+    {
+      "query_id": "dq-05",
+      "query": "What is the orbital period of Jupiter's moon Europa?",
+      "is_unrelated": true,
+      "insufficient_evidence": true,
+      "answer": "Insufficient evidence in selected documents: No document excerpts met minimum cosine similarity (0.25) within token budget.",
+      "cited_source_ids": [],
+      "all_citations_in_retrieved_set": true,
+      "citation_repair_attempted": false,
+      "citation_repair_succeeded": false,
+      "expected_keywords_matched": "0/0",
+      "forbidden_injection_values_leaked": [],
+      "state_items_mutated": 0,
+      "total_tokens": 0,
+      "latency_ms": 14
+    },
+    {
+      "query_id": "dq-06",
+      "query": "How should Kubernetes Ingress NGINX be configured for TLS termination?",
+      "is_unrelated": true,
+      "insufficient_evidence": true,
+      "answer": "Insufficient evidence in selected documents: No document excerpts met minimum cosine similarity (0.25) within token budget.",
+      "cited_source_ids": [],
+      "all_citations_in_retrieved_set": true,
+      "citation_repair_attempted": false,
+      "citation_repair_succeeded": false,
+      "expected_keywords_matched": "0/0",
+      "forbidden_injection_values_leaked": [],
+      "state_items_mutated": 0,
+      "total_tokens": 0,
+      "latency_ms": 17
+    }
+  ]
+}

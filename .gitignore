@@ -1,0 +1,99 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment variables & secrets
+.env
+.env.*
+**/.env
+**/.env.local
+**/.env.*.local
+infra/.env
+infra/.env.*
+!*.env.example
+!.env.example
+!infra/.env.deploy.example
+!infra/.env.https.example
+*.pem
+*.key
+*.crt
+*.sql
+*.bak
+*.zip
+*.tar.gz
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node & pnpm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.pnpm-store/
+
+# Frontend builds
+frontend/build/
+frontend/dist/
+apps/web/dist/
+apps/web/playwright-report/
+apps/web/test-results/
+
+# Logs
+*.log
+logs/
+
+# Database & Backups & Runtime Uploads
+*.db
+*.sqlite
+backups/
+uploads/
+**/uploads/
+apps/api/aura_test_db*
+
+# Tooling caches & root-only legacy/unrelated artifacts preserved locally
+.claude/
+~$*
+/backend/
+/frontend/
+/data/
+/docker-compose.yml
+/fix*.py
+/generate_*.py
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/

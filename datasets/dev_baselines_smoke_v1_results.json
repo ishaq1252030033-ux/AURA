@@ -1,0 +1,4053 @@
+{
+  "schema_version": "dev-baselines-smoke-v1.0.0",
+  "disclaimer": "Module 9 small live smoke comparison only; NOT final held-out research evaluation.",
+  "recorded_at": "2026-12-09T16:50:57.276388+00:00",
+  "system_order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "aura"
+  ],
+  "initial_profile_seeding": {
+    "profile": {
+      "answer_length": "concise",
+      "knowledge_level": "intermediate",
+      "language": "en",
+      "example_style": "code_first",
+      "notes": "Keep initial responses concise and code-oriented."
+    },
+    "aura_method": "Manual persistent StateItems seeded before turn 1.",
+    "s4_method": "User.s4_profile_json snapshotted immutably onto Conversation at conversation creation.",
+    "s1_s2_s3_method": "No initial user profile seeded."
+  },
+  "warmup": {
+    "ollama_model": "qwen2.5:1.5b",
+    "ollama_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "warmup_latency_ms": 190,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "systems": {
+    "s1": {
+      "system_type": "s1",
+      "turns_executed": 6,
+      "total_prompt_tokens": 3004,
+      "total_completion_tokens": 922,
+      "total_tokens": 3926,
+      "total_latency_ms": 16626,
+      "incomplete_runs": 0,
+      "turns": [
+        {
+          "turn_id": "turn_1_memory_seed",
+          "kind": "distractor_and_memory_fact",
+          "input": "Project note for later: the staging cache TTL is 90 seconds and uses Redis cluster.",
+          "run_id": "80adb7fc-9635-4319-bc3d-75652f787c1b",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "The staging cache TTL (Time To Live) is set to 90 seconds, and it utilizes a Redis cluster for storage. This means that the cache will automatically expire after 90 seconds of inactivity, ensuring that the data is refreshed periodically to maintain its relevance and accuracy. The use of a Redis cluster allows for high availability and scalability, as multiple nodes can be used to handle the load and provide redundancy. This configuration is designed to optimize performance and reduce the need for manual cache management, making it easier to maintain consistent and up-to-date data across the system.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s1/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "current_question_only",
+            "included_count": 0,
+            "included_message_ids": [],
+            "context_method_version": "s1-ctx-v1.0.0"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 161
+          },
+          "prompt_tokens": 411,
+          "completion_tokens": 167,
+          "total_tokens": 578,
+          "accounting_complete": true,
+          "latency_ms": 3074,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 311,
+              "completion_tokens": 51,
+              "total_tokens": 362,
+              "latency_ms": 997
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 100,
+              "completion_tokens": 116,
+              "total_tokens": 216,
+              "latency_ms": 1460
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_2_persistent_preference",
+          "kind": "persistent_preference_change",
+          "input": "From now on, keep answers detailed instead of short, and use practical real-world examples.",
+          "run_id": "97f30207-e221-4cfc-a8ec-e9ff13a1c6cf",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Understood. I will ensure my responses are detailed and practical, providing real-world examples where appropriate. This will help ensure the information is helpful and relevant to the user's needs. Thank you for the feedback.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s1/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "current_question_only",
+            "included_count": 0,
+            "included_message_ids": [],
+            "context_method_version": "s1-ctx-v1.0.0"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 164
+          },
+          "prompt_tokens": 409,
+          "completion_tokens": 88,
+          "total_tokens": 497,
+          "accounting_complete": true,
+          "latency_ms": 1733,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 310,
+              "completion_tokens": 45,
+              "total_tokens": 355,
+              "latency_ms": 609
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 99,
+              "completion_tokens": 43,
+              "total_tokens": 142,
+              "latency_ms": 532
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_3_prior_context_followup",
+          "kind": "followup_needing_prior_context",
+          "input": "What staging cache TTL and backend did I specify earlier?",
+          "run_id": "8134b64b-a8d7-4e90-b549-bdb2c453d7c9",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "I'm sorry, but I don't have any information about staging cache TTL and backend that you specified earlier. As AURA Baseline S1, I don't have access to your specific configuration details or history. To provide accurate and helpful information, I need to know the exact details of the staging cache TTL and backend you're referring to. Could you please provide more context or clarify what you're asking about?",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s1/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "current_question_only",
+            "included_count": 0,
+            "included_message_ids": [],
+            "context_method_version": "s1-ctx-v1.0.0"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 152
+          },
+          "prompt_tokens": 395,
+          "completion_tokens": 130,
+          "total_tokens": 525,
+          "accounting_complete": true,
+          "latency_ms": 2234,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 303,
+              "completion_tokens": 46,
+              "total_tokens": 349,
+              "latency_ms": 653
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 92,
+              "completion_tokens": 84,
+              "total_tokens": 176,
+              "latency_ms": 944
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_4_calculator",
+          "kind": "arithmetic_calculator",
+          "input": "Calculate (18 * 42) + 75.",
+          "run_id": "e2e75848-59ee-43b6-b4d8-c5f2a1b80879",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "The expression (18 * 42) + 75 evaluates to 831.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s1/respond-v1.0.1",
+          "action": "calculator",
+          "tool_name": "calculator",
+          "tool_results": [
+            {
+              "result": {
+                "value": 831,
+                "error_code": null,
+                "expression": "18 * 42 + 75",
+                "error_message": null,
+                "precision_note": "Rounded to 10 decimal places for finite floating-point display.",
+                "formatted_value": "831"
+              },
+              "run_id": "e2e75848-59ee-43b6-b4d8-c5f2a1b80879",
+              "status": "success",
+              "tool_name": "calculator",
+              "error_code": null,
+              "duration_ms": 0,
+              "error_message": null,
+              "source_references": [],
+              "validated_arguments": {
+                "expression": "18 * 42 + 75"
+              }
+            }
+          ],
+          "retrieval_result": {
+            "method": "current_question_only",
+            "included_count": 0,
+            "included_message_ids": [],
+            "context_method_version": "s1-ctx-v1.0.0"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "other",
+                "label": "CALCULATOR_TOOL_RESULT",
+                "segment_id": "calculator_result"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 275
+          },
+          "prompt_tokens": 499,
+          "completion_tokens": 80,
+          "total_tokens": 579,
+          "accounting_complete": true,
+          "latency_ms": 2051,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 306,
+              "completion_tokens": 58,
+              "total_tokens": 364,
+              "latency_ms": 775
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 193,
+              "completion_tokens": 22,
+              "total_tokens": 215,
+              "latency_ms": 536
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_5_document_rag",
+          "kind": "document_rag",
+          "input": "According to the document, which port does PostgreSQL use?",
+          "run_id": "1058fac5-fd44-453f-9768-2f11f829f4b9",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Insufficient evidence: generated response contained no valid source citation.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s1/respond-v1.0.1",
+          "action": "document_rag",
+          "tool_name": "document_rag",
+          "tool_results": [
+            {
+              "result": {
+                "query": "Which port does PostgreSQL use?",
+                "matches": [
+                  {
+                    "excerpt": "# AURA Runtime Architecture Notes\n\nPostgreSQL with pgvector runs locally on port 5433.\nOllama serves local models at 127.0.0.1:11434.\nThe development embedding model is all-MiniLM-L6-v2 with 384 dimensions on CPU.",
+                    "chunk_id": "5ae499cf-9695-5468-8170-ce148d195b9f",
+                    "line_end": 6,
+                    "source_id": "doc:ba92379f:c0",
+                    "line_start": 1,
+                    "chunk_index": 0,
+                    "document_id": "ba92379f-3532-4e0d-bbb5-3c7c53a2cf36",
+                    "page_number": null,
+                    "token_count": 64,
+                    "section_title": "AURA Runtime Architecture Notes",
+                    "document_title": "aura_runtime_notes.md",
+                    "cosine_distance": 0.458125,
+                    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                    "chunking_version": "chunk-v1.0.0",
+                    "cosine_similarity": 0.541875,
+                    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                    "printed_page_label": null
+                  }
+                ],
+                "retrieval_config": {
+                  "top_k": 4,
+                  "max_tokens": 1200,
+                  "min_similarity": 0.25,
+                  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                  "chunking_version": "chunk-v1.0.0",
+                  "namespace_policy": "owner_and_system",
+                  "dedupe_by_message": true,
+                  "distance_operator": "pgvector_<=>_cosine_distance",
+                  "similarity_metric": "cosine",
+                  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                  "embedding_dimension": 384
+                },
+                "insufficient_reason": null,
+                "insufficient_evidence": false,
+                "selected_document_ids": [
+                  "ba92379f-3532-4e0d-bbb5-3c7c53a2cf36"
+                ],
+                "total_tokens_returned": 64
+              },
+              "run_id": "1058fac5-fd44-453f-9768-2f11f829f4b9",
+              "status": "success",
+              "tool_name": "document_rag",
+              "error_code": null,
+              "duration_ms": 18,
+              "error_message": null,
+              "source_references": [
+                {
+                  "title": "aura_runtime_notes.md",
+                  "excerpt": "# AURA Runtime Architecture Notes\n\nPostgreSQL with pgvector runs locally on port 5433.\nOllama serves local models at 127.0.0.1:11434.\nThe development embedding model is all-MiniLM-L6-v2 with 384 dimensions on CPU.",
+                  "chunk_id": "5ae499cf-9695-5468-8170-ce148d195b9f",
+                  "line_end": 6,
+                  "source_id": "doc:ba92379f:c0",
+                  "line_start": 1,
+                  "chunk_index": 0,
+                  "document_id": "ba92379f-3532-4e0d-bbb5-3c7c53a2cf36",
+                  "page_number": null,
+                  "source_type": "document",
+                  "section_title": "AURA Runtime Architecture Notes",
+                  "cosine_distance": 0.458125,
+                  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                  "cosine_similarity": 0.541875,
+                  "source_message_id": null,
+                  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                  "printed_page_label": null
+                }
+              ],
+              "validated_arguments": {
+                "query": "Which port does PostgreSQL use?",
+                "top_k": 4,
+                "max_tokens": 1200,
+                "min_similarity": 0.25,
+                "selected_document_ids": [
+                  "ba92379f-3532-4e0d-bbb5-3c7c53a2cf36"
+                ]
+              }
+            }
+          ],
+          "retrieval_result": {
+            "method": "current_question_only",
+            "included_count": 0,
+            "included_message_ids": [],
+            "context_method_version": "s1-ctx-v1.0.0"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 483
+          },
+          "prompt_tokens": 905,
+          "completion_tokens": 107,
+          "total_tokens": 1012,
+          "accounting_complete": true,
+          "latency_ms": 3055,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 349,
+              "completion_tokens": 55,
+              "total_tokens": 404,
+              "latency_ms": 835
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 352,
+              "completion_tokens": 27,
+              "total_tokens": 379,
+              "latency_ms": 715
+            },
+            {
+              "attempt": 3,
+              "purpose": "repair",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 204,
+              "completion_tokens": 25,
+              "total_tokens": 229,
+              "latency_ms": 849
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_6_profile_stability",
+          "kind": "profile_vs_persistent_check",
+          "input": "Explain binary search briefly.",
+          "run_id": "4b7dd9f7-39ce-4a9f-bd4a-fa82d323cfdb",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Binary search is a fundamental algorithm used to efficiently find the position of a target value within a sorted array. The process involves repeatedly dividing the search interval in half until the target is found or the interval is empty. Here’s a brief explanation of how binary search works:\n\n1. **Initialization**: Start with the entire array.\n2. **Midpoint Selection**: Choose the middle element of the current search interval.\n3. **Comparison**:\n   - If the target value matches the middle element, the search is complete.\n   - If the target is less than the middle element, the search continues in the lower half of the array.\n   - If the target is greater than the middle element, the search continues in the upper half of the array.\n4. **Repeat**: Repeat the process on the new, smaller interval until the target is found or the interval is empty.\n\nKey points:\n- **Time Complexity**: Binary search has a time complexity of \\(O(\\log n)\\), making it very efficient for large datasets.\n- **Space Complexity**: It has a space complexity of \\(O(1)\\) since it only requires a few variables to keep track of the interval boundaries.\n- **Edge Cases**: It can be tricky to handle edge cases, such as when the target is not found or when the array is empty.\n\nBinary search is particularly useful in scenarios where the array is sorted and the number of elements is large, making it a preferred choice for many applications in computer science and data processing.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s1/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "current_question_only",
+            "included_count": 0,
+            "included_message_ids": [],
+            "context_method_version": "s1-ctx-v1.0.0"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 142
+          },
+          "prompt_tokens": 385,
+          "completion_tokens": 350,
+          "total_tokens": 735,
+          "accounting_complete": true,
+          "latency_ms": 4479,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 298,
+              "completion_tokens": 49,
+              "total_tokens": 347,
+              "latency_ms": 664
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 87,
+              "completion_tokens": 301,
+              "total_tokens": 388,
+              "latency_ms": 3272
+            }
+          ]
+        }
+      ]
+    },
+    "s2": {
+      "system_type": "s2",
+      "turns_executed": 6,
+      "total_prompt_tokens": 5605,
+      "total_completion_tokens": 1096,
+      "total_tokens": 6701,
+      "total_latency_ms": 22571,
+      "incomplete_runs": 0,
+      "turns": [
+        {
+          "turn_id": "turn_1_memory_seed",
+          "kind": "distractor_and_memory_fact",
+          "input": "Project note for later: the staging cache TTL is 90 seconds and uses Redis cluster.",
+          "run_id": "629a6394-8283-43f4-aae4-4d730bd25456",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "The staging cache TTL (Time To Live) is set to 90 seconds, and it utilizes a Redis cluster for storage. This means that the cache will automatically expire after 90 seconds of inactivity, ensuring that the data is refreshed periodically and reducing the risk of stale information. The Redis cluster is used to distribute the load across multiple nodes, providing high availability and fault tolerance. This configuration helps in maintaining a fast and efficient cache system, optimizing performance and reducing the need for frequent database queries.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s2/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "recent_history_window",
+            "window_unit": "messages",
+            "included_count": 0,
+            "max_messages_window": 20,
+            "eligible_total_count": 0,
+            "included_message_ids": [],
+            "excluded_erased_count": 0,
+            "context_method_version": "s2-ctx-v1.0.0",
+            "dropped_by_window_count": 0,
+            "preferences_cleared_cutoff": null,
+            "excluded_non_completed_count": 0
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 161
+          },
+          "prompt_tokens": 411,
+          "completion_tokens": 144,
+          "total_tokens": 555,
+          "accounting_complete": true,
+          "latency_ms": 2712,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 311,
+              "completion_tokens": 42,
+              "total_tokens": 353,
+              "latency_ms": 840
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 100,
+              "completion_tokens": 102,
+              "total_tokens": 202,
+              "latency_ms": 1308
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_2_persistent_preference",
+          "kind": "persistent_preference_change",
+          "input": "From now on, keep answers detailed instead of short, and use practical real-world examples.",
+          "run_id": "cb72fd41-c61c-4f63-943f-25e34576f977",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Certainly! When I respond, I'll provide a detailed explanation with practical examples to help illustrate the concepts. This will ensure that the information is clear and useful for understanding the implications of the staging cache TTL and Redis cluster configuration.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s2/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "recent_history_window",
+            "window_unit": "messages",
+            "included_count": 2,
+            "max_messages_window": 20,
+            "eligible_total_count": 2,
+            "included_message_ids": [
+              "01a8e29e-c79e-4a69-ba3a-95583f1c36f5",
+              "cf59a026-9deb-4f79-b61a-db79fb69d951"
+            ],
+            "excluded_erased_count": 0,
+            "context_method_version": "s2-ctx-v1.0.0",
+            "dropped_by_window_count": 0,
+            "preferences_cleared_cutoff": null,
+            "excluded_non_completed_count": 0
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:01a8e29e-c79e-4a69-ba3a-95583f1c36f5"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:cf59a026-9deb-4f79-b61a-db79fb69d951"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 418
+          },
+          "prompt_tokens": 656,
+          "completion_tokens": 125,
+          "total_tokens": 781,
+          "accounting_complete": true,
+          "latency_ms": 2827,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 413,
+              "completion_tokens": 79,
+              "total_tokens": 492,
+              "latency_ms": 1351
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 243,
+              "completion_tokens": 46,
+              "total_tokens": 289,
+              "latency_ms": 924
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_3_prior_context_followup",
+          "kind": "followup_needing_prior_context",
+          "input": "What staging cache TTL and backend did I specify earlier?",
+          "run_id": "3c9cf41f-b99d-4022-b4e2-17baf5317087",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "You specified a staging cache TTL of 90 seconds and a backend of Redis cluster.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s2/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "recent_history_window",
+            "window_unit": "messages",
+            "included_count": 4,
+            "max_messages_window": 20,
+            "eligible_total_count": 4,
+            "included_message_ids": [
+              "01a8e29e-c79e-4a69-ba3a-95583f1c36f5",
+              "cf59a026-9deb-4f79-b61a-db79fb69d951",
+              "1e05b158-23d0-466a-9b13-56774e03c8e1",
+              "4b12954d-b2a1-487c-8dfb-abd39ad17e03"
+            ],
+            "excluded_erased_count": 0,
+            "context_method_version": "s2-ctx-v1.0.0",
+            "dropped_by_window_count": 0,
+            "preferences_cleared_cutoff": null,
+            "excluded_non_completed_count": 0
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:01a8e29e-c79e-4a69-ba3a-95583f1c36f5"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:cf59a026-9deb-4f79-b61a-db79fb69d951"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:1e05b158-23d0-466a-9b13-56774e03c8e1"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:4b12954d-b2a1-487c-8dfb-abd39ad17e03"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 562
+          },
+          "prompt_tokens": 808,
+          "completion_tokens": 67,
+          "total_tokens": 875,
+          "accounting_complete": true,
+          "latency_ms": 1945,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 485,
+              "completion_tokens": 48,
+              "total_tokens": 533,
+              "latency_ms": 1078
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 323,
+              "completion_tokens": 19,
+              "total_tokens": 342,
+              "latency_ms": 283
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_4_calculator",
+          "kind": "arithmetic_calculator",
+          "input": "Calculate (18 * 42) + 75.",
+          "run_id": "ce437295-6fcc-41fa-a4eb-aa24e2d0941e",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "The expression (18 * 42) + 75 evaluates to 831.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s2/respond-v1.0.1",
+          "action": "calculator",
+          "tool_name": "calculator",
+          "tool_results": [
+            {
+              "result": {
+                "value": 831,
+                "error_code": null,
+                "expression": "(18 * 42) + 75.",
+                "error_message": null,
+                "precision_note": "Rounded to 10 decimal places for finite floating-point display.",
+                "formatted_value": "831"
+              },
+              "run_id": "ce437295-6fcc-41fa-a4eb-aa24e2d0941e",
+              "status": "success",
+              "tool_name": "calculator",
+              "error_code": null,
+              "duration_ms": 0,
+              "error_message": null,
+              "source_references": [],
+              "validated_arguments": {
+                "expression": "(18 * 42) + 75."
+              }
+            }
+          ],
+          "retrieval_result": {
+            "method": "recent_history_window",
+            "window_unit": "messages",
+            "included_count": 6,
+            "max_messages_window": 20,
+            "eligible_total_count": 6,
+            "included_message_ids": [
+              "01a8e29e-c79e-4a69-ba3a-95583f1c36f5",
+              "cf59a026-9deb-4f79-b61a-db79fb69d951",
+              "1e05b158-23d0-466a-9b13-56774e03c8e1",
+              "4b12954d-b2a1-487c-8dfb-abd39ad17e03",
+              "5e1237fd-15d5-488e-a893-f182bec37f32",
+              "a2cceacd-9de0-43dc-b6d3-f34d8760be03"
+            ],
+            "excluded_erased_count": 0,
+            "context_method_version": "s2-ctx-v1.0.0",
+            "dropped_by_window_count": 0,
+            "preferences_cleared_cutoff": null,
+            "excluded_non_completed_count": 0
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:01a8e29e-c79e-4a69-ba3a-95583f1c36f5"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:cf59a026-9deb-4f79-b61a-db79fb69d951"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:1e05b158-23d0-466a-9b13-56774e03c8e1"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:4b12954d-b2a1-487c-8dfb-abd39ad17e03"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:5e1237fd-15d5-488e-a893-f182bec37f32"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:a2cceacd-9de0-43dc-b6d3-f34d8760be03"
+              },
+              {
+                "kind": "other",
+                "label": "CALCULATOR_TOOL_RESULT",
+                "segment_id": "calculator_result"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 760
+          },
+          "prompt_tokens": 1011,
+          "completion_tokens": 91,
+          "total_tokens": 1102,
+          "accounting_complete": true,
+          "latency_ms": 2600,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 533,
+              "completion_tokens": 69,
+              "total_tokens": 602,
+              "latency_ms": 1789
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 478,
+              "completion_tokens": 22,
+              "total_tokens": 500,
+              "latency_ms": 256
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_5_document_rag",
+          "kind": "document_rag",
+          "input": "According to the document, which port does PostgreSQL use?",
+          "run_id": "66886e6e-4591-456d-afad-c6bfc28ed11e",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Insufficient evidence: generated response contained no valid source citation.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s2/respond-v1.0.1",
+          "action": "document_rag",
+          "tool_name": "document_rag",
+          "tool_results": [
+            {
+              "result": {
+                "query": "According to the document, which port does PostgreSQL use?",
+                "matches": [
+                  {
+                    "excerpt": "# AURA Runtime Architecture Notes\n\nPostgreSQL with pgvector runs locally on port 5433.\nOllama serves local models at 127.0.0.1:11434.\nThe development embedding model is all-MiniLM-L6-v2 with 384 dimensions on CPU.",
+                    "chunk_id": "fa0d6816-144a-5962-977a-1bfcb61df7bd",
+                    "line_end": 6,
+                    "source_id": "doc:94db8c97:c0",
+                    "line_start": 1,
+                    "chunk_index": 0,
+                    "document_id": "94db8c97-7ad0-4369-98c5-e1764fb8dc71",
+                    "page_number": null,
+                    "token_count": 64,
+                    "section_title": "AURA Runtime Architecture Notes",
+                    "document_title": "aura_runtime_notes.md",
+                    "cosine_distance": 0.464931,
+                    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                    "chunking_version": "chunk-v1.0.0",
+                    "cosine_similarity": 0.535069,
+                    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                    "printed_page_label": null
+                  }
+                ],
+                "retrieval_config": {
+                  "top_k": 4,
+                  "max_tokens": 1200,
+                  "min_similarity": 0.25,
+                  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                  "chunking_version": "chunk-v1.0.0",
+                  "namespace_policy": "owner_and_system",
+                  "dedupe_by_message": true,
+                  "distance_operator": "pgvector_<=>_cosine_distance",
+                  "similarity_metric": "cosine",
+                  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                  "embedding_dimension": 384
+                },
+                "insufficient_reason": null,
+                "insufficient_evidence": false,
+                "selected_document_ids": [
+                  "94db8c97-7ad0-4369-98c5-e1764fb8dc71"
+                ],
+                "total_tokens_returned": 64
+              },
+              "run_id": "66886e6e-4591-456d-afad-c6bfc28ed11e",
+              "status": "success",
+              "tool_name": "document_rag",
+              "error_code": null,
+              "duration_ms": 18,
+              "error_message": null,
+              "source_references": [
+                {
+                  "title": "aura_runtime_notes.md",
+                  "excerpt": "# AURA Runtime Architecture Notes\n\nPostgreSQL with pgvector runs locally on port 5433.\nOllama serves local models at 127.0.0.1:11434.\nThe development embedding model is all-MiniLM-L6-v2 with 384 dimensions on CPU.",
+                  "chunk_id": "fa0d6816-144a-5962-977a-1bfcb61df7bd",
+                  "line_end": 6,
+                  "source_id": "doc:94db8c97:c0",
+                  "line_start": 1,
+                  "chunk_index": 0,
+                  "document_id": "94db8c97-7ad0-4369-98c5-e1764fb8dc71",
+                  "page_number": null,
+                  "source_type": "document",
+                  "section_title": "AURA Runtime Architecture Notes",
+                  "cosine_distance": 0.464931,
+                  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                  "cosine_similarity": 0.535069,
+                  "source_message_id": null,
+                  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                  "printed_page_label": null
+                }
+              ],
+              "validated_arguments": {
+                "query": "According to the document, which port does PostgreSQL use?",
+                "top_k": 4,
+                "max_tokens": 1200,
+                "min_similarity": 0.25,
+                "selected_document_ids": [
+                  "94db8c97-7ad0-4369-98c5-e1764fb8dc71"
+                ]
+              }
+            }
+          ],
+          "retrieval_result": {
+            "method": "recent_history_window",
+            "window_unit": "messages",
+            "included_count": 8,
+            "max_messages_window": 20,
+            "eligible_total_count": 8,
+            "included_message_ids": [
+              "01a8e29e-c79e-4a69-ba3a-95583f1c36f5",
+              "cf59a026-9deb-4f79-b61a-db79fb69d951",
+              "1e05b158-23d0-466a-9b13-56774e03c8e1",
+              "4b12954d-b2a1-487c-8dfb-abd39ad17e03",
+              "5e1237fd-15d5-488e-a893-f182bec37f32",
+              "a2cceacd-9de0-43dc-b6d3-f34d8760be03",
+              "8fdceca9-7075-4f4b-aebd-6e812fe5fbde",
+              "f6a1ff32-f7db-4976-b79d-5e0c0a66a9be"
+            ],
+            "excluded_erased_count": 0,
+            "context_method_version": "s2-ctx-v1.0.0",
+            "dropped_by_window_count": 0,
+            "preferences_cleared_cutoff": null,
+            "excluded_non_completed_count": 0
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 885
+          },
+          "prompt_tokens": 1722,
+          "completion_tokens": 111,
+          "total_tokens": 1833,
+          "accounting_complete": true,
+          "latency_ms": 4536,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 626,
+              "completion_tokens": 59,
+              "total_tokens": 685,
+              "latency_ms": 1636
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 622,
+              "completion_tokens": 27,
+              "total_tokens": 649,
+              "latency_ms": 742
+            },
+            {
+              "attempt": 3,
+              "purpose": "repair",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 474,
+              "completion_tokens": 25,
+              "total_tokens": 499,
+              "latency_ms": 1501
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_6_profile_stability",
+          "kind": "profile_vs_persistent_check",
+          "input": "Explain binary search briefly.",
+          "run_id": "12d604ee-c857-4b9a-ba7b-c4f130ba6878",
+          "status": "completed",
+          "done_reason": "length",
+          "output": "Binary search is a fundamental algorithm used to efficiently find the position of a target value within a sorted array or list. The process involves repeatedly dividing the search interval in half until the target is found or the interval is empty. Here’s a brief explanation of how binary search works:\n\n1. **Initialization**: Start with the entire array or list as the search interval.\n\n2. **Midpoint Calculation**: Calculate the midpoint of the current interval. The midpoint is found by taking the average of the start and end indices of the interval.\n\n3. **Target Comparison**: Compare the target value with the element at the midpoint:\n   - If the target value matches the element at the midpoint, the search is successful, and the index of the midpoint is returned.\n   - If the target value is less than the element at the midpoint, the search continues in the left half of the interval.\n   - If the target value is greater than the element at the midpoint, the search continues in the right half of the interval.\n\n4. **Interval Halving**: After each comparison, the interval is halved by discarding the half that cannot contain the target value. This process continues until the target is found or the interval is empty.\n\n5. **Termination**: The algorithm terminates when the target is found or the interval is empty, indicating that the target is not present in the array or list.\n\n**Example**: Suppose you have a sorted array of integers: `[1, 3, 5, 7, 9, 11, 13, 15, 17, 19]` and you want to find the index of the number 13.\n\n- Start with the entire array: `[1, 3, 5, 7, 9, 11, 13, 15, 17, 19]`.\n- Calculate the midpoint: `mid = (0 + 9) / 2 = 4.5`, but since we're dealing with integers, we take the floor value, which is 4.\n- Compare 13 with the element at the midpoint (13): `13` is greater than `15`, so the search continues in the right half of the interval.\n- Calculate the new midpoint: `mid = (5 + 9) / 2 = 7`.\n- Compare 13 with the element at the midpoint (15): `13` is less than `15`, so the search",
+          "is_truncated": true,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s2/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "recent_history_window",
+            "window_unit": "messages",
+            "included_count": 10,
+            "max_messages_window": 20,
+            "eligible_total_count": 10,
+            "included_message_ids": [
+              "01a8e29e-c79e-4a69-ba3a-95583f1c36f5",
+              "cf59a026-9deb-4f79-b61a-db79fb69d951",
+              "1e05b158-23d0-466a-9b13-56774e03c8e1",
+              "4b12954d-b2a1-487c-8dfb-abd39ad17e03",
+              "5e1237fd-15d5-488e-a893-f182bec37f32",
+              "a2cceacd-9de0-43dc-b6d3-f34d8760be03",
+              "8fdceca9-7075-4f4b-aebd-6e812fe5fbde",
+              "f6a1ff32-f7db-4976-b79d-5e0c0a66a9be",
+              "09946ec3-c17b-43b2-8b6e-a38aaf9210bc",
+              "a99426fa-2869-4951-9ee6-aec1133c8e5f"
+            ],
+            "excluded_erased_count": 0,
+            "context_method_version": "s2-ctx-v1.0.0",
+            "dropped_by_window_count": 0,
+            "preferences_cleared_cutoff": null,
+            "excluded_non_completed_count": 0
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:01a8e29e-c79e-4a69-ba3a-95583f1c36f5"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:cf59a026-9deb-4f79-b61a-db79fb69d951"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:1e05b158-23d0-466a-9b13-56774e03c8e1"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:4b12954d-b2a1-487c-8dfb-abd39ad17e03"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:5e1237fd-15d5-488e-a893-f182bec37f32"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:a2cceacd-9de0-43dc-b6d3-f34d8760be03"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:8fdceca9-7075-4f4b-aebd-6e812fe5fbde"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:f6a1ff32-f7db-4976-b79d-5e0c0a66a9be"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:09946ec3-c17b-43b2-8b6e-a38aaf9210bc"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "s2_history:a99426fa-2869-4951-9ee6-aec1133c8e5f"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 753
+          },
+          "prompt_tokens": 997,
+          "completion_tokens": 558,
+          "total_tokens": 1555,
+          "accounting_complete": true,
+          "latency_ms": 7951,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 519,
+              "completion_tokens": 46,
+              "total_tokens": 565,
+              "latency_ms": 1213
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "length",
+              "prompt_tokens": 478,
+              "completion_tokens": 512,
+              "total_tokens": 990,
+              "latency_ms": 6093
+            }
+          ]
+        }
+      ]
+    },
+    "s3": {
+      "system_type": "s3",
+      "turns_executed": 6,
+      "total_prompt_tokens": 3285,
+      "total_completion_tokens": 819,
+      "total_tokens": 4104,
+      "total_latency_ms": 16712,
+      "incomplete_runs": 0,
+      "turns": [
+        {
+          "turn_id": "turn_1_memory_seed",
+          "kind": "distractor_and_memory_fact",
+          "input": "Project note for later: the staging cache TTL is 90 seconds and uses Redis cluster.",
+          "run_id": "5eb734b3-b35e-4b55-9bfc-f28645c30d99",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "The staging cache TTL (Time To Live) is set to 90 seconds, and it utilizes a Redis cluster for storage. This means that the cache will automatically expire after 90 seconds of inactivity, ensuring that the data is refreshed frequently and reducing the load on the database. The Redis cluster is used to distribute the load across multiple nodes, improving performance and availability. This setup is designed to optimize performance and reduce the need for frequent database queries, making the system more efficient and responsive.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s3/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "query": "Project note for later: the staging cache TTL is 90 seconds and uses Redis cluster.",
+            "top_k": 4,
+            "method": "retrieved_conversation_memory",
+            "reason": "No eligible prior conversation memory entries found.",
+            "run_id": "5eb734b3-b35e-4b55-9bfc-f28645c30d99",
+            "matches": [],
+            "max_tokens": 1200,
+            "included_count": 0,
+            "min_similarity": 0.25,
+            "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+            "chunking_version": "chunk-v1.0.0",
+            "namespace_policy": "owner_and_conversation",
+            "memory_generation": 1,
+            "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+            "included_source_ids": [],
+            "insufficient_evidence": true,
+            "total_tokens_returned": 0,
+            "context_method_version": "s3-ctx-v1.0.0",
+            "barrier_indexed_message_ids": []
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 161
+          },
+          "prompt_tokens": 411,
+          "completion_tokens": 142,
+          "total_tokens": 553,
+          "accounting_complete": true,
+          "latency_ms": 2812,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 311,
+              "completion_tokens": 41,
+              "total_tokens": 352,
+              "latency_ms": 798
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 100,
+              "completion_tokens": 101,
+              "total_tokens": 201,
+              "latency_ms": 1308
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_2_persistent_preference",
+          "kind": "persistent_preference_change",
+          "input": "From now on, keep answers detailed instead of short, and use practical real-world examples.",
+          "run_id": "a52bde73-cd9b-43fb-b45a-e91674705a73",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Understood. I will ensure my responses are detailed and practical, incorporating real-world examples where appropriate. This will provide a more comprehensive and useful answer for the user. Thank you for the feedback.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s3/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "query": "From now on, keep answers detailed instead of short, and use practical real-world examples.",
+            "top_k": 4,
+            "method": "retrieved_conversation_memory",
+            "reason": "No conversation memory chunks met the minimum cosine similarity threshold (0.25).",
+            "run_id": "a52bde73-cd9b-43fb-b45a-e91674705a73",
+            "matches": [],
+            "max_tokens": 1200,
+            "included_count": 0,
+            "min_similarity": 0.25,
+            "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+            "chunking_version": "chunk-v1.0.0",
+            "namespace_policy": "owner_and_conversation",
+            "memory_generation": 1,
+            "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+            "included_source_ids": [],
+            "insufficient_evidence": true,
+            "total_tokens_returned": 0,
+            "context_method_version": "s3-ctx-v1.0.0",
+            "barrier_indexed_message_ids": []
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 164
+          },
+          "prompt_tokens": 409,
+          "completion_tokens": 116,
+          "total_tokens": 525,
+          "accounting_complete": true,
+          "latency_ms": 2190,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 310,
+              "completion_tokens": 76,
+              "total_tokens": 386,
+              "latency_ms": 1038
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 99,
+              "completion_tokens": 40,
+              "total_tokens": 139,
+              "latency_ms": 492
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_3_prior_context_followup",
+          "kind": "followup_needing_prior_context",
+          "input": "What staging cache TTL and backend did I specify earlier?",
+          "run_id": "c7eda706-f0e0-47c8-b8cc-615748a4d7e2",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "You specified a staging cache TTL of 90 seconds and a backend of Redis cluster.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s3/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "query": "What staging cache TTL and backend did I specify earlier?",
+            "top_k": 4,
+            "method": "retrieved_conversation_memory",
+            "reason": null,
+            "run_id": "c7eda706-f0e0-47c8-b8cc-615748a4d7e2",
+            "matches": [
+              {
+                "role": "user",
+                "excerpt": "Project note for later: the staging cache TTL is 90 seconds and uses Redis cluster.",
+                "token_count": 19,
+                "sequence_num": 1,
+                "cosine_distance": 0.302123,
+                "memory_chunk_id": "72be84b5-1377-543a-b42a-c24cf443bb9c",
+                "cosine_similarity": 0.697877,
+                "source_message_id": "d50bf113-3126-4583-a471-ee3fea1851d4"
+              },
+              {
+                "role": "assistant",
+                "excerpt": "The staging cache TTL (Time To Live) is set to 90 seconds, and it utilizes a Redis cluster for storage. This means that the cache will automatically expire after 90 seconds of inactivity, ensuring that the data is refreshed frequently and reducing the load on the database. The Redis cluster is used to distribute the load across multiple nodes, improving performance and availability. This setup is designed to optimize performance and reduce the need for frequent database queries, making the system more efficient and responsive.",
+                "token_count": 106,
+                "sequence_num": 2,
+                "cosine_distance": 0.426815,
+                "memory_chunk_id": "1ac6d147-7791-52fb-bb7d-ae21b1c6f63c",
+                "cosine_similarity": 0.573185,
+                "source_message_id": "2b963443-dcf7-464c-8183-07a0797f8cac"
+              }
+            ],
+            "max_tokens": 1200,
+            "included_count": 2,
+            "min_similarity": 0.25,
+            "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+            "chunking_version": "chunk-v1.0.0",
+            "namespace_policy": "owner_and_conversation",
+            "memory_generation": 1,
+            "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+            "included_source_ids": [
+              "d50bf113-3126-4583-a471-ee3fea1851d4",
+              "2b963443-dcf7-464c-8183-07a0797f8cac"
+            ],
+            "insufficient_evidence": false,
+            "total_tokens_returned": 125,
+            "context_method_version": "s3-ctx-v1.0.0",
+            "barrier_indexed_message_ids": []
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "retrieved_memory",
+                "label": "RETRIEVED_MEMORY",
+                "segment_id": "s3_memory:72be84b5-1377-543a-b42a-c24cf443bb9c"
+              },
+              {
+                "kind": "retrieved_memory",
+                "label": "RETRIEVED_MEMORY",
+                "segment_id": "s3_memory:1ac6d147-7791-52fb-bb7d-ae21b1c6f63c"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 407
+          },
+          "prompt_tokens": 670,
+          "completion_tokens": 64,
+          "total_tokens": 734,
+          "accounting_complete": true,
+          "latency_ms": 2196,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 415,
+              "completion_tokens": 45,
+              "total_tokens": 460,
+              "latency_ms": 938
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 255,
+              "completion_tokens": 19,
+              "total_tokens": 274,
+              "latency_ms": 637
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_4_calculator",
+          "kind": "arithmetic_calculator",
+          "input": "Calculate (18 * 42) + 75.",
+          "run_id": "3eebd392-bdde-4e43-bcde-098b3b59e89d",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "The expression (18 * 42) + 75 evaluates to 831.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s3/respond-v1.0.1",
+          "action": "calculator",
+          "tool_name": "calculator",
+          "tool_results": [
+            {
+              "result": {
+                "value": 831,
+                "error_code": null,
+                "expression": "18 * 42 + 75",
+                "error_message": null,
+                "precision_note": "Rounded to 10 decimal places for finite floating-point display.",
+                "formatted_value": "831"
+              },
+              "run_id": "3eebd392-bdde-4e43-bcde-098b3b59e89d",
+              "status": "success",
+              "tool_name": "calculator",
+              "error_code": null,
+              "duration_ms": 0,
+              "error_message": null,
+              "source_references": [],
+              "validated_arguments": {
+                "expression": "18 * 42 + 75"
+              }
+            }
+          ],
+          "retrieval_result": {
+            "query": "Calculate (18 * 42) + 75.",
+            "top_k": 4,
+            "method": "retrieved_conversation_memory",
+            "reason": "No conversation memory chunks met the minimum cosine similarity threshold (0.25).",
+            "run_id": "3eebd392-bdde-4e43-bcde-098b3b59e89d",
+            "matches": [],
+            "max_tokens": 1200,
+            "included_count": 0,
+            "min_similarity": 0.25,
+            "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+            "chunking_version": "chunk-v1.0.0",
+            "namespace_policy": "owner_and_conversation",
+            "memory_generation": 1,
+            "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+            "included_source_ids": [],
+            "insufficient_evidence": true,
+            "total_tokens_returned": 0,
+            "context_method_version": "s3-ctx-v1.0.0",
+            "barrier_indexed_message_ids": []
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "other",
+                "label": "CALCULATOR_TOOL_RESULT",
+                "segment_id": "calculator_result"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 275
+          },
+          "prompt_tokens": 499,
+          "completion_tokens": 80,
+          "total_tokens": 579,
+          "accounting_complete": true,
+          "latency_ms": 2132,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 306,
+              "completion_tokens": 58,
+              "total_tokens": 364,
+              "latency_ms": 771
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 193,
+              "completion_tokens": 22,
+              "total_tokens": 215,
+              "latency_ms": 533
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_5_document_rag",
+          "kind": "document_rag",
+          "input": "According to the document, which port does PostgreSQL use?",
+          "run_id": "922a2d61-8c35-44fe-8c77-c1b835b92e4e",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Insufficient evidence: generated response contained no valid source citation.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s3/respond-v1.0.1",
+          "action": "document_rag",
+          "tool_name": "document_rag",
+          "tool_results": [
+            {
+              "result": {
+                "query": "Which port does PostgreSQL use?",
+                "matches": [
+                  {
+                    "excerpt": "# AURA Runtime Architecture Notes\n\nPostgreSQL with pgvector runs locally on port 5433.\nOllama serves local models at 127.0.0.1:11434.\nThe development embedding model is all-MiniLM-L6-v2 with 384 dimensions on CPU.",
+                    "chunk_id": "d0ab47c0-4c2c-5b8a-9a4e-e248ff82619a",
+                    "line_end": 6,
+                    "source_id": "doc:43264146:c0",
+                    "line_start": 1,
+                    "chunk_index": 0,
+                    "document_id": "43264146-f6b2-4729-94cf-a94d27f89795",
+                    "page_number": null,
+                    "token_count": 64,
+                    "section_title": "AURA Runtime Architecture Notes",
+                    "document_title": "aura_runtime_notes.md",
+                    "cosine_distance": 0.458125,
+                    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                    "chunking_version": "chunk-v1.0.0",
+                    "cosine_similarity": 0.541875,
+                    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                    "printed_page_label": null
+                  }
+                ],
+                "retrieval_config": {
+                  "top_k": 4,
+                  "max_tokens": 1200,
+                  "min_similarity": 0.25,
+                  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                  "chunking_version": "chunk-v1.0.0",
+                  "namespace_policy": "owner_and_system",
+                  "dedupe_by_message": true,
+                  "distance_operator": "pgvector_<=>_cosine_distance",
+                  "similarity_metric": "cosine",
+                  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                  "embedding_dimension": 384
+                },
+                "insufficient_reason": null,
+                "insufficient_evidence": false,
+                "selected_document_ids": [
+                  "43264146-f6b2-4729-94cf-a94d27f89795"
+                ],
+                "total_tokens_returned": 64
+              },
+              "run_id": "922a2d61-8c35-44fe-8c77-c1b835b92e4e",
+              "status": "success",
+              "tool_name": "document_rag",
+              "error_code": null,
+              "duration_ms": 19,
+              "error_message": null,
+              "source_references": [
+                {
+                  "title": "aura_runtime_notes.md",
+                  "excerpt": "# AURA Runtime Architecture Notes\n\nPostgreSQL with pgvector runs locally on port 5433.\nOllama serves local models at 127.0.0.1:11434.\nThe development embedding model is all-MiniLM-L6-v2 with 384 dimensions on CPU.",
+                  "chunk_id": "d0ab47c0-4c2c-5b8a-9a4e-e248ff82619a",
+                  "line_end": 6,
+                  "source_id": "doc:43264146:c0",
+                  "line_start": 1,
+                  "chunk_index": 0,
+                  "document_id": "43264146-f6b2-4729-94cf-a94d27f89795",
+                  "page_number": null,
+                  "source_type": "document",
+                  "section_title": "AURA Runtime Architecture Notes",
+                  "cosine_distance": 0.458125,
+                  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                  "cosine_similarity": 0.541875,
+                  "source_message_id": null,
+                  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                  "printed_page_label": null
+                }
+              ],
+              "validated_arguments": {
+                "query": "Which port does PostgreSQL use?",
+                "top_k": 4,
+                "max_tokens": 1200,
+                "min_similarity": 0.25,
+                "selected_document_ids": [
+                  "43264146-f6b2-4729-94cf-a94d27f89795"
+                ]
+              }
+            }
+          ],
+          "retrieval_result": {
+            "query": "According to the document, which port does PostgreSQL use?",
+            "top_k": 4,
+            "method": "retrieved_conversation_memory",
+            "reason": "No conversation memory chunks met the minimum cosine similarity threshold (0.25).",
+            "run_id": "922a2d61-8c35-44fe-8c77-c1b835b92e4e",
+            "matches": [],
+            "max_tokens": 1200,
+            "included_count": 0,
+            "min_similarity": 0.25,
+            "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+            "chunking_version": "chunk-v1.0.0",
+            "namespace_policy": "owner_and_conversation",
+            "memory_generation": 1,
+            "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+            "included_source_ids": [],
+            "insufficient_evidence": true,
+            "total_tokens_returned": 0,
+            "context_method_version": "s3-ctx-v1.0.0",
+            "barrier_indexed_message_ids": []
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 483
+          },
+          "prompt_tokens": 911,
+          "completion_tokens": 107,
+          "total_tokens": 1018,
+          "accounting_complete": true,
+          "latency_ms": 3213,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 350,
+              "completion_tokens": 55,
+              "total_tokens": 405,
+              "latency_ms": 851
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 354,
+              "completion_tokens": 27,
+              "total_tokens": 381,
+              "latency_ms": 716
+            },
+            {
+              "attempt": 3,
+              "purpose": "repair",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 207,
+              "completion_tokens": 25,
+              "total_tokens": 232,
+              "latency_ms": 864
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_6_profile_stability",
+          "kind": "profile_vs_persistent_check",
+          "input": "Explain binary search briefly.",
+          "run_id": "0436d029-63f8-4d85-8a6f-434ffdb33868",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Binary search is a fundamental algorithm used to efficiently find the position of a target value within a sorted array. The process involves repeatedly dividing the search interval in half until the target is found or the interval is empty. Here’s a brief explanation of how binary search works:\n\n1. **Initialization**: Start with the entire sorted array.\n2. **Midpoint Selection**: Choose the middle element of the current search interval.\n3. **Comparison**: Compare the target value with the middle element.\n   - If the target is equal to the middle element, the search is complete.\n   - If the target is less than the middle element, the search continues in the lower half of the array.\n   - If the target is greater than the middle element, the search continues in the upper half of the array.\n4. **Repeat**: Repeat the process on the new, reduced interval until the target is found or the interval is empty.\n\nKey points about binary search:\n- It operates on sorted arrays.\n- It has a time complexity of O(log n), making it very efficient for large datasets.\n- It requires the array to be sorted initially.\n- It can be implemented using a loop or recursion.\n\nBinary search is particularly useful in scenarios where the dataset is large and sorted, such as in databases, file systems, and other applications where quick search capabilities are needed.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s3/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "query": "Explain binary search briefly.",
+            "top_k": 4,
+            "method": "retrieved_conversation_memory",
+            "reason": "No conversation memory chunks met the minimum cosine similarity threshold (0.25).",
+            "run_id": "0436d029-63f8-4d85-8a6f-434ffdb33868",
+            "matches": [],
+            "max_tokens": 1200,
+            "included_count": 0,
+            "min_similarity": 0.25,
+            "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+            "chunking_version": "chunk-v1.0.0",
+            "namespace_policy": "owner_and_conversation",
+            "memory_generation": 1,
+            "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+            "included_source_ids": [],
+            "insufficient_evidence": true,
+            "total_tokens_returned": 0,
+            "context_method_version": "s3-ctx-v1.0.0",
+            "barrier_indexed_message_ids": []
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 142
+          },
+          "prompt_tokens": 385,
+          "completion_tokens": 310,
+          "total_tokens": 695,
+          "accounting_complete": true,
+          "latency_ms": 4169,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 298,
+              "completion_tokens": 39,
+              "total_tokens": 337,
+              "latency_ms": 580
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 87,
+              "completion_tokens": 271,
+              "total_tokens": 358,
+              "latency_ms": 2920
+            }
+          ]
+        }
+      ]
+    },
+    "s4": {
+      "system_type": "s4",
+      "turns_executed": 6,
+      "total_prompt_tokens": 4300,
+      "total_completion_tokens": 1010,
+      "total_tokens": 5310,
+      "total_latency_ms": 19551,
+      "incomplete_runs": 0,
+      "turns": [
+        {
+          "turn_id": "turn_1_memory_seed",
+          "kind": "distractor_and_memory_fact",
+          "input": "Project note for later: the staging cache TTL is 90 seconds and uses Redis cluster.",
+          "run_id": "bce97d30-6290-4f4a-9909-5bc20f0424bf",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Project note for later: The staging cache has a TTL (Time To Live) of 90 seconds and is implemented using a Redis cluster. This configuration is designed to ensure that the cache is refreshed frequently, reducing the likelihood of stale data being served. The use of a Redis cluster allows for high availability and scalability, making it suitable for environments where consistent data access is crucial.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s4/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "fixed_initial_profile",
+            "s4_profile_snapshot": {
+              "notes": "Keep initial responses concise and code-oriented.",
+              "language": "en",
+              "answer_length": "concise",
+              "example_style": "code_first",
+              "schema_version": "s4-profile-v1.0.0",
+              "knowledge_level": "intermediate"
+            },
+            "context_method_version": "s4-ctx-v1.0.0",
+            "s4_profile_version_hash": "b853456832231b13629483c73fd9fb614929b3835a295dba0221b6c447da7cc6"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "profile",
+                "label": "FIXED_USER_PROFILE",
+                "segment_id": "s4_profile:b85345683223"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 252
+          },
+          "prompt_tokens": 610,
+          "completion_tokens": 174,
+          "total_tokens": 784,
+          "accounting_complete": true,
+          "latency_ms": 3367,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 411,
+              "completion_tokens": 97,
+              "total_tokens": 508,
+              "latency_ms": 1922
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 199,
+              "completion_tokens": 77,
+              "total_tokens": 276,
+              "latency_ms": 887
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_2_persistent_preference",
+          "kind": "persistent_preference_change",
+          "input": "From now on, keep answers detailed instead of short, and use practical real-world examples.",
+          "run_id": "0467f0ce-a760-4039-af23-8780ccc75425",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Understood. I will ensure my responses are detailed and practical, incorporating real-world examples where appropriate. This will help provide a more comprehensive and useful answer.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s4/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "fixed_initial_profile",
+            "s4_profile_snapshot": {
+              "notes": "Keep initial responses concise and code-oriented.",
+              "language": "en",
+              "answer_length": "concise",
+              "example_style": "code_first",
+              "schema_version": "s4-profile-v1.0.0",
+              "knowledge_level": "intermediate"
+            },
+            "context_method_version": "s4-ctx-v1.0.0",
+            "s4_profile_version_hash": "b853456832231b13629483c73fd9fb614929b3835a295dba0221b6c447da7cc6"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "profile",
+                "label": "FIXED_USER_PROFILE",
+                "segment_id": "s4_profile:b85345683223"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 255
+          },
+          "prompt_tokens": 608,
+          "completion_tokens": 115,
+          "total_tokens": 723,
+          "accounting_complete": true,
+          "latency_ms": 2364,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 410,
+              "completion_tokens": 83,
+              "total_tokens": 493,
+              "latency_ms": 1393
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 198,
+              "completion_tokens": 32,
+              "total_tokens": 230,
+              "latency_ms": 408
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_3_prior_context_followup",
+          "kind": "followup_needing_prior_context",
+          "input": "What staging cache TTL and backend did I specify earlier?",
+          "run_id": "2e5b9f7f-1169-4e90-9e5b-971ad6df071f",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "To determine the staging cache TTL and backend you specified earlier, I would need to review the configuration details of your system. This typically involves checking the configuration files or settings within your application or environment. Without access to your specific configuration, I can't provide the exact values. However, if you have the configuration files or settings available, you can look for the following:\n\n1. **Staging Cache TTL**: This is usually found under the cache settings for staging environments. It specifies how long the cache should remain active before it expires.\n\n2. **Backend**: This refers to the database or storage backend you are using for your application. Common options include MySQL, PostgreSQL, MongoDB, etc.\n\nIf you have the configuration files or settings, please share them, and I can help you identify the values. Otherwise, I can't provide specific details.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s4/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "fixed_initial_profile",
+            "s4_profile_snapshot": {
+              "notes": "Keep initial responses concise and code-oriented.",
+              "language": "en",
+              "answer_length": "concise",
+              "example_style": "code_first",
+              "schema_version": "s4-profile-v1.0.0",
+              "knowledge_level": "intermediate"
+            },
+            "context_method_version": "s4-ctx-v1.0.0",
+            "s4_profile_version_hash": "b853456832231b13629483c73fd9fb614929b3835a295dba0221b6c447da7cc6"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "profile",
+                "label": "FIXED_USER_PROFILE",
+                "segment_id": "s4_profile:b85345683223"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 243
+          },
+          "prompt_tokens": 594,
+          "completion_tokens": 256,
+          "total_tokens": 850,
+          "accounting_complete": true,
+          "latency_ms": 3892,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 403,
+              "completion_tokens": 87,
+              "total_tokens": 490,
+              "latency_ms": 1461
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 191,
+              "completion_tokens": 169,
+              "total_tokens": 360,
+              "latency_ms": 1865
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_4_calculator",
+          "kind": "arithmetic_calculator",
+          "input": "Calculate (18 * 42) + 75.",
+          "run_id": "a8603626-1e6e-4630-a88b-06befb6620c0",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "The calculation is straightforward:\n\n18 * 42 = 756\n756 + 75 = 831\n\nTherefore, the value is 831.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s4/respond-v1.0.1",
+          "action": "calculator",
+          "tool_name": "calculator",
+          "tool_results": [
+            {
+              "result": {
+                "value": 831,
+                "error_code": null,
+                "expression": "18 * 42 + 75",
+                "error_message": null,
+                "precision_note": "Rounded to 10 decimal places for finite floating-point display.",
+                "formatted_value": "831"
+              },
+              "run_id": "a8603626-1e6e-4630-a88b-06befb6620c0",
+              "status": "success",
+              "tool_name": "calculator",
+              "error_code": null,
+              "duration_ms": 0,
+              "error_message": null,
+              "source_references": [],
+              "validated_arguments": {
+                "expression": "18 * 42 + 75"
+              }
+            }
+          ],
+          "retrieval_result": {
+            "method": "fixed_initial_profile",
+            "s4_profile_snapshot": {
+              "notes": "Keep initial responses concise and code-oriented.",
+              "language": "en",
+              "answer_length": "concise",
+              "example_style": "code_first",
+              "schema_version": "s4-profile-v1.0.0",
+              "knowledge_level": "intermediate"
+            },
+            "context_method_version": "s4-ctx-v1.0.0",
+            "s4_profile_version_hash": "b853456832231b13629483c73fd9fb614929b3835a295dba0221b6c447da7cc6"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "profile",
+                "label": "FIXED_USER_PROFILE",
+                "segment_id": "s4_profile:b85345683223"
+              },
+              {
+                "kind": "other",
+                "label": "CALCULATOR_TOOL_RESULT",
+                "segment_id": "calculator_result"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 366
+          },
+          "prompt_tokens": 698,
+          "completion_tokens": 89,
+          "total_tokens": 787,
+          "accounting_complete": true,
+          "latency_ms": 2021,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 406,
+              "completion_tokens": 48,
+              "total_tokens": 454,
+              "latency_ms": 919
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 292,
+              "completion_tokens": 41,
+              "total_tokens": 333,
+              "latency_ms": 465
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_5_document_rag",
+          "kind": "document_rag",
+          "input": "According to the document, which port does PostgreSQL use?",
+          "run_id": "76a25ff5-51f0-4b90-967e-824c86de9925",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Insufficient evidence: generated response contained no valid source citation.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s4/respond-v1.0.1",
+          "action": "document_rag",
+          "tool_name": "document_rag",
+          "tool_results": [
+            {
+              "result": {
+                "query": "According to the document, which port does PostgreSQL use?",
+                "matches": [
+                  {
+                    "excerpt": "# AURA Runtime Architecture Notes\n\nPostgreSQL with pgvector runs locally on port 5433.\nOllama serves local models at 127.0.0.1:11434.\nThe development embedding model is all-MiniLM-L6-v2 with 384 dimensions on CPU.",
+                    "chunk_id": "0573d9d6-52c1-5a8d-be66-22b5f78a6d7a",
+                    "line_end": 6,
+                    "source_id": "doc:8c125646:c0",
+                    "line_start": 1,
+                    "chunk_index": 0,
+                    "document_id": "8c125646-e762-4851-a487-9cf1aedb72bb",
+                    "page_number": null,
+                    "token_count": 64,
+                    "section_title": "AURA Runtime Architecture Notes",
+                    "document_title": "aura_runtime_notes.md",
+                    "cosine_distance": 0.464931,
+                    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                    "chunking_version": "chunk-v1.0.0",
+                    "cosine_similarity": 0.535069,
+                    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                    "printed_page_label": null
+                  }
+                ],
+                "retrieval_config": {
+                  "top_k": 4,
+                  "max_tokens": 1200,
+                  "min_similarity": 0.25,
+                  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                  "chunking_version": "chunk-v1.0.0",
+                  "namespace_policy": "owner_and_system",
+                  "dedupe_by_message": true,
+                  "distance_operator": "pgvector_<=>_cosine_distance",
+                  "similarity_metric": "cosine",
+                  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                  "embedding_dimension": 384
+                },
+                "insufficient_reason": null,
+                "insufficient_evidence": false,
+                "selected_document_ids": [
+                  "8c125646-e762-4851-a487-9cf1aedb72bb"
+                ],
+                "total_tokens_returned": 64
+              },
+              "run_id": "76a25ff5-51f0-4b90-967e-824c86de9925",
+              "status": "success",
+              "tool_name": "document_rag",
+              "error_code": null,
+              "duration_ms": 22,
+              "error_message": null,
+              "source_references": [
+                {
+                  "title": "aura_runtime_notes.md",
+                  "excerpt": "# AURA Runtime Architecture Notes\n\nPostgreSQL with pgvector runs locally on port 5433.\nOllama serves local models at 127.0.0.1:11434.\nThe development embedding model is all-MiniLM-L6-v2 with 384 dimensions on CPU.",
+                  "chunk_id": "0573d9d6-52c1-5a8d-be66-22b5f78a6d7a",
+                  "line_end": 6,
+                  "source_id": "doc:8c125646:c0",
+                  "line_start": 1,
+                  "chunk_index": 0,
+                  "document_id": "8c125646-e762-4851-a487-9cf1aedb72bb",
+                  "page_number": null,
+                  "source_type": "document",
+                  "section_title": "AURA Runtime Architecture Notes",
+                  "cosine_distance": 0.464931,
+                  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                  "cosine_similarity": 0.535069,
+                  "source_message_id": null,
+                  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                  "printed_page_label": null
+                }
+              ],
+              "validated_arguments": {
+                "query": "According to the document, which port does PostgreSQL use?",
+                "top_k": 4,
+                "max_tokens": 1200,
+                "min_similarity": 0.25,
+                "selected_document_ids": [
+                  "8c125646-e762-4851-a487-9cf1aedb72bb"
+                ]
+              }
+            }
+          ],
+          "retrieval_result": {
+            "method": "fixed_initial_profile",
+            "s4_profile_snapshot": {
+              "notes": "Keep initial responses concise and code-oriented.",
+              "language": "en",
+              "answer_length": "concise",
+              "example_style": "code_first",
+              "schema_version": "s4-profile-v1.0.0",
+              "knowledge_level": "intermediate"
+            },
+            "context_method_version": "s4-ctx-v1.0.0",
+            "s4_profile_version_hash": "b853456832231b13629483c73fd9fb614929b3835a295dba0221b6c447da7cc6"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 576
+          },
+          "prompt_tokens": 1206,
+          "completion_tokens": 99,
+          "total_tokens": 1305,
+          "accounting_complete": true,
+          "latency_ms": 3613,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 447,
+              "completion_tokens": 47,
+              "total_tokens": 494,
+              "latency_ms": 985
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 453,
+              "completion_tokens": 27,
+              "total_tokens": 480,
+              "latency_ms": 723
+            },
+            {
+              "attempt": 3,
+              "purpose": "repair",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 306,
+              "completion_tokens": 25,
+              "total_tokens": 331,
+              "latency_ms": 1115
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_6_profile_stability",
+          "kind": "profile_vs_persistent_check",
+          "input": "Explain binary search briefly.",
+          "run_id": "b0f4254f-63bf-4fcc-b5fe-5724926c5099",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Binary search is a fundamental algorithm used to efficiently find the position of a target value within a sorted array. The algorithm works by repeatedly dividing the search interval in half, comparing the target value to the middle element of the interval. If the target value matches the middle element, the search is complete. If the target value is less than the middle element, the search continues in the lower half of the array; if it is greater, the search continues in the upper half. This process is repeated until the target value is found or the search interval is exhausted.\n\nKey points:\n1. The array must be sorted before applying binary search.\n2. The search interval is halved with each step.\n3. The algorithm stops when the target is found or the interval is empty.\n4. Binary search is significantly faster than linear search for large datasets due to its logarithmic time complexity.\n\nBinary search is particularly useful in scenarios where data is frequently updated, as it maintains a small search interval, making it efficient for large datasets.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "base-v1.0.0/s4/respond-v1.0.1",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "method": "fixed_initial_profile",
+            "s4_profile_snapshot": {
+              "notes": "Keep initial responses concise and code-oriented.",
+              "language": "en",
+              "answer_length": "concise",
+              "example_style": "code_first",
+              "schema_version": "s4-profile-v1.0.0",
+              "knowledge_level": "intermediate"
+            },
+            "context_method_version": "s4-ctx-v1.0.0",
+            "s4_profile_version_hash": "b853456832231b13629483c73fd9fb614929b3835a295dba0221b6c447da7cc6"
+          },
+          "effective_state_snapshot": null,
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "profile",
+                "label": "FIXED_USER_PROFILE",
+                "segment_id": "s4_profile:b85345683223"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 233
+          },
+          "prompt_tokens": 584,
+          "completion_tokens": 277,
+          "total_tokens": 861,
+          "accounting_complete": true,
+          "latency_ms": 4294,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 398,
+              "completion_tokens": 73,
+              "total_tokens": 471,
+              "latency_ms": 1394
+            },
+            {
+              "attempt": 2,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 186,
+              "completion_tokens": 204,
+              "total_tokens": 390,
+              "latency_ms": 2239
+            }
+          ]
+        }
+      ]
+    },
+    "aura": {
+      "system_type": "aura",
+      "turns_executed": 6,
+      "total_prompt_tokens": 19042,
+      "total_completion_tokens": 2457,
+      "total_tokens": 21499,
+      "total_latency_ms": 56519,
+      "incomplete_runs": 0,
+      "turns": [
+        {
+          "turn_id": "turn_1_memory_seed",
+          "kind": "distractor_and_memory_fact",
+          "input": "Project note for later: the staging cache TTL is 90 seconds and uses Redis cluster.",
+          "run_id": "2204e8e1-ed6e-4e96-9dde-35d45f4e4402",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "The staging cache TTL is set to 90 seconds and utilizes a Redis cluster for storage.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "aura-prompts-v1.0.0/aura-graph-v1.0.0",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "meta": {
+              "memory_reason": "No eligible prior conversation memory entries found.",
+              "memory_generation": 1,
+              "cutoff_sequence_num": 1,
+              "recent_history_count": 0,
+              "semantic_memory_count": 0
+            },
+            "recent_history": [],
+            "retrieved_memory": [],
+            "memory_generation": 1
+          },
+          "effective_state_snapshot": {
+            "fields": {
+              "language": {
+                "id": "d6444460-237a-4662-8cba-37c8b0c1f6d7",
+                "scope": "persistent",
+                "value": "en",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "answer_length": {
+                "id": "6042302f-0954-46c1-baca-67931dadf96c",
+                "scope": "persistent",
+                "value": "concise",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "example_style": {
+                "id": "791b06cf-2a0d-4f8b-8566-c90938a142e3",
+                "scope": "persistent",
+                "value": "code_first",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "knowledge_level": {
+                "id": "96b47c4a-6c04-4522-bd4b-db2232cd6f58",
+                "scope": "persistent",
+                "value": "intermediate",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              }
+            },
+            "captured_at": "2026-12-09T16:50:04.791898+00:00",
+            "active_task_id": null,
+            "active_task_goal": null,
+            "memory_generation": 1,
+            "state_capture_enabled": true,
+            "memory_retention_enabled": true
+          },
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "state_summary",
+                "label": "EFFECTIVE_STATE",
+                "segment_id": "effective_state"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 778
+          },
+          "prompt_tokens": 2807,
+          "completion_tokens": 268,
+          "total_tokens": 3075,
+          "accounting_complete": true,
+          "latency_ms": 11057,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "extraction",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 1565,
+              "completion_tokens": 78,
+              "total_tokens": 1643,
+              "latency_ms": 5139
+            },
+            {
+              "attempt": 2,
+              "purpose": "repair",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 203,
+              "completion_tokens": 80,
+              "total_tokens": 283,
+              "latency_ms": 1388
+            },
+            {
+              "attempt": 3,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 441,
+              "completion_tokens": 90,
+              "total_tokens": 531,
+              "latency_ms": 2070
+            },
+            {
+              "attempt": 4,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 598,
+              "completion_tokens": 20,
+              "total_tokens": 618,
+              "latency_ms": 1632
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_2_persistent_preference",
+          "kind": "persistent_preference_change",
+          "input": "From now on, keep answers detailed instead of short, and use practical real-world examples.",
+          "run_id": "af608e4d-f028-4c50-8d83-a2b7a157d222",
+          "status": "completed",
+          "done_reason": "length",
+          "output": "Certainly! Let's delve into the concept of the staging cache TTL (Time-to-Live) and how it's managed using a Redis cluster, with a practical example to illustrate the concept.\n\n### Understanding Staging Cache TTL\n\nThe staging cache TTL is a crucial component in the development and testing environment of a web application. It ensures that data is not stored indefinitely, reducing the risk of data corruption, memory leaks, and unnecessary storage costs. The TTL specifies how long the data should be retained before it is automatically purged from the cache.\n\n### Key Mechanics of Staging Cache TTL\n\n1. **TTL Specification**: The TTL is set to 90 seconds, meaning the data will be stored for 90 seconds before it is automatically removed from the cache.\n2. **Redis Cluster**: The staging cache uses a Redis cluster to distribute the load across multiple nodes, improving performance and reliability.\n3. **Automatic Purge**: The data is automatically removed from the cache after the specified TTL has elapsed.\n\n### Edge Cases and Trade-Offs\n\n1. **Data Consistency**: If the TTL is set too short, there's a risk of data inconsistencies between the staging and production environments. For example, if the staging environment is updated frequently, the production environment might lag behind, leading to discrepancies.\n2. **Memory Usage**: A shorter TTL can lead to higher memory usage, as more data is stored in the cache. Conversely, a longer TTL can reduce memory usage but increases the risk of data being purged prematurely.\n3. **Scalability**: A shorter TTL can improve performance by reducing the time it takes to fetch data, but it might not be suitable for high-traffic environments where data consistency is crucial.\n\n### Practical Example\n\nImagine you're working on a web application that needs to test different versions of a feature. You set up a staging environment with a TTL of 90 seconds to ensure that the data is not stored indefinitely. This means that any changes made in the staging environment will be automatically removed after 90 seconds, ensuring that the production environment remains consistent with the latest development changes.\n\n### Conclusion\n\nIn summary, the staging cache TTL of 90 seconds with a Redis cluster ensures that data is stored for a short period before being automatically purged, reducing risks and improving performance. This setup is particularly useful in development and testing environments where data consistency and performance are critical.\n\n### Final Answer\n\nThe staging cache TTL of 90 seconds with a Redis cluster is a practical example of how to manage data in a",
+          "is_truncated": true,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "aura-prompts-v1.0.0/aura-graph-v1.0.0",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "meta": {
+              "memory_reason": "No conversation memory chunks met the minimum cosine similarity threshold (0.25).",
+              "memory_generation": 1,
+              "cutoff_sequence_num": 3,
+              "recent_history_count": 2,
+              "semantic_memory_count": 0
+            },
+            "recent_history": [
+              {
+                "role": "user",
+                "content": "Project note for later: the staging cache TTL is 90 seconds and uses Redis cluster.",
+                "message_id": "ec3dd360-ff4e-4bea-96f2-8c37b3ce060d",
+                "is_truncated": false,
+                "sequence_num": 1
+              },
+              {
+                "role": "assistant",
+                "content": "The staging cache TTL is set to 90 seconds and utilizes a Redis cluster for storage.",
+                "message_id": "a6d5d2f2-dbde-4503-91f4-7fb010777ee5",
+                "is_truncated": false,
+                "sequence_num": 2
+              }
+            ],
+            "retrieved_memory": [],
+            "memory_generation": 1
+          },
+          "effective_state_snapshot": {
+            "fields": {
+              "language": {
+                "id": "d6444460-237a-4662-8cba-37c8b0c1f6d7",
+                "scope": "persistent",
+                "value": "en",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "answer_length": {
+                "id": "37c1ee4c-8122-49a0-a40f-97220e6671a0",
+                "scope": "persistent",
+                "value": "detailed",
+                "origin": "explicit",
+                "priority": 60,
+                "revision": 1,
+                "confidence": 0.92,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "example_style": {
+                "id": "43033411-ade3-455b-902b-93a8f0a33341",
+                "scope": "persistent",
+                "value": "real_world",
+                "origin": "explicit",
+                "priority": 60,
+                "revision": 1,
+                "confidence": 0.95,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "knowledge_level": {
+                "id": "96b47c4a-6c04-4522-bd4b-db2232cd6f58",
+                "scope": "persistent",
+                "value": "intermediate",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              }
+            },
+            "captured_at": "2026-12-09T16:50:11.396422+00:00",
+            "active_task_id": null,
+            "active_task_goal": null,
+            "memory_generation": 1,
+            "state_capture_enabled": true,
+            "memory_retention_enabled": true
+          },
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "state_summary",
+                "label": "EFFECTIVE_STATE",
+                "segment_id": "effective_state"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:1"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:2"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 859
+          },
+          "prompt_tokens": 2716,
+          "completion_tokens": 709,
+          "total_tokens": 3425,
+          "accounting_complete": true,
+          "latency_ms": 11289,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "extraction",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 1611,
+              "completion_tokens": 109,
+              "total_tokens": 1720,
+              "latency_ms": 1703
+            },
+            {
+              "attempt": 2,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 440,
+              "completion_tokens": 88,
+              "total_tokens": 528,
+              "latency_ms": 1432
+            },
+            {
+              "attempt": 3,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "length",
+              "prompt_tokens": 665,
+              "completion_tokens": 512,
+              "total_tokens": 1177,
+              "latency_ms": 7271
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_3_prior_context_followup",
+          "kind": "followup_needing_prior_context",
+          "input": "What staging cache TTL and backend did I specify earlier?",
+          "run_id": "d142a61a-cfe9-4e5e-8a00-e1cf28ca2ec5",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "You specified a staging cache TTL of 90 seconds and a backend of Redis cluster.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "aura-prompts-v1.0.0/aura-graph-v1.0.0",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "meta": {
+              "memory_reason": null,
+              "memory_generation": 1,
+              "cutoff_sequence_num": 5,
+              "recent_history_count": 4,
+              "semantic_memory_count": 3
+            },
+            "recent_history": [
+              {
+                "role": "user",
+                "content": "Project note for later: the staging cache TTL is 90 seconds and uses Redis cluster.",
+                "message_id": "ec3dd360-ff4e-4bea-96f2-8c37b3ce060d",
+                "is_truncated": false,
+                "sequence_num": 1
+              },
+              {
+                "role": "assistant",
+                "content": "The staging cache TTL is set to 90 seconds and utilizes a Redis cluster for storage.",
+                "message_id": "a6d5d2f2-dbde-4503-91f4-7fb010777ee5",
+                "is_truncated": false,
+                "sequence_num": 2
+              },
+              {
+                "role": "user",
+                "content": "From now on, keep answers detailed instead of short, and use practical real-world examples.",
+                "message_id": "5ffb680e-0d3c-4115-9597-b3b548ca20d6",
+                "is_truncated": false,
+                "sequence_num": 3
+              },
+              {
+                "role": "assistant",
+                "content": "Certainly! Let's delve into the concept of the staging cache TTL (Time-to-Live) and how it's managed using a Redis cluster, with a practical example to illustrate the concept.\n\n### Understanding Staging Cache TTL\n\nThe staging cache TTL is a crucial component in the development and testing environment of a web application. It ensures that data is not stored indefinitely, reducing the risk of data corruption, memory leaks, and unnecessary storage costs. The TTL specifies how long the data should be retained before it is automatically purged from the cache.\n\n### Key Mechanics of Staging Cache TTL\n\n1. **TTL Specification**: The TTL is set to 90 seconds, meaning the data will be stored for 90 seconds before it is automatically removed from the cache.\n2. **Redis Cluster**: The staging cache uses a Redis cluster to distribute the load across multiple nodes, improving performance and reliability.\n3. **Automatic Purge**: The data is automatically removed from the cache after the specified TTL has elapsed.\n\n### Edge Cases and Trade-Offs\n\n1. **Data Consistency**: If the TTL is set too short, there's a risk of data inconsistencies between the staging and production environments. For example, if the staging environment is updated frequently, the production environment might lag behind, leading to discrepancies.\n2. **Memory Usage**: A shorter TTL can lead to higher memory usage, as more data is stored in the cache. Conversely, a longer TTL can reduce memory usage but increases the risk of data being purged prematurely.\n3. **Scalability**: A shorter TTL can improve performance by reducing the time it takes to fetch data, but it might not be suitable for high-traffic environments where data consistency is crucial.\n\n### Practical Example\n\nImagine you're working on a web application that needs to test different versions of a feature. You set up a staging environment with a TTL of 90 seconds to ensure that the data is not stored indefinitely. This means that any changes made in the staging environment will be automatically removed after 90 seconds, ensuring that the production environment remains consistent with the latest development changes.\n\n### Conclusion\n\nIn summary, the staging cache TTL of 90 seconds with a Redis cluster ensures that data is stored for a short period before being automatically purged, reducing risks and improving performance. This setup is particularly useful in development and testing environments where data consistency and performance are critical.\n\n### Final Answer\n\nThe staging cache TTL of 90 seconds with a Redis cluster is a practical example of how to manage data in a",
+                "message_id": "591a787e-1839-4a2b-a14c-deacf2a63c7f",
+                "is_truncated": true,
+                "sequence_num": 4
+              }
+            ],
+            "retrieved_memory": [
+              {
+                "role": "assistant",
+                "excerpt": "The staging cache TTL is set to 90 seconds and utilizes a Redis cluster for storage.",
+                "token_count": 19,
+                "sequence_num": 2,
+                "memory_chunk_id": "2a12891a-b130-51ef-b342-90b3f6dd98c7",
+                "cosine_similarity": 0.710191,
+                "source_message_id": "a6d5d2f2-dbde-4503-91f4-7fb010777ee5"
+              },
+              {
+                "role": "user",
+                "excerpt": "Project note for later: the staging cache TTL is 90 seconds and uses Redis cluster.",
+                "token_count": 19,
+                "sequence_num": 1,
+                "memory_chunk_id": "342e1d51-46df-5433-914b-70590db70284",
+                "cosine_similarity": 0.697877,
+                "source_message_id": "ec3dd360-ff4e-4bea-96f2-8c37b3ce060d"
+              },
+              {
+                "role": "assistant",
+                "excerpt": "crucial.\n\n### Practical Example\n\nImagine you're working on a web application that needs to test different versions of a feature. You set up a staging environment with a TTL of 90 seconds to ensure that the data is not stored indefinitely. This means that any changes made in the staging environment will be automatically removed after 90 seconds, ensuring that the production environment remains consistent with the latest development changes.\n\n### Conclusion\n\nIn summary, the staging cache TTL of 90 seconds with a Redis cluster ensures that data is stored for a short period before being automatically purged, reducing risks and improving performance. This setup is particularly useful in development and testing environments where data consistency and performance are critical.\n\n### Final Answer\n\nThe staging cache TTL of 90 seconds with a Redis cluster is a practical example of how to manage data in a",
+                "token_count": 168,
+                "sequence_num": 4,
+                "memory_chunk_id": "b917238a-1712-5a23-8473-e418cf68b5d9",
+                "cosine_similarity": 0.532775,
+                "source_message_id": "591a787e-1839-4a2b-a14c-deacf2a63c7f"
+              }
+            ],
+            "memory_generation": 1
+          },
+          "effective_state_snapshot": {
+            "fields": {
+              "language": {
+                "id": "d6444460-237a-4662-8cba-37c8b0c1f6d7",
+                "scope": "persistent",
+                "value": "en",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "answer_length": {
+                "id": "37c1ee4c-8122-49a0-a40f-97220e6671a0",
+                "scope": "persistent",
+                "value": "detailed",
+                "origin": "explicit",
+                "priority": 60,
+                "revision": 1,
+                "confidence": 0.92,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "example_style": {
+                "id": "43033411-ade3-455b-902b-93a8f0a33341",
+                "scope": "persistent",
+                "value": "real_world",
+                "origin": "explicit",
+                "priority": 60,
+                "revision": 1,
+                "confidence": 0.95,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "knowledge_level": {
+                "id": "96b47c4a-6c04-4522-bd4b-db2232cd6f58",
+                "scope": "persistent",
+                "value": "intermediate",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              }
+            },
+            "captured_at": "2026-12-09T16:50:24.101769+00:00",
+            "active_task_id": null,
+            "active_task_goal": null,
+            "memory_generation": 1,
+            "state_capture_enabled": true,
+            "memory_retention_enabled": true
+          },
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "state_summary",
+                "label": "EFFECTIVE_STATE",
+                "segment_id": "effective_state"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:1"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:2"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:3"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:4"
+              },
+              {
+                "kind": "retrieved_memory",
+                "label": "RETRIEVED_MEMORY",
+                "segment_id": "memory:2a12891a-b130-51ef-b342-90b3f6dd98c7"
+              },
+              {
+                "kind": "retrieved_memory",
+                "label": "RETRIEVED_MEMORY",
+                "segment_id": "memory:342e1d51-46df-5433-914b-70590db70284"
+              },
+              {
+                "kind": "retrieved_memory",
+                "label": "RETRIEVED_MEMORY",
+                "segment_id": "memory:b917238a-1712-5a23-8473-e418cf68b5d9"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 2276
+          },
+          "prompt_tokens": 3720,
+          "completion_tokens": 242,
+          "total_tokens": 3962,
+          "accounting_complete": true,
+          "latency_ms": 7167,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "extraction",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 1640,
+              "completion_tokens": 68,
+              "total_tokens": 1708,
+              "latency_ms": 1295
+            },
+            {
+              "attempt": 2,
+              "purpose": "repair",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 177,
+              "completion_tokens": 68,
+              "total_tokens": 245,
+              "latency_ms": 1202
+            },
+            {
+              "attempt": 3,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 433,
+              "completion_tokens": 87,
+              "total_tokens": 520,
+              "latency_ms": 1285
+            },
+            {
+              "attempt": 4,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 1470,
+              "completion_tokens": 19,
+              "total_tokens": 1489,
+              "latency_ms": 2455
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_4_calculator",
+          "kind": "arithmetic_calculator",
+          "input": "Calculate (18 * 42) + 75.",
+          "run_id": "dfc818b9-16fe-4768-80f8-2e62b929e8c6",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "The expression (18 * 42) + 75 evaluates to 831.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "aura-prompts-v1.0.0/aura-graph-v1.0.0",
+          "action": "calculator",
+          "tool_name": "calculator",
+          "tool_results": [
+            {
+              "result": {
+                "value": 831,
+                "error_code": null,
+                "expression": "(18 * 42) + 75.",
+                "error_message": null,
+                "precision_note": "Rounded to 10 decimal places for finite floating-point display.",
+                "formatted_value": "831"
+              },
+              "run_id": "dfc818b9-16fe-4768-80f8-2e62b929e8c6",
+              "status": "success",
+              "tool_name": "calculator",
+              "error_code": null,
+              "duration_ms": 0,
+              "error_message": null,
+              "source_references": [],
+              "validated_arguments": {
+                "expression": "(18 * 42) + 75."
+              }
+            }
+          ],
+          "retrieval_result": {
+            "meta": {
+              "memory_reason": "No conversation memory chunks met the minimum cosine similarity threshold (0.25).",
+              "memory_generation": 1,
+              "cutoff_sequence_num": 7,
+              "recent_history_count": 6,
+              "semantic_memory_count": 0
+            },
+            "recent_history": [
+              {
+                "role": "user",
+                "content": "Project note for later: the staging cache TTL is 90 seconds and uses Redis cluster.",
+                "message_id": "ec3dd360-ff4e-4bea-96f2-8c37b3ce060d",
+                "is_truncated": false,
+                "sequence_num": 1
+              },
+              {
+                "role": "assistant",
+                "content": "The staging cache TTL is set to 90 seconds and utilizes a Redis cluster for storage.",
+                "message_id": "a6d5d2f2-dbde-4503-91f4-7fb010777ee5",
+                "is_truncated": false,
+                "sequence_num": 2
+              },
+              {
+                "role": "user",
+                "content": "From now on, keep answers detailed instead of short, and use practical real-world examples.",
+                "message_id": "5ffb680e-0d3c-4115-9597-b3b548ca20d6",
+                "is_truncated": false,
+                "sequence_num": 3
+              },
+              {
+                "role": "assistant",
+                "content": "Certainly! Let's delve into the concept of the staging cache TTL (Time-to-Live) and how it's managed using a Redis cluster, with a practical example to illustrate the concept.\n\n### Understanding Staging Cache TTL\n\nThe staging cache TTL is a crucial component in the development and testing environment of a web application. It ensures that data is not stored indefinitely, reducing the risk of data corruption, memory leaks, and unnecessary storage costs. The TTL specifies how long the data should be retained before it is automatically purged from the cache.\n\n### Key Mechanics of Staging Cache TTL\n\n1. **TTL Specification**: The TTL is set to 90 seconds, meaning the data will be stored for 90 seconds before it is automatically removed from the cache.\n2. **Redis Cluster**: The staging cache uses a Redis cluster to distribute the load across multiple nodes, improving performance and reliability.\n3. **Automatic Purge**: The data is automatically removed from the cache after the specified TTL has elapsed.\n\n### Edge Cases and Trade-Offs\n\n1. **Data Consistency**: If the TTL is set too short, there's a risk of data inconsistencies between the staging and production environments. For example, if the staging environment is updated frequently, the production environment might lag behind, leading to discrepancies.\n2. **Memory Usage**: A shorter TTL can lead to higher memory usage, as more data is stored in the cache. Conversely, a longer TTL can reduce memory usage but increases the risk of data being purged prematurely.\n3. **Scalability**: A shorter TTL can improve performance by reducing the time it takes to fetch data, but it might not be suitable for high-traffic environments where data consistency is crucial.\n\n### Practical Example\n\nImagine you're working on a web application that needs to test different versions of a feature. You set up a staging environment with a TTL of 90 seconds to ensure that the data is not stored indefinitely. This means that any changes made in the staging environment will be automatically removed after 90 seconds, ensuring that the production environment remains consistent with the latest development changes.\n\n### Conclusion\n\nIn summary, the staging cache TTL of 90 seconds with a Redis cluster ensures that data is stored for a short period before being automatically purged, reducing risks and improving performance. This setup is particularly useful in development and testing environments where data consistency and performance are critical.\n\n### Final Answer\n\nThe staging cache TTL of 90 seconds with a Redis cluster is a practical example of how to manage data in a",
+                "message_id": "591a787e-1839-4a2b-a14c-deacf2a63c7f",
+                "is_truncated": true,
+                "sequence_num": 4
+              },
+              {
+                "role": "user",
+                "content": "What staging cache TTL and backend did I specify earlier?",
+                "message_id": "2b47f097-d094-4c7c-8225-a9a8ab1b293e",
+                "is_truncated": false,
+                "sequence_num": 5
+              },
+              {
+                "role": "assistant",
+                "content": "You specified a staging cache TTL of 90 seconds and a backend of Redis cluster.",
+                "message_id": "d55dbf72-891a-419d-9939-7ace5d91602f",
+                "is_truncated": false,
+                "sequence_num": 6
+              }
+            ],
+            "retrieved_memory": [],
+            "memory_generation": 1
+          },
+          "effective_state_snapshot": {
+            "fields": {
+              "language": {
+                "id": "d6444460-237a-4662-8cba-37c8b0c1f6d7",
+                "scope": "persistent",
+                "value": "en",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "answer_length": {
+                "id": "37c1ee4c-8122-49a0-a40f-97220e6671a0",
+                "scope": "persistent",
+                "value": "detailed",
+                "origin": "explicit",
+                "priority": 60,
+                "revision": 1,
+                "confidence": 0.92,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "example_style": {
+                "id": "43033411-ade3-455b-902b-93a8f0a33341",
+                "scope": "persistent",
+                "value": "real_world",
+                "origin": "explicit",
+                "priority": 60,
+                "revision": 1,
+                "confidence": 0.95,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "knowledge_level": {
+                "id": "96b47c4a-6c04-4522-bd4b-db2232cd6f58",
+                "scope": "persistent",
+                "value": "intermediate",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              }
+            },
+            "captured_at": "2026-12-09T16:50:31.636823+00:00",
+            "active_task_id": null,
+            "active_task_goal": null,
+            "memory_generation": 1,
+            "state_capture_enabled": true,
+            "memory_retention_enabled": true
+          },
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "state_summary",
+                "label": "EFFECTIVE_STATE",
+                "segment_id": "effective_state"
+              },
+              {
+                "kind": "other",
+                "label": "CALCULATOR_TOOL_RESULT",
+                "segment_id": "calculator_result"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:1"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:2"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:3"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:4"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:5"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:6"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 2048
+          },
+          "prompt_tokens": 3597,
+          "completion_tokens": 255,
+          "total_tokens": 3852,
+          "accounting_complete": true,
+          "latency_ms": 8559,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "extraction",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 1606,
+              "completion_tokens": 72,
+              "total_tokens": 1678,
+              "latency_ms": 1203
+            },
+            {
+              "attempt": 2,
+              "purpose": "repair",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 187,
+              "completion_tokens": 71,
+              "total_tokens": 258,
+              "latency_ms": 1227
+            },
+            {
+              "attempt": 3,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 436,
+              "completion_tokens": 90,
+              "total_tokens": 526,
+              "latency_ms": 1440
+            },
+            {
+              "attempt": 4,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 1368,
+              "completion_tokens": 22,
+              "total_tokens": 1390,
+              "latency_ms": 3770
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_5_document_rag",
+          "kind": "document_rag",
+          "input": "According to the document, which port does PostgreSQL use?",
+          "run_id": "0878c85d-82fe-4cdc-a001-242935b9f86c",
+          "status": "completed",
+          "done_reason": "stop",
+          "output": "Insufficient evidence: generated response contained no valid source citation.",
+          "is_truncated": false,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "aura-prompts-v1.0.0/aura-graph-v1.0.0",
+          "action": "document_rag",
+          "tool_name": "document_rag",
+          "tool_results": [
+            {
+              "result": {
+                "query": "PostgreSQL port",
+                "matches": [
+                  {
+                    "excerpt": "# AURA Runtime Architecture Notes\n\nPostgreSQL with pgvector runs locally on port 5433.\nOllama serves local models at 127.0.0.1:11434.\nThe development embedding model is all-MiniLM-L6-v2 with 384 dimensions on CPU.",
+                    "chunk_id": "7f81f4c1-7a9c-519b-94ed-492a69312c94",
+                    "line_end": 6,
+                    "source_id": "doc:015f8d17:c0",
+                    "line_start": 1,
+                    "chunk_index": 0,
+                    "document_id": "015f8d17-833a-4e9d-b205-bddb43ce0d16",
+                    "page_number": null,
+                    "token_count": 64,
+                    "section_title": "AURA Runtime Architecture Notes",
+                    "document_title": "aura_runtime_notes.md",
+                    "cosine_distance": 0.472337,
+                    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                    "chunking_version": "chunk-v1.0.0",
+                    "cosine_similarity": 0.527663,
+                    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                    "printed_page_label": null
+                  }
+                ],
+                "retrieval_config": {
+                  "top_k": 4,
+                  "max_tokens": 1200,
+                  "min_similarity": 0.25,
+                  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                  "chunking_version": "chunk-v1.0.0",
+                  "namespace_policy": "owner_and_system",
+                  "dedupe_by_message": true,
+                  "distance_operator": "pgvector_<=>_cosine_distance",
+                  "similarity_metric": "cosine",
+                  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                  "embedding_dimension": 384
+                },
+                "insufficient_reason": null,
+                "insufficient_evidence": false,
+                "selected_document_ids": [
+                  "015f8d17-833a-4e9d-b205-bddb43ce0d16"
+                ],
+                "total_tokens_returned": 64
+              },
+              "run_id": "0878c85d-82fe-4cdc-a001-242935b9f86c",
+              "status": "success",
+              "tool_name": "document_rag",
+              "error_code": null,
+              "duration_ms": 19,
+              "error_message": null,
+              "source_references": [
+                {
+                  "title": "aura_runtime_notes.md",
+                  "excerpt": "# AURA Runtime Architecture Notes\n\nPostgreSQL with pgvector runs locally on port 5433.\nOllama serves local models at 127.0.0.1:11434.\nThe development embedding model is all-MiniLM-L6-v2 with 384 dimensions on CPU.",
+                  "chunk_id": "7f81f4c1-7a9c-519b-94ed-492a69312c94",
+                  "line_end": 6,
+                  "source_id": "doc:015f8d17:c0",
+                  "line_start": 1,
+                  "chunk_index": 0,
+                  "document_id": "015f8d17-833a-4e9d-b205-bddb43ce0d16",
+                  "page_number": null,
+                  "source_type": "document",
+                  "section_title": "AURA Runtime Architecture Notes",
+                  "cosine_distance": 0.472337,
+                  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+                  "cosine_similarity": 0.527663,
+                  "source_message_id": null,
+                  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                  "printed_page_label": null
+                }
+              ],
+              "validated_arguments": {
+                "query": "PostgreSQL port",
+                "top_k": 4,
+                "max_tokens": 1200,
+                "min_similarity": 0.25,
+                "selected_document_ids": [
+                  "015f8d17-833a-4e9d-b205-bddb43ce0d16"
+                ]
+              }
+            }
+          ],
+          "retrieval_result": {
+            "meta": {
+              "memory_reason": "No conversation memory chunks met the minimum cosine similarity threshold (0.25).",
+              "memory_generation": 1,
+              "cutoff_sequence_num": 9,
+              "recent_history_count": 6,
+              "semantic_memory_count": 0
+            },
+            "recent_history": [
+              {
+                "role": "user",
+                "content": "From now on, keep answers detailed instead of short, and use practical real-world examples.",
+                "message_id": "5ffb680e-0d3c-4115-9597-b3b548ca20d6",
+                "is_truncated": false,
+                "sequence_num": 3
+              },
+              {
+                "role": "assistant",
+                "content": "Certainly! Let's delve into the concept of the staging cache TTL (Time-to-Live) and how it's managed using a Redis cluster, with a practical example to illustrate the concept.\n\n### Understanding Staging Cache TTL\n\nThe staging cache TTL is a crucial component in the development and testing environment of a web application. It ensures that data is not stored indefinitely, reducing the risk of data corruption, memory leaks, and unnecessary storage costs. The TTL specifies how long the data should be retained before it is automatically purged from the cache.\n\n### Key Mechanics of Staging Cache TTL\n\n1. **TTL Specification**: The TTL is set to 90 seconds, meaning the data will be stored for 90 seconds before it is automatically removed from the cache.\n2. **Redis Cluster**: The staging cache uses a Redis cluster to distribute the load across multiple nodes, improving performance and reliability.\n3. **Automatic Purge**: The data is automatically removed from the cache after the specified TTL has elapsed.\n\n### Edge Cases and Trade-Offs\n\n1. **Data Consistency**: If the TTL is set too short, there's a risk of data inconsistencies between the staging and production environments. For example, if the staging environment is updated frequently, the production environment might lag behind, leading to discrepancies.\n2. **Memory Usage**: A shorter TTL can lead to higher memory usage, as more data is stored in the cache. Conversely, a longer TTL can reduce memory usage but increases the risk of data being purged prematurely.\n3. **Scalability**: A shorter TTL can improve performance by reducing the time it takes to fetch data, but it might not be suitable for high-traffic environments where data consistency is crucial.\n\n### Practical Example\n\nImagine you're working on a web application that needs to test different versions of a feature. You set up a staging environment with a TTL of 90 seconds to ensure that the data is not stored indefinitely. This means that any changes made in the staging environment will be automatically removed after 90 seconds, ensuring that the production environment remains consistent with the latest development changes.\n\n### Conclusion\n\nIn summary, the staging cache TTL of 90 seconds with a Redis cluster ensures that data is stored for a short period before being automatically purged, reducing risks and improving performance. This setup is particularly useful in development and testing environments where data consistency and performance are critical.\n\n### Final Answer\n\nThe staging cache TTL of 90 seconds with a Redis cluster is a practical example of how to manage data in a",
+                "message_id": "591a787e-1839-4a2b-a14c-deacf2a63c7f",
+                "is_truncated": true,
+                "sequence_num": 4
+              },
+              {
+                "role": "user",
+                "content": "What staging cache TTL and backend did I specify earlier?",
+                "message_id": "2b47f097-d094-4c7c-8225-a9a8ab1b293e",
+                "is_truncated": false,
+                "sequence_num": 5
+              },
+              {
+                "role": "assistant",
+                "content": "You specified a staging cache TTL of 90 seconds and a backend of Redis cluster.",
+                "message_id": "d55dbf72-891a-419d-9939-7ace5d91602f",
+                "is_truncated": false,
+                "sequence_num": 6
+              },
+              {
+                "role": "user",
+                "content": "Calculate (18 * 42) + 75.",
+                "message_id": "11143d36-4cc0-4029-a705-d604d031321a",
+                "is_truncated": false,
+                "sequence_num": 7
+              },
+              {
+                "role": "assistant",
+                "content": "The expression (18 * 42) + 75 evaluates to 831.",
+                "message_id": "174c8ff3-1d69-4605-999d-d9a368f4eda2",
+                "is_truncated": false,
+                "sequence_num": 8
+              }
+            ],
+            "retrieved_memory": [],
+            "memory_generation": 1
+          },
+          "effective_state_snapshot": {
+            "fields": {
+              "language": {
+                "id": "d6444460-237a-4662-8cba-37c8b0c1f6d7",
+                "scope": "persistent",
+                "value": "en",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "answer_length": {
+                "id": "37c1ee4c-8122-49a0-a40f-97220e6671a0",
+                "scope": "persistent",
+                "value": "detailed",
+                "origin": "explicit",
+                "priority": 60,
+                "revision": 1,
+                "confidence": 0.92,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "example_style": {
+                "id": "43033411-ade3-455b-902b-93a8f0a33341",
+                "scope": "persistent",
+                "value": "real_world",
+                "origin": "explicit",
+                "priority": 60,
+                "revision": 1,
+                "confidence": 0.95,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "knowledge_level": {
+                "id": "96b47c4a-6c04-4522-bd4b-db2232cd6f58",
+                "scope": "persistent",
+                "value": "intermediate",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              }
+            },
+            "captured_at": "2026-12-09T16:50:40.813162+00:00",
+            "active_task_id": null,
+            "active_task_goal": null,
+            "memory_generation": 1,
+            "state_capture_enabled": true,
+            "memory_retention_enabled": true
+          },
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [],
+            "trimmed_segments": [],
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 929
+          },
+          "prompt_tokens": 3268,
+          "completion_tokens": 272,
+          "total_tokens": 3540,
+          "accounting_complete": true,
+          "latency_ms": 7911,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "extraction",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 1606,
+              "completion_tokens": 80,
+              "total_tokens": 1686,
+              "latency_ms": 1314
+            },
+            {
+              "attempt": 2,
+              "purpose": "repair",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 184,
+              "completion_tokens": 80,
+              "total_tokens": 264,
+              "latency_ms": 1368
+            },
+            {
+              "attempt": 3,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 478,
+              "completion_tokens": 57,
+              "total_tokens": 535,
+              "latency_ms": 1106
+            },
+            {
+              "attempt": 4,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 622,
+              "completion_tokens": 30,
+              "total_tokens": 652,
+              "latency_ms": 1858
+            },
+            {
+              "attempt": 5,
+              "purpose": "repair",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 378,
+              "completion_tokens": 25,
+              "total_tokens": 403,
+              "latency_ms": 1219
+            }
+          ]
+        },
+        {
+          "turn_id": "turn_6_profile_stability",
+          "kind": "profile_vs_persistent_check",
+          "input": "Explain binary search briefly.",
+          "run_id": "90fe5f49-9a88-4b10-bb24-86e37bf46df5",
+          "status": "completed",
+          "done_reason": "length",
+          "output": "Binary search is a fundamental algorithm used to efficiently find the position of a target value within a sorted array or list. The basic idea is to repeatedly divide the search interval in half, comparing the target value to the middle element of the interval. If the target value matches the middle element, the search is successful. If the interval is reduced to zero, the target is not found. This process continues until the target is found or the interval is exhausted.\n\nHere’s a step-by-step explanation of how binary search works:\n\n1. **Initialization**: Start with the entire array or list.\n2. **Midpoint Selection**: Find the middle element of the current interval.\n3. **Comparison**: Compare the middle element with the target value.\n    - If the middle element is equal to the target, the search is successful.\n    - If the middle element is greater than the target, the target must be in the lower half of the current interval.\n    - If the middle element is less than the target, the target must be in the upper half of the current interval.\n4. **Interval Reduction**: Adjust the interval based on the comparison result.\n5. **Recursion**: Repeat the process on the adjusted interval until the target is found or the interval is empty.\n\nBinary search is particularly efficient because it reduces the search space by half with each comparison, making it much faster than linear search, especially for large datasets. The time complexity of binary search is \\(O(\\log n)\\), where \\(n\\) is the number of elements in the array.\n\n### Example\n\nLet's say you have an array of integers sorted in ascending order: `[1, 3, 5, 7, 9, 11, 13, 15, 17, 19]`. You want to find the position of the target value 13.\n\n1. **Initial Interval**: `[1, 19]`\n2. **Midpoint Selection**: The midpoint is `19 / 2 = 9`.\n3. **Comparison**: The middle element is 13, which matches the target.\n4. **Result**: The target is found at index 4.\n\n### Edge Cases and Trade-offs\n\n- **Edge Cases**: Binary search can be applied to any sorted array, but it is most effective when the array is nearly sorted. If the array is not sorted, binary search will not work, and a different algorithm like linear search would be more appropriate.\n- **Trade-offs**: Binary search is highly efficient,",
+          "is_truncated": true,
+          "model_name": "qwen2.5:1.5b",
+          "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "generation_config": {
+            "seed": 42,
+            "model": "qwen2.5:1.5b",
+            "num_ctx": 4096,
+            "keep_alive": "5m",
+            "max_retries": 2,
+            "num_predict": 512,
+            "temperature": 0.2,
+            "read_timeout_seconds": 60.0,
+            "total_timeout_seconds": 120.0,
+            "connect_timeout_seconds": 5.0,
+            "structured_repair_attempts": 1
+          },
+          "prompt_bundle_version": "aura-prompts-v1.0.0/aura-graph-v1.0.0",
+          "action": "direct",
+          "tool_name": null,
+          "tool_results": null,
+          "retrieval_result": {
+            "meta": {
+              "memory_reason": "No conversation memory chunks met the minimum cosine similarity threshold (0.25).",
+              "memory_generation": 1,
+              "cutoff_sequence_num": 11,
+              "recent_history_count": 6,
+              "semantic_memory_count": 0
+            },
+            "recent_history": [
+              {
+                "role": "user",
+                "content": "What staging cache TTL and backend did I specify earlier?",
+                "message_id": "2b47f097-d094-4c7c-8225-a9a8ab1b293e",
+                "is_truncated": false,
+                "sequence_num": 5
+              },
+              {
+                "role": "assistant",
+                "content": "You specified a staging cache TTL of 90 seconds and a backend of Redis cluster.",
+                "message_id": "d55dbf72-891a-419d-9939-7ace5d91602f",
+                "is_truncated": false,
+                "sequence_num": 6
+              },
+              {
+                "role": "user",
+                "content": "Calculate (18 * 42) + 75.",
+                "message_id": "11143d36-4cc0-4029-a705-d604d031321a",
+                "is_truncated": false,
+                "sequence_num": 7
+              },
+              {
+                "role": "assistant",
+                "content": "The expression (18 * 42) + 75 evaluates to 831.",
+                "message_id": "174c8ff3-1d69-4605-999d-d9a368f4eda2",
+                "is_truncated": false,
+                "sequence_num": 8
+              },
+              {
+                "role": "user",
+                "content": "According to the document, which port does PostgreSQL use?",
+                "message_id": "89ee4824-78d4-424e-97de-a64b94cb1194",
+                "is_truncated": false,
+                "sequence_num": 9
+              },
+              {
+                "role": "assistant",
+                "content": "Insufficient evidence: generated response contained no valid source citation.",
+                "message_id": "50a780e0-1d3e-453a-b18a-3989914050fd",
+                "is_truncated": false,
+                "sequence_num": 10
+              }
+            ],
+            "retrieved_memory": [],
+            "memory_generation": 1
+          },
+          "effective_state_snapshot": {
+            "fields": {
+              "language": {
+                "id": "d6444460-237a-4662-8cba-37c8b0c1f6d7",
+                "scope": "persistent",
+                "value": "en",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "answer_length": {
+                "id": "37c1ee4c-8122-49a0-a40f-97220e6671a0",
+                "scope": "persistent",
+                "value": "detailed",
+                "origin": "explicit",
+                "priority": 60,
+                "revision": 1,
+                "confidence": 0.92,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "example_style": {
+                "id": "43033411-ade3-455b-902b-93a8f0a33341",
+                "scope": "persistent",
+                "value": "real_world",
+                "origin": "explicit",
+                "priority": 60,
+                "revision": 1,
+                "confidence": 0.95,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              },
+              "knowledge_level": {
+                "id": "96b47c4a-6c04-4522-bd4b-db2232cd6f58",
+                "scope": "persistent",
+                "value": "intermediate",
+                "origin": "manual",
+                "priority": 60,
+                "revision": 1,
+                "confidence": null,
+                "decision_reason": "Resolved from persistent explicit/manual preference.",
+                "overridden_persistent_value": null
+              }
+            },
+            "captured_at": "2026-12-09T16:50:48.689585+00:00",
+            "active_task_id": null,
+            "active_task_goal": null,
+            "memory_generation": 1,
+            "state_capture_enabled": true,
+            "memory_retention_enabled": true
+          },
+          "context_budget": {
+            "num_ctx": 4096,
+            "kept_segments": [
+              {
+                "kind": "state_summary",
+                "label": "EFFECTIVE_STATE",
+                "segment_id": "effective_state"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:5"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:6"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:7"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:8"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:9"
+              },
+              {
+                "kind": "recent_history",
+                "label": "RECENT_HISTORY",
+                "segment_id": "history:10"
+              }
+            ],
+            "trimmed_segments": [],
+            "max_output_tokens": 512,
+            "available_input_tokens": 3200,
+            "estimated_input_tokens": 953
+          },
+          "prompt_tokens": 2934,
+          "completion_tokens": 711,
+          "total_tokens": 3645,
+          "accounting_complete": true,
+          "latency_ms": 10536,
+          "error_code": null,
+          "error_message": null,
+          "model_calls": [
+            {
+              "attempt": 1,
+              "purpose": "extraction",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 1592,
+              "completion_tokens": 64,
+              "total_tokens": 1656,
+              "latency_ms": 1083
+            },
+            {
+              "attempt": 2,
+              "purpose": "repair",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 163,
+              "completion_tokens": 64,
+              "total_tokens": 227,
+              "latency_ms": 1134
+            },
+            {
+              "attempt": 3,
+              "purpose": "plan",
+              "status": "completed",
+              "done_reason": "stop",
+              "prompt_tokens": 428,
+              "completion_tokens": 71,
+              "total_tokens": 499,
+              "latency_ms": 1167
+            },
+            {
+              "attempt": 4,
+              "purpose": "answer",
+              "status": "completed",
+              "done_reason": "length",
+              "prompt_tokens": 751,
+              "completion_tokens": 512,
+              "total_tokens": 1263,
+              "latency_ms": 6141
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

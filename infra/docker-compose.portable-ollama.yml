@@ -1,0 +1,23 @@
+# Portable Containerized Ollama Override layered on top of infra/docker-compose.deploy.yml
+# Usage:
+#   docker compose --env-file infra/.env.deploy -f infra/docker-compose.deploy.yml -f infra/docker-compose.portable-ollama.yml up -d
+# Forces BOTH `api` and `worker` to connect to the internal `ollama` container (`http://ollama:11434`)
+# instead of `host.docker.internal`, with zero host ports published for `ollama`.
+
+services:
+  ollama:
+    profiles: !reset []
+
+  api:
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+
+  worker:
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434

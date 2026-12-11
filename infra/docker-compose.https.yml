@@ -1,0 +1,45 @@
+# Configuration B — HTTPS Override layered on top of infra/docker-compose.deploy.yml
+# Usage:
+#   docker compose --env-file infra/.env.https -f infra/docker-compose.deploy.yml -f infra/docker-compose.https.yml up -d
+# Enforces AURA_ENV=production and AUTH_COOKIE_SECURE=true; removes HTTP-only port 8080 binding.
+
+services:
+  migrate:
+    environment:
+      AURA_ENV: production
+      AUTH_COOKIE_SECURE: "true"
+
+  api:
+    environment:
+      AURA_ENV: production
+      AUTH_COOKIE_SECURE: "true"
+      CORS_ORIGINS: ${CORS_ORIGINS:?CORS_ORIGINS must be set to HTTPS origin}
+      AUTH_TRUSTED_ORIGINS: ${AUTH_TRUSTED_ORIGINS:?AUTH_TRUSTED_ORIGINS must be set to HTTPS origin}
+
+  worker:
+    environment:
+      AURA_ENV: production
+      AUTH_COOKIE_SECURE: "true"
+
+  web:
+    ports: !override
+      - "127.0.0.1:${AURA_HTTP_REDIRECT_PORT:-80}:80"
+      - "127.0.0.1:${AURA_HTTPS_PORT:-443}:443"
+    environment:
+      AURA_PUBLIC_HOST: ${AURA_PUBLIC_HOST:?AURA_PUBLIC_HOST must be set}
+      AURA_PUBLIC_ORIGIN: ${AURA_PUBLIC_ORIGIN:?AURA_PUBLIC_ORIGIN must be set to canonical HTTPS origin (e.g. https://aura.example.internal)}
+      CADDY_TLS_MODE: ${CADDY_TLS_MODE:-internal}
+    volumes:
+      - ./proxy/Caddyfile.https:/etc/caddy/Caddyfile:ro
+      - aura_deploy_caddy_data:/data
+      - aura_deploy_caddy_config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--no-check-certificate", "-O", "/dev/null", "https://127.0.0.1:443/"]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+volumes:
+  aura_deploy_caddy_data:
+  aura_deploy_caddy_config:
