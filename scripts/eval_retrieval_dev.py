@@ -11,8 +11,8 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import delete, select, text
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy import select, text
+from sqlalchemy.orm import sessionmaker
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 API_ROOT = REPO_ROOT / "apps" / "api"

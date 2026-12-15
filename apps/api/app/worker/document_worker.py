@@ -35,7 +35,7 @@ from app.db.models import (
     User,
 )
 from app.models.coordinator import PostgresInferenceCoordinator
-from app.models.ollama_adapter import FrozenGenerationConfig, OllamaAdapter
+from app.models.ollama_adapter import OllamaAdapter
 from app.retrieval.chunking import ChunkUnitInput, ChunkingPolicy, chunk_document_units
 from app.retrieval.embeddings import SentenceTransformerEmbeddingService, get_embedding_service
 from app.retrieval.memory import index_message_for_memory

@@ -20,7 +20,7 @@ from app.db.models import (
     StateItem,
     User,
 )
-from app.retrieval.chunking import ChunkingPolicy, ChunkUnitInput, chunk_document_units, chunk_message_text
+from app.retrieval.chunking import ChunkingPolicy, ChunkUnitInput, chunk_document_units
 from app.retrieval.config import RetrievalConfig
 from app.retrieval.embeddings import get_embedding_service
 from app.retrieval.memory import index_message_for_memory, reindex_user_messages, search_conversation_memory

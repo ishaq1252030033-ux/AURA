@@ -20,7 +20,6 @@ from app.schemas.conversations import (
     DeleteConversationResponse,
     MessageSummary,
 )
-from app.schemas.models import DiagnosticAttemptSummary
 from app.schemas.state import ConversationCreateRequest
 from app.services.account_controls import delete_conversation_for_user
 from app.services.auth import AuthContext, get_current_user, require_authenticated_csrf

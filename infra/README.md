@@ -1,6 +1,6 @@
 # AURA Infrastructure (`infra/docker-compose.yml`)
 
-Always target `d:\AURA\infra\docker-compose.yml` explicitly with `-f` so the preserved root-level prototype `d:\AURA\docker-compose.yml` is never invoked by mistake.
+Always target `d:\AURA\infra\docker-compose.yml` explicitly with `-f` as the authoritative Compose definition.
 
 ---
 
@@ -21,7 +21,7 @@ To avoid port collisions, the AURA Compose PostgreSQL service binds strictly to 
 ## Dedicated Environment File
 
 Create and maintain `d:\AURA\infra\.env` (gitignored) from `d:\AURA\.env.example`.  
-Both `docker compose --env-file d:\AURA\infra\.env -f d:\AURA\infra\docker-compose.yml ...` and the backend `Settings` loader (`apps/api/app/core/config.py`) read `d:\AURA\infra\.env`, leaving the preserved root prototype `d:\AURA\.env` untouched.
+Both `docker compose --env-file d:\AURA\infra\.env -f d:\AURA\infra\docker-compose.yml ...` and the backend `Settings` loader (`apps/api/app/core/config.py`) read `d:\AURA\infra\.env`, leaving any legacy root `.env` untouched.
 
 ---
 

@@ -373,13 +373,13 @@ class Settings(BaseSettings):
         description="Shared deterministic sampling temperature.",
     )
     ollama_num_ctx: int = Field(
-        default=4096,
+        default=6144,
         ge=512,
         le=32768,
         description="Shared model context window ceiling in tokens.",
     )
     ollama_max_tokens: int = Field(
-        default=512,
+        default=2048,
         ge=16,
         le=8192,
         description="Shared maximum generated output tokens (num_predict).",

@@ -15,7 +15,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings, get_settings
-from app.db.models import DocumentChunk, ModelCall, Run
+from app.db.models import DocumentChunk, Run
 from app.db.session import get_db
 from app.main import create_app
 from app.models.ollama_adapter import (

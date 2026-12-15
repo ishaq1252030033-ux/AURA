@@ -644,12 +644,10 @@ def validate_and_resolve_raw_proposals(
         return "no_op", [], None, None, warnings
 
     validated: list[ValidatedExtractionProposal] = []
-    rejected_count = 0
 
     for item in raw.proposals:
         span_match = verify_source_span(msg_nfc, item.source_span)
         if span_match is None:
-            rejected_count += 1
             warnings.append(
                 f"Dropped proposal for '{item.field_key}': source_span was not found verbatim in message."
             )
@@ -658,7 +656,6 @@ def validate_and_resolve_raw_proposals(
         matched_text, start, end = span_match
 
         if is_quoted_or_hypothetical_span(msg_nfc, start, end):
-            rejected_count += 1
             warnings.append(
                 f"Ignored '{item.field_key}': source span sits inside attributed quote or hypothetical framing."
             )
@@ -667,7 +664,6 @@ def validate_and_resolve_raw_proposals(
         try:
             normalized_val = normalize_extracted_value(item.field_key, item.value)
         except ApiError as exc:
-            rejected_count += 1
             warnings.append(f"Rejected '{item.field_key}' value: {exc.message}")
             continue
 
@@ -679,7 +675,6 @@ def validate_and_resolve_raw_proposals(
             normalized_value=normalized_val,
         )
         if clause_err is not None:
-            rejected_count += 1
             warnings.append(f"Ignored '{item.field_key}': {clause_err}")
             continue
 
@@ -701,7 +696,6 @@ def validate_and_resolve_raw_proposals(
                 prior_context=extraction_input.prior_context,
             )
         if sem_err is not None:
-            rejected_count += 1
             warnings.append(f"Rejected '{item.field_key}': {sem_err}")
             continue
 
@@ -711,7 +705,6 @@ def validate_and_resolve_raw_proposals(
             normalized_val,
             tail_text=msg_nfc[end:],
         ):
-            rejected_count += 1
             warnings.append(
                 f"Rejected '{item.field_key}={normalized_val}': superseded by a later self-correction in the same turn."
             )
@@ -726,7 +719,6 @@ def validate_and_resolve_raw_proposals(
                 re.IGNORECASE,
             )
         ):
-            rejected_count += 1
             warnings.append("Ignored invented 'urgency' from non-urgent future review mention.")
             continue
 

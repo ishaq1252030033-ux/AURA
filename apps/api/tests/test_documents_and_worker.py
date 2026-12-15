@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import threading
-import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -16,8 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings, get_settings
-from app.core.security import hash_password
-from app.db.models import Document, DocumentChunk, Job, StateEvent, StateItem, StorageCleanup, User
+from app.db.models import Document, DocumentChunk, Job, StateItem, StorageCleanup, User
 from app.db.session import get_db
 from app.main import create_app
 from app.models.ollama_adapter import (
@@ -26,9 +23,7 @@ from app.models.ollama_adapter import (
     OllamaTextResult,
     StructuredOutputResult,
 )
-from app.services.account_controls import delete_account_permanently
-from app.services.document_storage import retry_pending_storage_cleanups
-from app.tools.document_rag import GroundedAnswerSchema, answer_document_question, retrieve_document_chunks
+from app.tools.document_rag import answer_document_question
 from app.worker.document_worker import claim_next_job, execute_claimed_job, process_next_job_once
 
 

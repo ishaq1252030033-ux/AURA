@@ -6,7 +6,7 @@ This file defines persistent development standards for the AURA research chatbot
 
 ## 1. Project Architecture
 
-AURA is structured as a monorepo with strict separation between frontend, backend, datasets, infrastructure, scripts, and documentation (preserving earlier root-level `backend/`, `frontend/`, and `data/` artifacts untouched):
+AURA is structured as a monorepo with strict separation between frontend, backend, datasets, infrastructure, scripts, and documentation (with active local upload binaries stored under `data/uploads/`):
 
 ```
 apps/

@@ -9,14 +9,14 @@ import time
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Any, Literal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
-from app.db.models import Document, DocumentChunk, Run, User
+from app.db.models import Document, DocumentChunk, User
 from app.models.ollama_adapter import (
     ChatMessage,
     FrozenGenerationConfig,

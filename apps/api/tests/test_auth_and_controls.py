@@ -13,7 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings, get_settings
-from app.core.security import create_csrf_token, hash_password, hash_session_token
+from app.core.security import create_csrf_token, hash_session_token
 from app.db.models import (
     AuthRateLimit,
     CaseRun,

@@ -11,7 +11,7 @@ from typing import Any, AsyncIterator
 
 from sqlalchemy import desc, func, select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import Session
 
 from app.agent.contracts import AURA_GRAPH_VERSION, AURA_RESPOND_PROMPT_VERSION
 from app.agent.events import append_run_event

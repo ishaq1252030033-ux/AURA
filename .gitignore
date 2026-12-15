@@ -41,59 +41,56 @@ infra/.env.*
 *.crt
 *.sql
 *.bak
+*.dump
 *.zip
 *.tar.gz
 
-# IDEs
+# IDEs & OS
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
-
-# OS
+~$*
 .DS_Store
 Thumbs.db
 
-# Node & pnpm
+# Node, pnpm, Vite & TypeScript
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 .pnpm-store/
-
-# Frontend builds
-frontend/build/
-frontend/dist/
+.vite/
+*.tsbuildinfo
 apps/web/dist/
 apps/web/playwright-report/
 apps/web/test-results/
+test-results/
+playwright-report/
 
-# Logs
+# Logs, Database, Backups, Model Caches & Private Uploads
 *.log
 logs/
-
-# Database & Backups & Runtime Uploads
 *.db
 *.sqlite
 backups/
 uploads/
 **/uploads/
+data/
+!data/uploads/
+data/uploads/*
+hf_cache/
 apps/api/aura_test_db*
 
-# Tooling caches & root-only legacy/unrelated artifacts preserved locally
+# Local AI extension artifacts
 .claude/
-~$*
-/backend/
-/frontend/
-/data/
-/docker-compose.yml
-/fix*.py
-/generate_*.py
+.github/modernize/
 
-# Testing
+# Testing & Static Analysis
 .coverage
 htmlcov/
 .pytest_cache/
+.mypy_cache/
 .ruff_cache/

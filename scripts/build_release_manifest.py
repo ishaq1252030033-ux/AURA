@@ -23,7 +23,7 @@ INCLUDED_ROOT_FILES = (
 )
 
 INCLUDED_DIRS = (
-    ".github",
+    ".github/workflows",
     "apps/api/app",
     "apps/api/tests",
     "apps/api/pyproject.toml",

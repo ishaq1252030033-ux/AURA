@@ -52,7 +52,6 @@ from app.models.ollama_adapter import (
     OllamaCallTelemetry,
     OllamaCancelledError,
 )
-from app.retrieval.config import RetrievalConfig
 from app.retrieval.embeddings import SentenceTransformerEmbeddingService, get_embedding_service
 from app.retrieval.memory import index_message_for_memory, search_conversation_memory
 from app.services.extraction_orchestrator import _build_minimal_prior_context, _skip_reason_for_eligibility
@@ -838,7 +837,7 @@ def _build_compiled_graph(rt: _GraphRuntime):
 
             if plan_obj.action == "calculator":
                 expr = str(plan_obj.validated_arguments.get("expression") or "")
-                calc_res, tool_rec = evaluate_calculator(expr, run_id=rt.run_id)
+                _, tool_rec = evaluate_calculator(expr, run_id=rt.run_id)
                 records = [tool_rec.model_dump(mode="json")]
                 rag_dict = None
             elif plan_obj.action == "document_rag":
@@ -894,7 +893,7 @@ def _build_compiled_graph(rt: _GraphRuntime):
         )
 
         with rt.session_factory() as db:
-            user, _, _ = rt.check_guardrails(db)
+            rt.check_guardrails(db)
             if rt.is_cancellation_requested(db):
                 return {"terminal_status": "cancelled"}
 

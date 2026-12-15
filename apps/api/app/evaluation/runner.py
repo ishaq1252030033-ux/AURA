@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
-import math
 import time
 import uuid
 from collections import defaultdict
@@ -30,7 +28,7 @@ from app.db.models import (
     User,
 )
 from app.evaluation.ablations import ALL_EXPERIMENT_SYSTEMS, AURA_VARIANT_SYSTEMS
-from app.evaluation.dataset_contract import DatasetSplit, DocumentFixture, EvaluationCase
+from app.evaluation.dataset_contract import DatasetSplit, EvaluationCase
 from app.evaluation.isolation import (
     apply_turn_setup_actions,
     bind_validated_case_run_execution,
@@ -1386,9 +1384,6 @@ async def execute_next_experiment_step(
         db.commit()
 
     msg_id_to_turn_id: dict[uuid.UUID, str] = {}
-    for sm in case.initial_conditions.shared_setup_messages:
-        # Resolve setup message IDs for retrieval provenance matching
-        pass
     with session_factory() as db:
         setup_rows = list(
             db.execute(

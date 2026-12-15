@@ -2,7 +2,7 @@
 
 AURA is a research chatbot that maintains an evolving, structured user state and uses it to guide response style, memory retrieval, and tool selection, evaluated against four baseline architectures (`S1`–`S4`).
 
-> **Note:** Earlier prototype directories at the repository root (`backend/`, `frontend/`, `data/`, presentation files, and helper scripts) have been preserved untouched. Active monorepo development lives under `apps/`, `datasets/`, `infra/`, `scripts/`, and `docs/`.
+> **Note:** Earlier prototype files (`backend/`, `frontend/`, root `docker-compose.yml`, scratch patch scripts, and extension hook artifacts) were archived outside the active repository. Active monorepo development lives under `apps/`, `datasets/`, `infra/`, `scripts/`, and `docs/`, while `data/uploads/` serves default local upload storage and any legacy root `.env` stays ignored and separate from `infra/.env`.
 
 ---
 
@@ -56,7 +56,7 @@ Copy-Item .env.example infra\.env
 
 ### 2. Start PostgreSQL + pgvector & Run Migrations (Module 2+)
 
-Always pass `--env-file d:\AURA\infra\.env -f d:\AURA\infra\docker-compose.yml` explicitly so the preserved root `docker-compose.yml` and `.env` are not used:
+Always pass `--env-file d:\AURA\infra\.env -f d:\AURA\infra\docker-compose.yml` explicitly so Compose reads the dedicated `infra/` configuration cleanly without using any legacy root `.env`:
 
 ```powershell
 # Start database (bound to 127.0.0.1:5433)

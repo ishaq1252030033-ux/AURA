@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import uuid
 from datetime import datetime, timedelta, timezone
 from typing import AsyncIterator
 
@@ -17,7 +16,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.core.config import Settings
 from app.core.errors import ApiError
 from app.core.security import hash_password
-from app.db.models import InferenceLease, ModelCall, Run, User
+from app.db.models import InferenceLease, User
 from app.models.context_budget import ContextSegment, apply_context_budget
 from app.models.coordinator import (
     InferenceQueueFullError,

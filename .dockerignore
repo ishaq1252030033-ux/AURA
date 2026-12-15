@@ -1,32 +1,62 @@
-# Version control, local environments, and developer caches
+# Version control, CI, IDE, and local developer caches
 .git
 .gitignore
-.pytest_cache
-.mypy_cache
-.ruff_cache
+.github
+.vscode
+.idea
+.claude
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.vite
+**/*.tsbuildinfo
+.coverage
+htmlcov
 **/.venv
 **/node_modules
 **/__pycache__
-**/*.pyc
+**/*.py[cod]
 apps/web/dist
+apps/web/playwright-report
+apps/web/test-results
+test-results
+playwright-report
 
-# Sensitive local env files and local mutable storage
+# Non-runtime docs, scripts, tests, and dev-only research outputs
+docs
+scripts
+apps/api/tests
+datasets/results
+datasets/dev_*
+
+# Sensitive local env files, runtime logs, backups, dumps, and mutable storage
 .env
 .env.*
 infra/.env
 infra/.env.*
-!infra/.env.deploy.example
-!infra/.env.https.example
 apps/*/.env
 apps/*/.env.*
-data/
-
-# Legacy root prototype and scratch artifacts
-backend/
-frontend/
-docker-compose.yml
-datasets/results/
-*.pptx
+!*.env.example
+!infra/.env.deploy.example
+!infra/.env.https.example
+data
+uploads
+**/uploads
+backups
+hf_cache
+*.pem
+*.key
+*.crt
+*.sql
+*.bak
+*.dump
+*.db
+*.sqlite
 *.log
-fix*.py
-generate_*.py
+logs
+*.zip
+*.tar.gz
+*.pptx
+Thumbs.db
+.DS_Store
+~$*

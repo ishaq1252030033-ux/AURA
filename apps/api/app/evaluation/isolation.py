@@ -6,7 +6,6 @@ import hashlib
 import secrets
 import uuid
 from datetime import datetime, timezone
-from typing import Any
 
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session

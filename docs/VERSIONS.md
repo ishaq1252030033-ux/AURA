@@ -115,7 +115,7 @@ This document records verified runtime prerequisites, compatibility decisions, e
 | OpenAPI & TS Contract | `docs/openapi.json` -> `apps/web/src/api/schema.generated.ts` | Deterministic OpenAPI 3.1 export & AST-free TS type generator (`pnpm run check:contract`) |
 | Frontend Accessibility Audit | `axe-core` `4.14.1` (`devDependency`) | Automated WCAG 2.0 A/AA contrast & ARIA checks in Playwright E2E |
 | Benchmark Case & Release Schemas (Module 11) | `eval-case-v1.0.0`, `eval-manifest-v1.0.0`, `eval-release-v1.0.0` | Versioned multi-turn benchmark (`aura-benchmark-v1.0.0-candidate`: `120` cases, `449` turns, `9` split-isolated fictional fixtures; `origin=synthetic`, pending human review) |
-| Shared Response Template | `respond-v1.0.2` | Shared across AURA & `S1`–`S4` (`num_ctx=4096`, `num_predict=512`, `temperature=0.2`, `seed=42`; required canonical `cited_source_ids` & RAG failure taxonomy) |
+| Shared Response Template | `respond-v1.0.2` | Shared across AURA & `S1`–`S4` (`num_ctx=6144`, `num_predict=2048`, `temperature=0.2`, `seed=42`; required canonical `cited_source_ids` & RAG failure taxonomy) |
 | Shared Planner Schema | `plan-v1.0.0` / `plan-schema-v1.0.0` | Shared tool routing (`calculator`, `document_rag`, `direct`, `clarification`) |
 | Baseline Prompt Bundle | `base-v1.0.0` | Recorded on baseline `Run.prompt_bundle_version` as `base-v1.0.0/{system}/respond-v1.0.2` |
 | Baseline Context Policies | `s1-ctx-v1.0.0`, `s2-ctx-v1.0.0`, `s3-ctx-v1.0.0`, `s4-ctx-v1.0.0` | Method-only context specs for `S1`–`S4` |

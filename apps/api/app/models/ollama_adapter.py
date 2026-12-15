@@ -7,7 +7,7 @@ import codecs
 import json
 import time
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, AsyncIterator, Generic, Literal, TypeVar
 
@@ -704,7 +704,7 @@ class OllamaAdapter:
 
                     cancel_task = asyncio.create_task(cancel_event.wait())
                     try:
-                        done, pending = await asyncio.wait(
+                        done, _ = await asyncio.wait(
                             {req_task, cancel_task},
                             timeout=config.total_timeout_seconds,
                             return_when=asyncio.FIRST_COMPLETED,

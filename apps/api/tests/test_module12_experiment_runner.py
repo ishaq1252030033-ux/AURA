@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import json
 import shutil
 import uuid
@@ -33,7 +32,6 @@ from app.db.models import (
     User,
 )
 from app.db.session import get_db
-from app.evaluation.cli import main as eval_cli_main
 from app.evaluation.manifest import CANDIDATE_DATASET_VERSION, resolve_and_gate_experiment_dataset
 from app.evaluation.review import seal_dataset_release
 from app.evaluation.runner import (

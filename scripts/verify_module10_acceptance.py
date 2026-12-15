@@ -14,7 +14,7 @@ from typing import Any
 from urllib.request import urlopen
 
 from playwright.sync_api import BrowserContext, ConsoleMessage, Page, expect, sync_playwright
-from sqlalchemy import create_engine, func, select, text
+from sqlalchemy import create_engine, select, text
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 API_DIR = ROOT_DIR / "apps" / "api"

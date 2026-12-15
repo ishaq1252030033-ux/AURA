@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import csv
 import io
 import json
@@ -13,12 +12,11 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings
-from app.db.models import CaseRun, EvaluationLabel, Experiment, ModelCall, StateEvent, StateItem, User
+from app.db.models import CaseRun, EvaluationLabel, Experiment, ModelCall, StateEvent
 from app.evaluation.ablations import ABLATION_SPEC_VERSION, ABLATION_VARIANTS
 from app.evaluation.answer_review import ANSWER_REVIEW_RUBRIC_VERSION, sanitize_csv_cell
 from app.evaluation.cli import main as eval_cli_main
 from app.evaluation.isolation import build_eval_principal_username
-from app.evaluation.manifest import CANDIDATE_DATASET_VERSION
 from app.retrieval.embeddings import SentenceTransformerEmbeddingService
 from app.services.account_controls import delete_account_permanently
 from app.services.state_manager import (

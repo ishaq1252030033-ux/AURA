@@ -30,7 +30,6 @@ from app.schemas.extraction import (
     DiagnosticExtractionResponse,
     ExtractionStageTraceOut,
 )
-from app.schemas.state import StateFieldKey
 from app.services.memory_eligibility import (
     evaluate_user_capture_eligibility,
     is_message_eligible_for_state_extraction,

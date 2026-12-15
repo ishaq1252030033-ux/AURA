@@ -1,7 +1,7 @@
 {
   "manifest_schema_version": "aura-release-manifest-v1.0.0",
   "release_version": "aura-v1.0.0-m15-local",
-  "generated_at_utc": "2026-12-11T21:42:14.005309+00:00",
+  "generated_at_utc": "2026-12-15T03:20:12.188234+00:00",
   "vcs_status": {
     "git_available": false,
     "commit": null,
@@ -28,9 +28,9 @@
     "postgres_pgvector": "pgvector/pgvector:0.8.7-pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f",
     "portable_ollama_unverified": "ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd",
     "local_api_image_tag": "aura-api:module15",
-    "local_api_image_id": "sha256:33c8c55b0760",
+    "local_api_image_id": "sha256:6cf8655e794d",
     "local_web_image_tag": "aura-web:module15",
-    "local_web_image_id": "sha256:0f763fdf6a96"
+    "local_web_image_id": "sha256:4a6599efc0e8"
   },
   "completion_tracks": {
     "A_application_functionality": "verified",
@@ -41,38 +41,13 @@
     "F_public_hosting": "out_of_scope_not_performed",
     "portable_containerized_ollama": "unverified_host_disk_io_limit"
   },
-  "file_count": 285,
-  "total_bytes": 5293054,
+  "file_count": 280,
+  "total_bytes": 5275277,
   "files": [
     {
       "path": ".dockerignore",
-      "sha256": "e863fecc9197bd18dcd6cfd9f6a0d12be89fb61e08cb15b3bded00efe4f11d5a",
-      "bytes": 491
-    },
-    {
-      "path": ".github/modernize/.runtime/agent-hooks/.gitignore",
-      "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
-      "bytes": 2
-    },
-    {
-      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
-      "sha256": "1eff2874b10f2dd4e3e4b568f85061e60c1cb13692397e469ad3c953601c1bcf",
-      "bytes": 15209
-    },
-    {
-      "path": ".github/modernize/.runtime/agent-hooks/sendTelemetry.ps1",
-      "sha256": "e0faa60258e2061f0413248a8ef4c7eae517d3be1c3b1a91300204a6c4f251dd",
-      "bytes": 1618
-    },
-    {
-      "path": ".github/modernize/.runtime/agent-hooks/sendTelemetry.sh",
-      "sha256": "17441fc52e00eed1c4f5e46ac1fb5d987c0cca3c18d0d1cef7598e5b608e03ed",
-      "bytes": 910
-    },
-    {
-      "path": ".github/modernize/.runtime/agent-hooks/telemetrySender.path",
-      "sha256": "2f47cfdb2c197bfad0bed87634eb7316ad9df5cc5b493a63909ddfad3ce7176f",
-      "bytes": 185
+      "sha256": "c57dd3b96507b6da5ddac8d9272d49da103d4bc7166915e4fef6e60674d8221b",
+      "bytes": 825
     },
     {
       "path": ".github/workflows/ci.yml",
@@ -81,23 +56,23 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "dd10fa12589424426375a5bb38b16a7935e3b66c674d4e9e128c3f11b1e83250",
-      "bytes": 771
+      "sha256": "9fc8a1a7fa5dd321b1b64173f2dd4287ad5b3cc16a1d6fdb4df9431261f598af",
+      "bytes": 1090
     },
     {
       "path": "AGENTS.md",
-      "sha256": "39f36c2a42273e3faea55b75c853fafbf23f2705905d8d7f75a0e72ef164a5b0",
-      "bytes": 6875
+      "sha256": "e3f294e492629f704cd6a8f9c91192d3ce1b0bf1ecabacb99777afcbc3666229",
+      "bytes": 6851
     },
     {
       "path": "README.md",
-      "sha256": "22aadfa9129a3605c367b296522aac9e4fd1cce55eab96518a1d0370ee9abb6e",
-      "bytes": 11034
+      "sha256": "667a99e9a7ece6f6c35a02afde5de210c552f4be32e0e4075cd0b35dc70fe70d",
+      "bytes": 11213
     },
     {
       "path": "apps/api/Dockerfile",
-      "sha256": "4e0c434352d6fa6c65bb56e322a0293ded3e7cf88352530d71411d5994f61834",
-      "bytes": 1997
+      "sha256": "8db6b0c42ef192409d35fc1b6e86c55898415dc5defa2af921963fb5ed41eea5",
+      "bytes": 2509
     },
     {
       "path": "apps/api/README.md",
@@ -131,8 +106,8 @@
     },
     {
       "path": "apps/api/app/agent/graph.py",
-      "sha256": "0101e7cc5b8cc725cbe058da9391902445a0a680cefbbab189054928400feb63",
-      "bytes": 74360
+      "sha256": "7dd53d7636122ef0806236398669e69c7efc1e7d7674be153830fd1700a5d645",
+      "bytes": 74291
     },
     {
       "path": "apps/api/app/agent/planner.py",
@@ -161,8 +136,8 @@
     },
     {
       "path": "apps/api/app/api/routes/conversations.py",
-      "sha256": "4a1b57c76eccfcfc143daed52b479cf8d9ae356cb4c8377f11a1413fff8700cb",
-      "bytes": 10817
+      "sha256": "b312d9524b7d1ff5efdabbe3154a8f387b38c3954fc5cb19fe5220502fdba21f",
+      "bytes": 10761
     },
     {
       "path": "apps/api/app/api/routes/documents.py",
@@ -241,8 +216,8 @@
     },
     {
       "path": "apps/api/app/core/config.py",
-      "sha256": "b693bcb10ed551e9498cef8f56475d834572875f5537cb80fee8db9ba892fc8f",
-      "bytes": 23802
+      "sha256": "28739767e8d54dcdb13cd0c6367a7e97a17222f7cf40cd6a25903d999cdfca07",
+      "bytes": 23803
     },
     {
       "path": "apps/api/app/core/errors.py",
@@ -396,8 +371,8 @@
     },
     {
       "path": "apps/api/app/evaluation/isolation.py",
-      "sha256": "13e5c76922602e29c4c49ca16f6ef009f96bfd9e1a986b9ffb348c13ed3d307f",
-      "bytes": 23247
+      "sha256": "dc0437a2d4b2bc70e51e24b6e5d4730ffcbf17ba30a5c0783921002b6d907fc4",
+      "bytes": 23224
     },
     {
       "path": "apps/api/app/evaluation/manifest.py",
@@ -411,13 +386,13 @@
     },
     {
       "path": "apps/api/app/evaluation/review.py",
-      "sha256": "024187d54bffa02a7095fefdc9c484697e7e680b495bd1b36dfc75b622d3ad22",
-      "bytes": 15678
+      "sha256": "2f2964314bef52693e7667e7eeb196816eff53f17367646849c5e534f3a65b5a",
+      "bytes": 15671
     },
     {
       "path": "apps/api/app/evaluation/runner.py",
-      "sha256": "946df58e6c483fc510b83df9a641a6b34ab9f571a8e4f0c8966b3472fbf595c9",
-      "bytes": 73510
+      "sha256": "51b410029fd9bce2710a1761c4f80793b301374e21cad159c4081f4e44a6d47b",
+      "bytes": 73322
     },
     {
       "path": "apps/api/app/evaluation/validation.py",
@@ -451,8 +426,8 @@
     },
     {
       "path": "apps/api/app/extraction/validator.py",
-      "sha256": "24921717174b50eb0363361fef473354cefe93e702005f811e44bae901a4e272",
-      "bytes": 32270
+      "sha256": "99eb1ed1bd95bc4f508fe80639919117dda38ff26343f002012689584e189ff3",
+      "bytes": 32023
     },
     {
       "path": "apps/api/app/main.py",
@@ -476,8 +451,8 @@
     },
     {
       "path": "apps/api/app/models/ollama_adapter.py",
-      "sha256": "45674fa0eb25de25a8ba12baa1c8563ded1d2e4b2411c7b396070752bb260314",
-      "bytes": 74585
+      "sha256": "ca364af77575ae8d1ebe7f0cae28f88f68364936e83866d75a032702f3b45091",
+      "bytes": 74572
     },
     {
       "path": "apps/api/app/retrieval/__init__.py",
@@ -576,8 +551,8 @@
     },
     {
       "path": "apps/api/app/services/chat_orchestrator.py",
-      "sha256": "5070a21c36b830dcb5f12c990da5484696dcd4de59db28cfbfd55d6af92cbbff",
-      "bytes": 29781
+      "sha256": "c528d13e2753cb220e9f20a38e8024a48fde42d2c58ee11290b71b15ffc8ad0d",
+      "bytes": 29767
     },
     {
       "path": "apps/api/app/services/document_storage.py",
@@ -586,8 +561,8 @@
     },
     {
       "path": "apps/api/app/services/extraction_orchestrator.py",
-      "sha256": "5dea933af93af9e52f78bbfc7abfab517d85f60406604e9d7f8413f0b2785674",
-      "bytes": 30435
+      "sha256": "9c2bf6ddcd6757d3f162ada70a46c78fc119921e2fd56d3701467c991be552e3",
+      "bytes": 30391
     },
     {
       "path": "apps/api/app/services/memory_eligibility.py",
@@ -626,8 +601,8 @@
     },
     {
       "path": "apps/api/app/tools/calculator.py",
-      "sha256": "9b31342ab5ffffa8748e8867837f69ea558f863b2b36e12f6e0789c7e65b0bdd",
-      "bytes": 9639
+      "sha256": "b71f87eb069864e367fbda1535c1a7a493b009ba5a96e099d9efb701fb9b5586",
+      "bytes": 9632
     },
     {
       "path": "apps/api/app/tools/contracts.py",
@@ -636,8 +611,8 @@
     },
     {
       "path": "apps/api/app/tools/document_rag.py",
-      "sha256": "714c0fbd13fa77897b15a4eb9d986ce0af3aa680b855e09e73ca32230e36daef",
-      "bytes": 31462
+      "sha256": "502920f8a5610d374b071d0585d46d94f4115b39395cd50a8099b66f8aca5fa6",
+      "bytes": 31452
     },
     {
       "path": "apps/api/app/worker/__init__.py",
@@ -651,8 +626,8 @@
     },
     {
       "path": "apps/api/app/worker/document_worker.py",
-      "sha256": "c9b0fade2968917ed3966d405254e2f8c0b2706f6c81df3b1667228cf197dea0",
-      "bytes": 51152
+      "sha256": "608656fe498eed04d5e93f66bf85d8261e551a35a9dc86741939ca4a9d176aee",
+      "bytes": 51128
     },
     {
       "path": "apps/api/app/worker/pdf_subprocess.py",
@@ -676,13 +651,13 @@
     },
     {
       "path": "apps/api/tests/test_aura_pipeline.py",
-      "sha256": "6131604e326a677d63ce829f870e46a2bc7e6688fe5be8b9f11b0d567dec8305",
-      "bytes": 51077
+      "sha256": "6a34a52ff05f962b3e6b87565bd401c3115c0706cfeeaa42db9505c37d222c99",
+      "bytes": 51033
     },
     {
       "path": "apps/api/tests/test_auth_and_controls.py",
-      "sha256": "ad7d755794519c6a36bbab0a5aff61fb901412d6fa32d85a43724092e02b51e7",
-      "bytes": 29896
+      "sha256": "45deba34ea8b2d7d0e7a34b542597f6b44b5098e8f1ad9c02642ea80beec204c",
+      "bytes": 29881
     },
     {
       "path": "apps/api/tests/test_baseline_boundaries.py",
@@ -696,13 +671,13 @@
     },
     {
       "path": "apps/api/tests/test_db_integration.py",
-      "sha256": "69c9911abf0b96a005154f40bec9c51be2a26ad59a0b030bea8ffd787290a750",
-      "bytes": 15754
+      "sha256": "c13cd7c5a674c8f895002e10e65a572a977a28743cb0df4da44b3db8ba1aa54b",
+      "bytes": 15742
     },
     {
       "path": "apps/api/tests/test_documents_and_worker.py",
-      "sha256": "bc1b39a167cb60706c8a4943ef4b40226c11050332696e7a3c23cd0a97fa6977",
-      "bytes": 26698
+      "sha256": "892ccb8cd0f480dbc0281c5584f03cbecd2d2bb774da622e6577a5ddabe68ba0",
+      "bytes": 26423
     },
     {
       "path": "apps/api/tests/test_erasure_regression.py",
@@ -711,8 +686,8 @@
     },
     {
       "path": "apps/api/tests/test_extraction.py",
-      "sha256": "7abf1e0b02223cd1a00ae70737e7a4ddafef678249fa54ef788e422b26bd4df4",
-      "bytes": 54304
+      "sha256": "09706254c1a260086f55aa68c2bb2a5f43c02c5a7afee1c67f3187c8709024c3",
+      "bytes": 54290
     },
     {
       "path": "apps/api/tests/test_health.py",
@@ -721,13 +696,13 @@
     },
     {
       "path": "apps/api/tests/test_model_routes.py",
-      "sha256": "33f95135b81e280a0140f10db72e546e8026304619556e370092add1df692c6d",
-      "bytes": 9161
+      "sha256": "28096ce8ca404ae85bd6e67180b45bcfbed67f8ca4631191671b0187070a6e77",
+      "bytes": 9149
     },
     {
       "path": "apps/api/tests/test_module10_backend.py",
-      "sha256": "f3e8c49d9e7b912bad4b885f8d29e35661a97266bcfe72e72e45108a93dce2e1",
-      "bytes": 8771
+      "sha256": "0e8be8e847f94ade433e2088d5d8cca7d5d5cd0c5651dd8eae5ff33ed81e2164",
+      "bytes": 8757
     },
     {
       "path": "apps/api/tests/test_module11_evaluation.py",
@@ -736,13 +711,13 @@
     },
     {
       "path": "apps/api/tests/test_module12_experiment_runner.py",
-      "sha256": "ddc3325beb42afd607f35111ba4aa7f8f6ec8579065a1efb065aec22affe61c0",
-      "bytes": 52637
+      "sha256": "0d624348e5414be11277338eefe79aa92a4a10ceb9fc279858cf4a8c07aa059d",
+      "bytes": 52569
     },
     {
       "path": "apps/api/tests/test_module13_evaluation_api.py",
-      "sha256": "5d13530f2b4f2a6023b6a8b400cb5c4936c7850e8b77279e450a116854f1eae3",
-      "bytes": 9020
+      "sha256": "9e60f0bb4c472b5528b9230c04a08a3a2d6fc92cac403080a9d0afa9bd2cec1d",
+      "bytes": 9012
     },
     {
       "path": "apps/api/tests/test_module14_deployment.py",
@@ -751,13 +726,13 @@
     },
     {
       "path": "apps/api/tests/test_module15_final.py",
-      "sha256": "e5fc75fc7d1ae5dd07cd2ed7e74a583e8aab49435310e1d82880ca15258c3e45",
-      "bytes": 29177
+      "sha256": "f0bc9a6e428e874804b02fa8c7a8cce53f5a01f2bf3831be31143753c1a204d0",
+      "bytes": 29083
     },
     {
       "path": "apps/api/tests/test_ollama_adapter.py",
-      "sha256": "993b3072db21dd7e58cd0a39cd2e0f74c64adfcf4ebda85ca26434daa403f370",
-      "bytes": 23944
+      "sha256": "45f68b25fc74cc0bdc702ed4769df87b7b6c70bd1d80a980ae58d80783573028",
+      "bytes": 23916
     },
     {
       "path": "apps/api/tests/test_ollama_live.py",
@@ -771,8 +746,8 @@
     },
     {
       "path": "apps/api/tests/test_rag_citations_chat.py",
-      "sha256": "251c3d7ec91540ed365b7b8b867084beeeaa4a8f502f55e7bf0f445213a14d3d",
-      "bytes": 27860
+      "sha256": "ff2ec85548c2a4f4804fb3b6cb9c78867a834158779c74582cee0a8f9e5bf46c",
+      "bytes": 27849
     },
     {
       "path": "apps/api/tests/test_readiness_unit.py",
@@ -781,13 +756,13 @@
     },
     {
       "path": "apps/api/tests/test_retrieval_and_memory.py",
-      "sha256": "bd7edb780de38de7e021d2e389d946102fc0de554eefd1445487173a3df383e8",
-      "bytes": 14826
+      "sha256": "dbe8eab276e5a1f8f97d9d8769fcc9051949505ed72e9878b00d58ece2890121",
+      "bytes": 14806
     },
     {
       "path": "apps/api/tests/test_state_manager.py",
-      "sha256": "51da2f377578ae582c66387266caf80bc957b9dbbb7baae117a9c1d6b1876f2d",
-      "bytes": 28207
+      "sha256": "cf06a0658bfd0c16cbc126dd4148d6082f4b2e9205679a6e327e97083ce5982a",
+      "bytes": 28195
     },
     {
       "path": "apps/api/uv.lock",
@@ -1336,8 +1311,8 @@
     },
     {
       "path": "docs/PROJECT_SPEC.md",
-      "sha256": "be65f57d19d093a677c9cb1a33c4604fbd45f50e7f38f600e504f11c727fb805",
-      "bytes": 16116
+      "sha256": "a7647d4d02d2d04c86006282f928cb3c5cfc2662c99a00594248ead9f90bb437",
+      "bytes": 16117
     },
     {
       "path": "docs/TECHNICAL_HANDOVER.md",
@@ -1351,8 +1326,8 @@
     },
     {
       "path": "docs/VERSIONS.md",
-      "sha256": "a41ee18287fcab1b12d31da06ed9856fb6fe031fb940280025ada75d0ecb6ca7",
-      "bytes": 9259
+      "sha256": "0c598aeb40ef9b865c3bdf0b15d687c5739455b3406ad5b4bf16f272d2813c45",
+      "bytes": 9260
     },
     {
       "path": "docs/architecture_diagram.mmd",
@@ -1366,23 +1341,23 @@
     },
     {
       "path": "infra/.env.deploy.example",
-      "sha256": "1985d973355ae8842a76cb1c2f1c8b632bf4cd394a6303ea0c6d18ae20c91be7",
-      "bytes": 1732
+      "sha256": "86ce281120423ce68ead8e3496fc15f9ca47332e1a11e1fc0435f961f6f5bdb9",
+      "bytes": 1775
     },
     {
       "path": "infra/.env.https.example",
-      "sha256": "a6cd2669a8cab193da2b82b9e370386a30d174bca29bc6f678b7a7ac86c31ee4",
-      "bytes": 1605
+      "sha256": "f7b4812933efa5b8276f5fae9aa3aa5681969eb9311e236e17e2c3ec756736e2",
+      "bytes": 1648
     },
     {
       "path": "infra/README.md",
-      "sha256": "03ada4c7ff91d8779771da531d9d0479387bd4a39b89c84a08567b83124c4d81",
-      "bytes": 2666
+      "sha256": "8306aa945dc15a3e7b1301704c2dc9b120d32b7422294246ca83580f529a5eb6",
+      "bytes": 2590
     },
     {
       "path": "infra/docker-compose.deploy.yml",
-      "sha256": "642a6c4f9fd81477cd8e4d4545806029d35661c30feba73795a95b6be7e37118",
-      "bytes": 6929
+      "sha256": "1006ee4cb13af7093c1cd6eaeb49be7251ebf1abf96ac79c1aa249eca135501c",
+      "bytes": 7125
     },
     {
       "path": "infra/docker-compose.https.yml",
@@ -1426,13 +1401,13 @@
     },
     {
       "path": "scripts/build_m11_candidate_dataset.py",
-      "sha256": "a4101d34c407daa162b7887308c4fa1b3439ccfcea73b709f0796a5563cbc415",
-      "bytes": 71907
+      "sha256": "bafbeea7be8fafcc9fa1667c6ba8d9703cb809fa3a5101ac00db7eecb481fe69",
+      "bytes": 71867
     },
     {
       "path": "scripts/build_release_manifest.py",
-      "sha256": "e6cf8a78c98b9286568a6af68236ef54f72364a1b20b4e588e2f33789853f2fc",
-      "bytes": 8478
+      "sha256": "ded96eae9b6d9f9e5a5413129cf8c2c001bdc079ae7767c7dc4ea99b31fd9648",
+      "bytes": 8488
     },
     {
       "path": "scripts/eval_baselines_smoke.py",
@@ -1446,8 +1421,8 @@
     },
     {
       "path": "scripts/eval_retrieval_dev.py",
-      "sha256": "6ef09e12eeec57bc86c2702c7494768e5cc63a59ffba9bd8e5353032c407b5bc",
-      "bytes": 19701
+      "sha256": "59e528fce79d0b547a4818bcf26634a6c137fb4da8f7c169842f0a9f3075e673",
+      "bytes": 19684
     },
     {
       "path": "scripts/export_openapi.py",
@@ -1466,8 +1441,8 @@
     },
     {
       "path": "scripts/verify_module10_acceptance.py",
-      "sha256": "44fca9eb09c5c48fbbdcb4f45282b700a10f14d2830f62ff728af46f9c605798",
-      "bytes": 33169
+      "sha256": "d44a84588f685d2ee8b198dba40be395b35af62d6646d8bb82a35da53c94c8dd",
+      "bytes": 33163
     }
   ]
 }

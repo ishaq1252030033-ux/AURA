@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings, get_settings
 from app.db.coordination import append_conversation_message
-from app.db.models import Conversation, Job, Run, User, WorkerHeartbeat
+from app.db.models import Job, Run, User, WorkerHeartbeat
 from app.db.session import get_db
 from app.main import create_app
 from app.services.readiness import check_worker_readiness
